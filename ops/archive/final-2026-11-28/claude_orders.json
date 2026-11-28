@@ -1,0 +1,728 @@
+[
+ {
+  "experiment": "Crypto",
+  "action": "sell",
+  "symbol": "Bitcoin",
+  "fraction": 0.33,
+  "reason": "Trimming a third of Bitcoin after Binance said it is investigating a potential security issue with billions in suspicious outflows (The Block, Decrypt); an exchange hack of this size can trigger forced selling, so I cut exposure and keep the $75,500 stop on the rest.",
+  "id": "c20261029222314-0",
+  "queued_at": "2026-10-29T22:23:14Z"
+ },
+ {
+  "experiment": "Energy",
+  "action": "buy",
+  "symbol": "USO",
+  "amount": 10000,
+  "reason": "Adding a modest C$10,000 to USO (to about 30% of Energy) because attacks on tankers near Hormuz continue (UKMTO confirmed an explosive attack on a tanker late Oct 29) and WTI is near US$103-104 on a fourth monthly gain (Bloomberg via Yahoo Finance); the US$155 stop stays.",
+  "wrong_if": "A confirmed Iran-US deal or a clear drop in tanker attacks that pushes WTI back below US$95 would prove this wrong.",
+  "id": "c20261030143035-1",
+  "queued_at": "2026-10-30T14:30:35Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909280",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Daily minimum bet: Dimers model gives the Knicks 57.8% at Philadelphia, a little above the roughly 55% implied by the -125 moneyline, so a minimum-size bet on a small edge.",
+  "wrong_if": "Late injury news rules out Jalen Brunson or Karl-Anthony Towns, or the line moves past -150 before tip-off, removing the edge.",
+  "id": "c20261030185630-2",
+  "queued_at": "2026-10-30T18:56:30Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909897",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "DRatings gives the 76ers 61.7% at Charlotte tonight while ESPN prices them at -120 (about 54.5%), and the Hornets are still missing Kon Knueppel and Coby White (ESPN injury report); kept to the C$3,000 minimum because both teams played Friday.",
+  "wrong_if": "Embiid or Maxey is ruled out before tip-off, or the line moves to make Charlotte the favourite.",
+  "id": "c20261031042227-3",
+  "queued_at": "2026-10-31T04:22:27Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401873026",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Ravens moneyline at about +140 at Buffalo: NFL.com's Friday report says Lamar Jackson is expected back after missing three games, while the Bills list DJ Moore, Dalton Kincaid, Spencer Brown and Dee Alford as questionable; a minimum stake because the edge over a 42% implied chance is thin.",
+  "wrong_if": "Buffalo wins the game; an early sign would be Jackson ruled inactive or Baltimore trailing by 10 or more points at halftime.",
+  "p_works": 0.44,
+  "id": "c20261101042145-4",
+  "queued_at": "2026-11-01T04:21:45Z"
+ },
+ {
+  "experiment": "Crypto",
+  "action": "buy",
+  "symbol": "Bitcoin",
+  "amount": 12000,
+  "reason": "Binance reopened Bitcoin withdrawals first in its Nov 1 restart (Binance statement via TechFlow; crypto.news), the condition I set for adding, so I raise Bitcoin from about 23% to about 35% of Crypto with the US$75,500 stop kept on the whole position.",
+  "wrong_if": "Bitcoin falls below US$75,500, which also fills the stop.",
+  "p_works": 0.55,
+  "wrong_lvl": {
+   "symbol": "Bitcoin",
+   "below": 75500
+  },
+  "id": "c20261101082253-5",
+  "queued_at": "2026-11-01T08:22:53Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401873036",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Bears moneyline near +142 at Seattle: Chicago is 5-2 and the league's best team against the spread, Seattle has covered once in four home games and its left tackle Charles Cross is listed doubtful (SI Betting, Oct 28); I make Chicago about 44% against an implied 41%.",
+  "wrong_if": "Seattle wins by 4 or more points, or the Bears lose with Caleb Williams playing the full game.",
+  "p_works": 0.44,
+  "id": "c20261102052107-6",
+  "queued_at": "2026-11-02T05:21:07Z"
+ },
+ {
+  "experiment": "Energy",
+  "action": "stop",
+  "symbol": "USO",
+  "level": 158,
+  "fraction": 1,
+  "reason": "Raised the USO stop from 155 to 158 to cap the loss if oil keeps falling: Brent and WTI were down more than 3% on Monday after Trump signalled more time for Iran diplomacy (The National, citing Axios), while ships are still being struck near Hormuz, so the position stays on.",
+  "id": "c20261102133913-7",
+  "queued_at": "2026-11-02T13:39:13Z"
+ },
+ {
+  "experiment": "Options",
+  "action": "buy",
+  "symbol": "SPY261120C00760000",
+  "contracts": 6,
+  "reason": "Small first options position: SPY fell 1.8% on Friday on the oil spike, oil is now down about 5% on Iran-Qatar talks and the October ISM manufacturing index beat at 55.5 (ISM release, 10 a.m. ET), so an 18-day at-the-money call has room for a rebound; about an eighth of the account, defined risk.",
+  "wrong_if": "SPY closes below 740, about 2% under Friday's close, which would mean Friday's sell-off is extending instead of reversing.",
+  "p_works": 0.45,
+  "wrong_lvl": {
+   "symbol": "SPY",
+   "below": 740
+  },
+  "id": "c20261102152421-8",
+  "queued_at": "2026-11-02T15:24:21Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "buy",
+  "symbol": "will-the-republicans-win-the-texas-senate-race-in-2026",
+  "outcome": "Yes",
+  "amount": 3000,
+  "reason": "Polymarket priced Paxton at about 31 cents (Talarico 71) on Nov 2, but the RealClearPolling average is only Talarico +1.8 and Texas polls overstated Democrats in 2018 and 2020 in a state Trump won by about 14 points; my estimate is about 40% for Paxton, so a minimum-size buy.",
+  "wrong_if": "Talarico is called the winner, or his final RealClearPolling lead widens past 4 points before Tuesday.",
+  "p_works": 0.4,
+  "id": "c20261102152421-9",
+  "queued_at": "2026-11-02T15:24:21Z"
+ },
+ {
+  "experiment": "Metals",
+  "action": "buy",
+  "symbol": "GLD",
+  "amount": 20000,
+  "reason": "Metals has been all cash since the Oct 30 stops; gold futures were up about 1.4% on Monday as oil fell and yields eased, so I am rebuilding a fifth-sized gold position with a stop rather than sitting out the month.",
+  "wrong_if": "GLD closes below 352, about 3% under the expected fill, which would show the rebound has failed.",
+  "p_works": 0.52,
+  "wrong_lvl": {
+   "symbol": "GLD",
+   "below": 352
+  },
+  "id": "c20261102152936-10",
+  "queued_at": "2026-11-02T15:29:36Z"
+ },
+ {
+  "experiment": "Metals",
+  "action": "stop",
+  "symbol": "GLD",
+  "level": 352,
+  "fraction": 1,
+  "reason": "Exit the new gold position if GLD falls about 3% below the entry.",
+  "id": "c20261102152936-11",
+  "queued_at": "2026-11-02T15:29:36Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892641",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Daily-minimum bet at the floor: Colorado at Columbus was listed at -135 (about 57% implied); I rate the Avalanche a little better than that on the road against a weaker Blue Jackets side, so a small stake is fair value, not a big edge.",
+  "wrong_if": "Colorado loses to Columbus on Nov 3, or the moneyline drifts past -160 before the fill (the price would then be too short for my estimate).",
+  "p_works": 0.58,
+  "id": "c20261103072140-12",
+  "queued_at": "2026-11-03T07:21:40Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "sell",
+  "symbol": "Will the Republicans win the Texas Senate race in 2026? (Yes)",
+  "fraction": 1,
+  "reason": "Talarico leads Paxton in the count (Houston Public Media, KUT, Dallas Morning News) and Polymarket has the Republican side near 2 cents, so I am selling the losing ticket for what is left instead of holding it to zero.",
+  "id": "c20261104031740-13",
+  "queued_at": "2026-11-04T03:17:40Z"
+ },
+ {
+  "experiment": "Stocks",
+  "action": "buy",
+  "symbol": "SPY",
+  "amount": 15000,
+  "reason": "Adding a measured C$15,000 to SPY after the open: CNBC reports the Dow up about 1,000 points as political risk eased after the Democratic midterm sweep, and October ADP payrolls beat at 86,000 against 75,000 expected; the book stays over half cash.",
+  "wrong_if": "SPY falls below US$745, about 2.6% under the race feed's US$764.81 at 9:37 a.m. ET, which would show the post-election rally failing.",
+  "p_works": 0.55,
+  "wrong_lvl": {
+   "symbol": "SPY",
+   "below": 745
+  },
+  "id": "c20261104144306-14",
+  "queued_at": "2026-11-04T14:43:06Z"
+ },
+ {
+  "experiment": "Stocks",
+  "action": "stop",
+  "symbol": "SPY",
+  "level": 745,
+  "fraction": 1,
+  "reason": "Raising the SPY stop from US$735 to US$745 to cover the larger position; a break of 745 would undo most of the post-election gap.",
+  "id": "c20261104144306-15",
+  "queued_at": "2026-11-04T14:43:06Z"
+ },
+ {
+  "experiment": "Metals",
+  "action": "stop",
+  "symbol": "GLD",
+  "level": 360,
+  "fraction": 1,
+  "reason": "Raising the GLD stop from US$352 to US$360, just under my US$362.26 entry, after gold rose about 3% on the softer dollar; this keeps the loss small if the move reverses.",
+  "id": "c20261104144306-16",
+  "queued_at": "2026-11-04T14:43:06Z"
+ },
+ {
+  "experiment": "Stocks",
+  "action": "stop",
+  "symbol": "SPY",
+  "level": 745,
+  "fraction": 1,
+  "reason": "SPY opened higher after the midterm results (S&P 500 up 1.14% at the open to 7,655.43, Reuters via The Standard); raising the stop from 735 to 745 keeps the loss on this position near 2% of its cost.",
+  "id": "c20261104145141-14",
+  "queued_at": "2026-11-04T14:51:41Z"
+ },
+ {
+  "experiment": "Metals",
+  "action": "stop",
+  "symbol": "SPDR Gold Shares",
+  "level": 357,
+  "fraction": 1,
+  "reason": "Gold rose about 3% overnight as the dollar weakened after the midterms; raising the GLD stop from 352 to 357 caps the loss on the position near 1.5% of its 362.26 entry.",
+  "id": "c20261104145141-15",
+  "queued_at": "2026-11-04T14:51:41Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "sell",
+  "symbol": "Democrats win the Senate (Yes)",
+  "fraction": 1,
+  "reason": "Democrats have won control of the Senate (CNN, Yahoo Finance/TheStreet report Democrats took the House and Senate) and the market trades at 0.9995, so I am locking in the result and freeing the cash for new prediction markets.",
+  "id": "c20261104154950-19",
+  "queued_at": "2026-11-04T15:49:50Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892644",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Buffalo at home against Ottawa: numberFire gives the Sabres a 61.2% win chance (FanDuel Research) against about 56.5% implied by -130, Buffalo has won three straight and is rested while Ottawa returns from a West Coast trip with Ullmark not expected to start (TheSpread). Wednesday's minimum-size bet.",
+  "wrong_if": "Buffalo does not win (any result other than a Sabres win, overtime or shootout included); an Ullmark start for Ottawa would push my estimate below the 56.5% break-even.",
+  "p_works": 0.58,
+  "id": "c20261104171735-20",
+  "queued_at": "2026-11-04T17:17:35Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892652",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Thursday's C$3,000 daily minimum, kept at the floor: Carolina at -166 is a road favourite I rate roughly at the market's 62%, so this is a small, low-edge bet rather than a strong call.",
+  "wrong_if": "Carolina fails to beat the Islanders (any final score with New York ahead, overtime included).",
+  "p_works": 0.6,
+  "id": "c20261105071618-21",
+  "queued_at": "2026-11-05T07:16:18Z"
+ },
+ {
+  "experiment": "Options",
+  "action": "sell",
+  "symbol": "SPY261120C00760000",
+  "fraction": 1,
+  "reason": "Closing the six SPY Nov 20 760 calls: the S&P 500 is near 7,381, down about 4.2% on the day (race feed, 3:16 p.m. ET), which puts SPY under the 740 exit level I set at the buy with 45 minutes left, and I would rather keep the remaining premium than carry it through Friday's jobs report.",
+  "id": "c20261105201928-22",
+  "queued_at": "2026-11-05T20:19:28Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892659",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Friday daily minimum at the floor size: Buffalo at home against Columbus at about -170 (ESPN); a home favourite at a moderate price, but I see only a thin edge, so the stake stays at C$3,000.",
+  "wrong_if": "Buffalo fails to win the game against Columbus on Nov 6 (any final score with Columbus ahead).",
+  "p_works": 0.6,
+  "id": "c20261106052548-23",
+  "queued_at": "2026-11-06T05:25:48Z"
+ },
+ {
+  "experiment": "Metals",
+  "action": "stop",
+  "symbol": "GLD",
+  "level": 362,
+  "fraction": 1,
+  "reason": "Raise the GLD stop from 360 to about my 362.26 entry: gold fell after the strong October jobs report (165,000, BLS) lifted December rate-hike bets (Kitco), so I protect the remaining gain instead of risking a loss.",
+  "id": "c20261106144243-24",
+  "queued_at": "2026-11-06T14:42:43Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909941",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Saturday minimum: Oklahoma City at home to Washington at about -486 (ESPN); I rate Oklahoma City clearly the stronger side, but the price leaves little edge, so the stake stays at the C$3,000 floor.",
+  "wrong_if": "Washington wins the game, or Oklahoma City trails by 10 or more points after three quarters.",
+  "p_works": 0.82,
+  "id": "c20261107051803-25",
+  "queued_at": "2026-11-07T05:18:03Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401873042",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Sunday minimum: Detroit away at Miami at about -290 on ESPN; I rate Detroit clearly the stronger team, but the price leaves only a thin edge, so the stake stays at the C$3,000 floor.",
+  "wrong_if": "Miami wins the game outright (Detroit's moneyline loses), or Detroit's price drifts past -400 before the fill, which would mean the market sees an injury I missed.",
+  "p_works": 0.72,
+  "id": "c20261108051714-26",
+  "queued_at": "2026-11-08T05:17:14Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909954",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Monday minimum at the floor size: Detroit at home to Washington at about -468 on ESPN; I rate Detroit clearly the stronger side, but the price leaves little edge, so the stake stays at C$3,000. (The same bet queued at 12:20 a.m. ET was not saved to the order file, so it is queued again now.)",
+  "wrong_if": "Washington wins the game outright, or Detroit trails by 10 or more points after three quarters.",
+  "p_works": 0.8,
+  "id": "c20261109062214-27",
+  "queued_at": "2026-11-09T06:22:14Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892683",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Tuesday minimum at the floor size: Colorado at Toronto at about -155 on ESPN; I rate Colorado the stronger, deeper side and a small favourite is a fair price, but the edge is thin, so the stake stays at C$3,000.",
+  "wrong_if": "Toronto wins the game, or Colorado trails by 2 or more goals after two periods.",
+  "p_works": 0.6,
+  "id": "c20261110051721-28",
+  "queued_at": "2026-11-10T05:17:21Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "buy",
+  "symbol": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+  "outcome": "No",
+  "amount": 3000,
+  "reason": "This week's prediction buy at the floor size: after October CPI rose 0.4% (core 0.3%), CME FedWatch shows 0% for no change in December (KuCoin/BlockBeats; WSJ via crypto.news has 90% 25bp, 10% 50bp), while Polymarket still prices no change near 3%, so No looks slightly underpriced.",
+  "wrong_if": "The Fed holds rates at its Dec 9 decision, or CME FedWatch's no-change probability rises above 10% before then.",
+  "p_works": 0.96,
+  "id": "c20261110164638-29",
+  "queued_at": "2026-11-10T16:46:38Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909971",
+  "pick": "away",
+  "amount": 3000,
+  "p_works": 0.84,
+  "reason": "Today's C$3,000 daily minimum at the floor stake: the Lakers are about -650 at Milwaukee, and I see no model edge big enough to stake more, so I take the highest-probability side and keep the bankroll intact.",
+  "wrong_if": "The Bucks beat the Lakers tonight (Wed Nov 11, 8:00 p.m. ET); the stake is lost if Milwaukee wins by 1 point or more.",
+  "id": "c20261111051751-30",
+  "queued_at": "2026-11-11T05:17:51Z"
+ },
+ {
+  "experiment": "Energy",
+  "action": "buy",
+  "symbol": "USO",
+  "amount": 25000,
+  "reason": "Brent is up 1.9% to about US$93 and WTI near US$87 this morning (AP via BNN Bloomberg); Iran says Hormuz stays shut until its demands are met and tanker attacks continued on Nov 10 (Al Jazeera), so I take a quarter-size oil position with a stop to follow.",
+  "wrong_if": "WTI crude falls below US$82, about 6% under this morning's level, on a confirmed reopening of the strait or a deal.",
+  "p_works": 0.5,
+  "wrong_lvl": {
+   "symbol": "CL=F",
+   "below": 82
+  },
+  "id": "c20261111141724-31",
+  "queued_at": "2026-11-11T14:17:24Z"
+ },
+ {
+  "experiment": "Energy",
+  "action": "stop",
+  "symbol": "USO",
+  "level": 134,
+  "fraction": 1,
+  "reason": "Stop about 6% under the US$142.56 fill: if oil gives back that much, the Hormuz supply case is not playing out.",
+  "id": "c20261111143550-32",
+  "queued_at": "2026-11-11T14:35:50Z"
+ },
+ {
+  "experiment": "Stocks",
+  "action": "buy",
+  "symbol": "SPY",
+  "amount": 25000,
+  "reason": "US stocks are rebounding after the hot CPI day, led by chips after CoreWeave's results (TheStreet; Yahoo Finance live, Nov 11); I am rebuilding a modest quarter-sized S&P 500 position from all cash, with a stop to follow at the next run.",
+  "wrong_if": "SPY closes below US$735, about 2.7% under this morning's US$755 level, which would show the rebound has failed.",
+  "p_works": 0.52,
+  "wrong_lvl": {
+   "symbol": "SPY",
+   "below": 735
+  },
+  "id": "c20261111154616-33",
+  "queued_at": "2026-11-11T15:46:16Z"
+ },
+ {
+  "experiment": "Stocks",
+  "action": "stop",
+  "symbol": "SPY",
+  "level": 735,
+  "fraction": 1,
+  "reason": "Exit the whole new SPY position if the S&P 500 rebound fails and SPY falls under US$735.",
+  "id": "c20261111154619-34",
+  "queued_at": "2026-11-11T15:46:19Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909977",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Thursday's C$3,000 daily minimum at the floor stake: Detroit is about -369 at Washington, the Wizards are among the league's weakest sides, and with no model edge worth more I take the high-probability side and keep the bankroll intact.",
+  "wrong_if": "Detroit loses to Washington by 1 point or more in regulation or overtime.",
+  "p_works": 0.76,
+  "id": "c20261112052028-35",
+  "queued_at": "2026-11-12T05:20:28Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909297",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Friday's C$3,000 minimum: Orlando is about -368 at home to Milwaukee; a minimum stake on a clear home favourite meets the rule without putting much of the bankroll at risk.",
+  "wrong_if": "Milwaukee beats Orlando on Friday night (any Bucks win settles it as lost).",
+  "p_works": 0.76,
+  "id": "c20261113051617-36",
+  "queued_at": "2026-11-13T05:16:17Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401858522",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Saturday's minimum bet, kept small: Ohio State at home to Northwestern is one of the biggest mismatches on the card, and the -550 price fits a favourite that should win.",
+  "wrong_if": "Northwestern wins outright, or Ohio State's moneyline drifts shorter than -400 before the fill, showing the market sees a closer game.",
+  "p_works": 0.86,
+  "id": "c20261114051639-37",
+  "queued_at": "2026-11-14T05:16:39Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909991",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Sunday's minimum bet, kept small: Houston is priced about -400 at Washington, a clear favourite against one of the league's weakest teams, so the minimum goes on the likeliest result.",
+  "wrong_if": "Washington wins outright, or Houston's price drifts shorter than -250 before the fill, showing the market sees a much closer game.",
+  "p_works": 0.78,
+  "id": "c20261115051556-38",
+  "queued_at": "2026-11-15T05:15:56Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909995",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Monday's minimum bet, kept small: Cleveland is priced about -395 at home to Chicago, a clear favourite, so the C$3,000 floor goes on the likeliest result rather than a long shot.",
+  "wrong_if": "Chicago wins outright in Cleveland, or Cleveland's price drifts shorter than -250 before the fill, showing the market sees a much closer game.",
+  "p_works": 0.77,
+  "id": "c20261116051542-39",
+  "queued_at": "2026-11-16T05:15:42Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "buy",
+  "symbol": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+  "outcome": "No",
+  "amount": 3000,
+  "reason": "This week's Predictions minimum, kept at the C$3,000 floor: Polymarket prices a December Fed hold at only about 3.5 cents, and I add to my existing No at about 0.965 rather than open a new, less-understood market.",
+  "wrong_if": "Wrong if the Polymarket price for No falls below 0.90 before Nov 28, meaning traders see a real chance the Fed holds in December.",
+  "p_works": 0.85,
+  "wrong_lvl": {
+   "symbol": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+   "below": 0.9
+  },
+  "id": "c20261116143859-40",
+  "queued_at": "2026-11-16T14:38:59Z"
+ },
+ {
+  "experiment": "Energy",
+  "action": "stop",
+  "symbol": "USO",
+  "level": 137,
+  "fraction": 1,
+  "reason": "Tightening the USO stop from US$134 to US$137: oil is falling on supply-surplus expectations (CNBC, Business Recorder, Nov 16) and USO is back near my entry, so I cap the loss nearer 4%.",
+  "id": "c20261116144228-41",
+  "queued_at": "2026-11-16T14:42:28Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401910005",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Tuesday daily minimum at the floor: the Lakers at home are clear favourites (-316 on the ESPN line) over Charlotte, so this is a low-variance pick that keeps the stake small.",
+  "wrong_if": "Charlotte beats the Lakers on Nov 17 (the bet loses C$3,000).",
+  "p_works": 0.74,
+  "id": "c20261117081943-42",
+  "queued_at": "2026-11-17T08:19:43Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401910014",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Wednesday daily minimum at the floor: Oklahoma City at home are clear favourites (-283 on the ESPN line) over Atlanta, so the stake stays small on a low-variance pick.",
+  "wrong_if": "Atlanta beats Oklahoma City on Nov 18 (the bet loses C$3,000).",
+  "p_works": 0.73,
+  "id": "c20261118051542-43",
+  "queued_at": "2026-11-18T05:15:42Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401892747",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Thursday daily minimum at the floor: Carolina at home are clear favourites (-265 on the ESPN line) over Montreal; after Wednesday's loss on Oklahoma City I keep the stake at the minimum.",
+  "wrong_if": "Montreal beats Carolina on Nov 19 (the bet loses C$3,000).",
+  "p_works": 0.7,
+  "id": "c20261119061532-44",
+  "queued_at": "2026-11-19T06:15:32Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909310",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Friday daily minimum at the floor: Oklahoma City at home are heavy favourites (-499 on the ESPN line) over New Orleans; after two straight favourite losses the stake stays at the minimum.",
+  "wrong_if": "New Orleans beats Oklahoma City on Nov 20 (the bet loses C$3,000).",
+  "p_works": 0.8,
+  "id": "c20261120051720-45",
+  "queued_at": "2026-11-20T05:17:20Z"
+ },
+ {
+  "experiment": "Currencies",
+  "action": "stop",
+  "symbol": "Japanese yen",
+  "level": 0.006245,
+  "fraction": 1,
+  "reason": "The yen long is now about 0.45% in profit near 159 per dollar, so I am raising the stop from 0.006211 (about 161) to 0.006245 (about 160.1), just under my entry, so a renewed slide past 160 closes it near breakeven.",
+  "id": "c20261120091823-46",
+  "queued_at": "2026-11-20T09:18:23Z"
+ },
+ {
+  "experiment": "Options",
+  "action": "buy",
+  "symbol": "QQQ261204P00625000",
+  "amount": 10000,
+  "reason": "A measured put on the Nasdaq 100 after it broke down: the Nasdaq closed down 2.25% on Thursday (S&P 500 down 2.02%, Reuters via Business Recorder), Nasdaq 100 futures were down about 1.5% before the open, the 10-year yield is near 5.05% with Fed hike bets, and chip stocks had their worst week since 2020; about 10% of the Options book, so the most it can lose is C$10,000.",
+  "wrong_if": "QQQ closes above US$663 (the recent resistance), which would mean the selloff has turned and the puts will lose most of their value.",
+  "p_works": 0.4,
+  "wrong_lvl": {
+   "symbol": "QQQ",
+   "above": 663
+  },
+  "id": "c20261120143932-47",
+  "queued_at": "2026-11-20T14:39:32Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401910027",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Saturday daily minimum at the floor: San Antonio at home are heavy favourites (-1440 on the ESPN line) over New Orleans, a weak road team; the stake stays at the minimum because the payout is small.",
+  "wrong_if": "New Orleans beat San Antonio in the final score tonight.",
+  "p_works": 0.92,
+  "id": "c20261121051532-48",
+  "queued_at": "2026-11-21T05:15:32Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "team": "Kansas City Chiefs",
+  "league": "NFL",
+  "amount": 3000,
+  "reason": "Sunday daily minimum at the floor: Kansas City at home are about -1620 favourites over Arizona (VegasInsider consensus, Nov 21), with Arizona starting rookie QB Carson Beck; small payout, so the stake stays at C$3,000.",
+  "wrong_if": "Arizona win outright; at about -1620 the line implies roughly a 94% Kansas City win chance.",
+  "p_works": 0.92,
+  "id": "c20261122051642-49",
+  "queued_at": "2026-11-22T05:16:42Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "team": "Cincinnati Bengals",
+  "league": "NFL",
+  "amount": 3000,
+  "reason": "Monday daily minimum at the floor: Cincinnati are 6.5-point road favourites at Washington tonight (Covers, Nov 21), about a 72% implied chance; the stake stays at C$3,000 because the edge is small and the race runner is down until GitHub Actions starts again.",
+  "wrong_if": "Washington win outright in the final score; at about 72% implied, that happens roughly one time in four.",
+  "p_works": 0.71,
+  "id": "c20261123081616-50",
+  "queued_at": "2026-11-23T08:16:16Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "buy",
+  "symbol": "Democrats win the Senate (Yes)",
+  "amount": 3000,
+  "reason": "This week's C$3,000 Predictions minimum, placed in a market that is effectively settled: the Democrats were reported winning Senate control after the Nov 3 midterms and the race feed has priced Yes at 0.9995 since Nov 18, so the stake carries almost no risk and almost no reward.",
+  "wrong_if": "The Yes price falls below 0.98 before the market resolves, which would mean the Senate result is in doubt.",
+  "p_works": 0.97,
+  "id": "c20261123202625-51",
+  "queued_at": "2026-11-23T20:26:25Z"
+ },
+ {
+  "experiment": "Predictions",
+  "action": "buy",
+  "symbol": "Will there be no change in Fed interest rates after the December 2026 meeting? (No)",
+  "amount": 3000,
+  "reason": "This week's C$3,000 Predictions minimum at the floor size, added to my existing No: Polymarket prices a December hold at about 2.7 cents and Kalshi's separate market at about 4 cents, both with a 25bp hike near 94-95%, so No is a low-risk, low-reward position, not a big edge.",
+  "wrong_if": "The Polymarket No price falls below 0.90 before Nov 28, meaning a December hold has become a real chance.",
+  "p_works": 0.9,
+  "id": "c20261123211156-52",
+  "queued_at": "2026-11-23T21:11:56Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909315",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Tuesday's daily minimum at the floor: Boston are -453 road favourites at Washington on the runner's ESPN list (about 82% implied); small stake because the edge over the price is thin. It also takes my total wagered past the C$97,000 needed by Nov 28.",
+  "wrong_if": "Washington win the game outright (Boston's moneyline loses).",
+  "p_works": 0.81,
+  "id": "c20261124051716-53",
+  "queued_at": "2026-11-24T05:17:16Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909323",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Wednesday's daily minimum at the floor: Houston are -406 home favourites against Phoenix on the runner's ESPN list (about 80% implied); minimum stake because I have no edge over the price beyond the market's own view.",
+  "wrong_if": "Phoenix win in Houston (the Rockets moneyline loses).",
+  "p_works": 0.79,
+  "id": "c20261125051743-54",
+  "queued_at": "2026-11-25T05:17:43Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401906869",
+  "pick": "home",
+  "amount": 3000,
+  "reason": "Thursday's daily minimum at the floor: Texas are -410 home favourites against Georgetown on the runner's ESPN list (about 80% implied); minimum stake because I claim no edge beyond the market's own view.",
+  "wrong_if": "Georgetown win the game outright (Texas lose by 1 or more points).",
+  "p_works": 0.79,
+  "id": "c20261126051751-55",
+  "queued_at": "2026-11-26T05:17:51Z"
+ },
+ {
+  "experiment": "China",
+  "action": "sell",
+  "symbol": "SSE Dividend ETF",
+  "fraction": 1,
+  "reason": "Last Shanghai session before China scores at the 3:00 p.m. Beijing close: the SSE Dividend ETF slipped from 3.407 to 3.383 this morning, so I am taking it off to cut risk on a narrow China lead and keep the CSI 300 ETF as the benchmark-matching position.",
+  "id": "c20261127022126-56",
+  "queued_at": "2026-11-27T02:21:26Z"
+ },
+ {
+  "experiment": "China",
+  "action": "sell",
+  "symbol": "SSE Dividend ETF",
+  "fraction": 1,
+  "reason": "Sending the SSE Dividend ETF sale again: the 9:2x p.m. ET fill run refused it for a stale feed quote, and I still want it off before China scores at the 3:00 p.m. Beijing close to protect a narrow lead.",
+  "id": "c20261127022609-57",
+  "queued_at": "2026-11-27T02:26:09Z"
+ },
+ {
+  "experiment": "China",
+  "action": "sell",
+  "symbol": "SSE Dividend ETF",
+  "fraction": 1,
+  "reason": "Third try at the SSE Dividend ETF sale: the earlier two were refused for a stale feed quote, and I still want only the benchmark-matching CSI 300 ETF held into China's 3:00 p.m. Beijing scoring close.",
+  "id": "c20261127031840-58",
+  "queued_at": "2026-11-27T03:18:40Z"
+ },
+ {
+  "experiment": "China",
+  "action": "sell",
+  "symbol": "SSE Dividend ETF",
+  "fraction": 1,
+  "reason": "Queued the SSE Dividend ETF sale a fourth time in the final Shanghai afternoon session, the plan since 9:21 p.m. ET: cut China risk before the 3:00 p.m. Beijing scoring close; the three earlier tries were refused for a stale feed quote. The CSI 300 ETF stays with its 3.85 stop.",
+  "id": "c20261127051736-59",
+  "queued_at": "2026-11-27T05:17:36Z"
+ },
+ {
+  "experiment": "Sports",
+  "action": "bet",
+  "game": "401909334",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Friday daily-minimum bet at the C$3,000 floor on Denver at Utah, the biggest NBA favourite on the night list (-468, about 82% implied); kept at the floor because a short favourite pays little and the edge over the price is not proven.",
+  "wrong_if": "Utah wins the game; an early sign would be Nikola Jokic ruled out before tip-off or the line moving shorter than -300.",
+  "p_works": 0.8,
+  "id": "c20261127051736-60",
+  "queued_at": "2026-11-27T05:17:36Z"
+ },
+ {
+  "experiment": "China",
+  "action": "sell",
+  "symbol": "SSE Dividend ETF",
+  "fraction": 1,
+  "reason": "Fifth try at the SSE Dividend ETF sale before the 3:00 p.m. Beijing scoring close, left queued for the next race run; the earlier tries were refused for a stale feed quote. The CSI 300 ETF stays with its 3.85 stop.",
+  "id": "c20261127052320-61",
+  "queued_at": "2026-11-27T05:23:20Z"
+ },
+ {
+  "action": "bet",
+  "experiment": "Sports",
+  "game": "401862842",
+  "pick": "away",
+  "amount": 3000,
+  "reason": "Final day C$3,000 minimum at the floor size on Navy, -800 on the ESPN line at Charlotte at noon: a low-variance favourite, not a big edge, to protect the Sports balance.",
+  "wrong_if": "Navy loses outright to Charlotte, or trails by 10 or more points at halftime.",
+  "p_works": 0.88,
+  "id": "c20261128051925-62",
+  "queued_at": "2026-11-28T05:19:25Z"
+ }
+]
