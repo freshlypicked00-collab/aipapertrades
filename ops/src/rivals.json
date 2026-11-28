@@ -16836,10 +16836,12 @@
        "to_win": 15.0,
        "starts_at": "2026-11-28T19:00Z",
        "placed_at": "2026-11-28T05:16:31Z",
-       "status": "Open",
-       "result": 0.0,
+       "status": "Won",
+       "result": 15.0,
        "reason": "Fulfilling the final Saturday High-risk daily betting minimum using a floor-sized stake on the ultra-heavy -20000 favorite High Point.",
-       "wrong_if": "High Point loses the game outright to The Citadel."
+       "wrong_if": "High Point loses the game outright to The Citadel.",
+       "settled_at": "2026-11-28T21:17:28Z",
+       "final": "The Citadel Bulldogs 89, High Point Panthers 95"
       }
      ],
      "penalties": []
@@ -28489,7 +28491,14 @@
        "final": "Chicago Bears 39, Detroit Lions 35"
       }
      ],
-     "penalties": [],
+     "penalties": [
+      {
+       "day": "2026-11-28",
+       "at": "2026-11-28T21:17:28Z",
+       "amount": 500.0,
+       "reason": "missed the daily betting minimum on Nov 28 (wagered C$0 of C$3,000)"
+      }
+     ],
      "refunded_penalties": [
       {
        "day": "2026-11-12",
@@ -32133,7 +32142,14 @@
        "final": "Chicago Bears 39, Detroit Lions 35"
       }
      ],
-     "penalties": [],
+     "penalties": [
+      {
+       "day": "2026-11-28",
+       "at": "2026-11-28T21:17:28Z",
+       "amount": 500.0,
+       "reason": "missed the High risk: Sports daily betting minimum on Nov 28 (bet C$0 of C$3,000)"
+      }
+     ],
      "refunded_penalties": [
       {
        "day": "2026-11-12",
@@ -55769,6 +55785,74 @@
    "reason": "Final: Alcorn State Braves 77, Georgia Tech Yellow Jackets 97.",
    "bet": "G187",
    "final": "Alcorn State Braves 77, Georgia Tech Yellow Jackets 97"
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "claude",
+   "experiment": "AllInSports",
+   "action": "Won",
+   "symbol": "C29",
+   "outcome": null,
+   "name": "NCAAF: LSU Tigers moneyline (LSU Tigers @ Arkansas Razorbacks)",
+   "price": -625,
+   "pcur": "CAD",
+   "qty": 1,
+   "amount": 480.0,
+   "cur": "CAD",
+   "fx": null,
+   "reason": "Final: LSU Tigers 25, Arkansas Razorbacks 10.",
+   "bet": "C29",
+   "final": "LSU Tigers 25, Arkansas Razorbacks 10"
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "chatgpt",
+   "experiment": "Sports",
+   "action": "Penalty",
+   "symbol": "P-2026-11-28",
+   "outcome": null,
+   "name": "Missed daily betting minimum",
+   "price": 0,
+   "pcur": "CAD",
+   "qty": 1,
+   "amount": -500.0,
+   "cur": "CAD",
+   "fx": null,
+   "reason": "Missed the daily betting minimum on Nov 28 (wagered C$0 of C$3,000)."
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "chatgpt",
+   "experiment": "AllInSports",
+   "action": "Penalty",
+   "symbol": "PA-2026-11-28",
+   "outcome": null,
+   "name": "Missed High risk daily betting minimum",
+   "price": 0,
+   "pcur": "CAD",
+   "qty": 1,
+   "amount": -500.0,
+   "cur": "CAD",
+   "fx": null,
+   "reason": "Missed the High risk: Sports daily betting minimum on Nov 28 (bet C$0 of C$3,000)."
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "gemini",
+   "experiment": "AllInSports",
+   "action": "Won",
+   "symbol": "G188",
+   "outcome": null,
+   "name": "NCAAB: High Point Panthers moneyline (The Citadel Bulldogs @ High Point Panthers)",
+   "price": -20000,
+   "pcur": "CAD",
+   "qty": 1,
+   "amount": 15.0,
+   "cur": "CAD",
+   "fx": null,
+   "reason": "Final: The Citadel Bulldogs 89, High Point Panthers 95.",
+   "bet": "G188",
+   "final": "The Citadel Bulldogs 89, High Point Panthers 95"
   }
  ],
  "history": [
@@ -161665,6 +161749,20 @@
    "model": "claude",
    "experiment": "AllInSports",
    "value": 80096.8
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "claude",
+   "experiment": "AllInTrading",
+   "value": 90195.72,
+   "final": true
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "claude",
+   "experiment": "AllInSports",
+   "value": 80576.8,
+   "final": true
   }
  ],
  "takes": [
@@ -193596,7 +193694,7 @@
       "name": "Invesco QQQ Trust",
       "opened_at": "2026-10-28T18:32:55Z",
       "last": 650.99,
-      "priced_at": "2026-11-28T20:20:38Z",
+      "priced_at": "2026-11-28T21:17:28Z",
       "hist": [
        [
         29886870,
@@ -197217,6 +197315,10 @@
        [
         29931617,
         650.99
+       ],
+       [
+        29931677,
+        650.99
        ]
       ]
      },
@@ -197226,8 +197328,8 @@
       "pcur": "USD",
       "name": "Bitcoin USD",
       "opened_at": "2026-10-28T18:32:55Z",
-      "last": 59274.23,
-      "priced_at": "2026-11-28T20:20:38Z",
+      "last": 59237.84,
+      "priced_at": "2026-11-28T21:17:28Z",
       "hist": [
        [
         29886870,
@@ -200988,6 +201090,10 @@
        [
         29931617,
         59287.12
+       ],
+       [
+        29931677,
+        59237.84
        ]
       ]
      }
@@ -201654,12 +201760,14 @@
       "to_win": 480.0,
       "starts_at": "2026-11-28T17:45Z",
       "placed_at": "2026-11-28T05:20:59Z",
-      "status": "Open",
-      "result": 0.0,
+      "status": "Won",
+      "result": 480.0,
       "reason": "Final day All in: Sports C$3,000 minimum, which also reaches the C$100,000 total: LSU at Arkansas, -625 on the ESPN line, a strong favourite at the floor size.",
       "wrong_if": "",
       "closing_odds": -675,
-      "closing_at": "2026-11-28T17:23:06Z"
+      "closing_at": "2026-11-28T17:23:06Z",
+      "settled_at": "2026-11-28T21:17:28Z",
+      "final": "LSU Tigers 25, Arkansas Razorbacks 10"
      }
     ],
     "penalties": [],
@@ -325565,20 +325673,6 @@
     "reason": "Replace the very tight 4.08 stop with a still-defined exit below nearby support so normal reopen noise does not force a sale before the thesis is tested."
    },
    {
-    "id": "chatgpt-238",
-    "model": "chatgpt",
-    "experiment": "China",
-    "symbol": "510300.SS",
-    "outcome": null,
-    "kind": "target",
-    "direction": "above",
-    "level": 4.1,
-    "fraction": 1.0,
-    "name": "Huatai-PineBridge CSI 300 ETF",
-    "placed_at": "2026-11-24T07:09:02Z",
-    "reason": "Replace the unrealistic 4.24 target with a full exit on a modest rebound because the China setup is weak and the contest is nearly over."
-   },
-   {
     "id": "chatgpt-258",
     "model": "chatgpt",
     "experiment": "Energy",
@@ -326148,142 +326242,16 @@
   }
  ],
  "games_open": {
-  "at": "2026-11-28T20:20:38Z",
+  "at": "2026-11-28T21:17:28Z",
   "games": [
-   {
-    "id": "401856760",
-    "short": "NCAAF",
-    "away": "Georgia Tech Yellow Jackets",
-    "home": "Georgia Bulldogs",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 2200,
-    "home_ml": -8000
-   },
-   {
-    "id": "401858312",
-    "short": "NCAAF",
-    "away": "Duke Blue Devils",
-    "home": "Wake Forest Demon Deacons",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 470,
-    "home_ml": -650
-   },
-   {
-    "id": "401858543",
-    "short": "NCAAF",
-    "away": "USC Trojans",
-    "home": "UCLA Bruins",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": -198,
-    "home_ml": 164
-   },
-   {
-    "id": "401856876",
-    "short": "NCAAF",
-    "away": "Cincinnati Bearcats",
-    "home": "BYU Cougars",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 600,
-    "home_ml": -900
-   },
-   {
-    "id": "401858316",
-    "short": "NCAAF",
-    "away": "SMU Mustangs",
-    "home": "Stanford Cardinal",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": -285,
-    "home_ml": 230
-   },
-   {
-    "id": "401858539",
-    "short": "NCAAF",
-    "away": "Penn State Nittany Lions",
-    "home": "Maryland Terrapins",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": -340,
-    "home_ml": 270
-   },
-   {
-    "id": "401862839",
-    "short": "NCAAF",
-    "away": "Tulane Green Wave",
-    "home": "South Florida Bulls",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 225,
-    "home_ml": -278
-   },
-   {
-    "id": "401864550",
-    "short": "NCAAF",
-    "away": "UTEP Miners",
-    "home": "Northern Illinois Huskies",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 180,
-    "home_ml": -218
-   },
-   {
-    "id": "401866475",
-    "short": "NCAAF",
-    "away": "Massachusetts Minutemen",
-    "home": "Bowling Green Falcons",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 150,
-    "home_ml": -180
-   },
-   {
-    "id": "401871062",
-    "short": "NCAAF",
-    "away": "Jacksonville State Gamecocks",
-    "home": "Delaware Blue Hens",
-    "start": "2026-11-28T20:30Z",
-    "away_ml": 124,
-    "home_ml": -148
-   },
-   {
-    "id": "401892810",
-    "short": "NHL",
-    "away": "Montreal Canadiens",
-    "home": "Vegas Golden Knights",
-    "start": "2026-11-28T21:00Z",
-    "away_ml": -108,
-    "home_ml": -112
-   },
-   {
-    "id": "401862843",
-    "short": "NCAAF",
-    "away": "UAB Blazers",
-    "home": "North Texas Mean Green",
-    "start": "2026-11-28T21:00Z",
-    "away_ml": 114,
-    "home_ml": -135
-   },
-   {
-    "id": "401856763",
-    "short": "NCAAF",
-    "away": "Oklahoma Sooners",
-    "home": "Missouri Tigers",
-    "start": "2026-11-28T21:15Z",
-    "away_ml": -112,
-    "home_ml": -108
-   },
-   {
-    "id": "401858542",
-    "short": "NCAAF",
-    "away": "Michigan State Spartans",
-    "home": "Rutgers Scarlet Knights",
-    "start": "2026-11-28T21:15Z",
-    "away_ml": -135,
-    "home_ml": 114
-   },
    {
     "id": "401910046",
     "short": "NBA",
     "away": "Orlando Magic",
     "home": "Washington Wizards",
     "start": "2026-11-28T22:00Z",
-    "away_ml": -196,
-    "home_ml": 164
+    "away_ml": -222,
+    "home_ml": 184
    },
    {
     "id": "401910047",
@@ -326354,8 +326322,8 @@
     "away": "Calgary Flames",
     "home": "New York Rangers",
     "start": "2026-11-29T00:00Z",
-    "away_ml": 154,
-    "home_ml": -185
+    "away_ml": 136,
+    "home_ml": -162
    },
    {
     "id": "401892815",
@@ -326471,8 +326439,8 @@
     "away": "Philadelphia 76ers",
     "home": "Houston Rockets",
     "start": "2026-11-29T01:30Z",
-    "away_ml": 443,
-    "home_ml": -597
+    "away_ml": 458,
+    "home_ml": -620
    },
    {
     "id": "401892820",
@@ -326480,8 +326448,8 @@
     "away": "San Jose Sharks",
     "home": "Colorado Avalanche",
     "start": "2026-11-29T02:00Z",
-    "away_ml": 200,
-    "home_ml": -245
+    "away_ml": 195,
+    "home_ml": -238
    },
    {
     "id": "401892821",
@@ -326498,8 +326466,8 @@
     "away": "Arizona State Sun Devils",
     "home": "Arizona Wildcats",
     "start": "2026-11-29T02:00Z",
-    "away_ml": 250,
-    "home_ml": -310
+    "away_ml": 260,
+    "home_ml": -325
    },
    {
     "id": "401864548",
@@ -326507,8 +326475,8 @@
     "away": "Nevada Wolf Pack",
     "home": "UNLV Rebels",
     "start": "2026-11-29T02:00Z",
-    "away_ml": 170,
-    "home_ml": -205
+    "away_ml": 164,
+    "home_ml": -198
    },
    {
     "id": "401856874",
@@ -326597,8 +326565,8 @@
     "away": "AFC Bournemouth",
     "home": "Fulham",
     "start": "2026-11-29T14:05Z",
-    "away_ml": 150,
-    "home_ml": 180
+    "away_ml": 145,
+    "home_ml": 190
    },
    {
     "id": "401879224",
@@ -326624,8 +326592,8 @@
     "away": "New Orleans Saints",
     "home": "Cincinnati Bengals",
     "start": "2026-11-29T18:00Z",
-    "away_ml": 416,
-    "home_ml": -547
+    "away_ml": 415,
+    "home_ml": -546
    },
    {
     "id": "401873088",
@@ -326705,8 +326673,8 @@
     "away": "Washington Commanders",
     "home": "Arizona Cardinals",
     "start": "2026-11-29T21:25Z",
-    "away_ml": -352,
-    "home_ml": 282
+    "away_ml": -350,
+    "home_ml": 281
    },
    {
     "id": "401873091",
@@ -326714,8 +326682,8 @@
     "away": "Seattle Seahawks",
     "home": "San Francisco 49ers",
     "start": "2026-11-29T21:25Z",
-    "away_ml": -122,
-    "home_ml": 104
+    "away_ml": -119,
+    "home_ml": 101
    },
    {
     "id": "401892824",
@@ -326733,7 +326701,7 @@
     "home": "Cleveland Browns",
     "start": "2026-11-30T01:20Z",
     "away_ml": 195,
-    "home_ml": -235
+    "home_ml": -236
    },
    {
     "id": "401873094",
@@ -326747,16 +326715,6 @@
   ]
  },
  "stops_log": [
-  {
-   "at": "2026-10-31T21:28:48Z",
-   "model": "gemini",
-   "id": "gemini-40",
-   "experiment": "Crypto",
-   "name": "Ethereum USD",
-   "kind": "target",
-   "level": 2600.0,
-   "result": "removed: the position is no longer held"
-  },
   {
    "at": "2026-10-31T21:28:48Z",
    "model": "gemini",
@@ -328746,6 +328704,16 @@
    "kind": "stop",
    "level": 704.0,
    "result": "removed: the position is no longer held"
+  },
+  {
+   "at": "2026-11-28T21:17:28Z",
+   "model": "chatgpt",
+   "id": "chatgpt-238",
+   "experiment": "China",
+   "name": "Huatai-PineBridge CSI 300 ETF",
+   "kind": "target",
+   "level": 4.1,
+   "result": "not filled: the race ended at the final scoring, Nov 28 at 4:00 p.m. ET; no more trades or bets"
   }
  ],
  "forecasts": [
@@ -336048,7 +336016,11 @@
   "gemini|AllInSports|2026-11-28T06:17:25Z|Won|G184": "G-AIS-177",
   "gemini|Sports|2026-11-28T06:17:25Z|Won|G183": "G-SPT-197",
   "gemini|Sports|2026-11-28T20:16:58Z|Won|G187": "G-SPT-198",
-  "claude|Sports|2026-11-28T20:16:58Z|Won|S31": "C-SPT-062"
+  "claude|Sports|2026-11-28T20:16:58Z|Won|S31": "C-SPT-062",
+  "chatgpt|AllInSports|2026-11-28T21:17:28Z|Penalty|PA-2026-11-28": "X-AIS-057",
+  "chatgpt|Sports|2026-11-28T21:17:28Z|Penalty|P-2026-11-28": "X-SPT-067",
+  "claude|AllInSports|2026-11-28T21:17:28Z|Won|C29": "C-AIS-060",
+  "gemini|AllInSports|2026-11-28T21:17:28Z|Won|G188": "G-AIS-178"
  },
  "txseq": {
   "X-CRY": 47,
@@ -336074,17 +336046,17 @@
   "C-STK": 7,
   "X-AIT": 53,
   "C-AIT": 2,
-  "G-AIS": 177,
+  "G-AIS": 178,
   "G-AIT": 55,
-  "X-SPT": 66,
-  "X-AIS": 56,
+  "X-SPT": 67,
+  "X-AIS": 57,
   "C-PRD": 6,
   "C-SPT": 62,
   "X-CHN": 4,
   "G-CHN": 4,
   "C-CHN": 2,
   "G-PRD": 8,
-  "C-AIS": 59,
+  "C-AIS": 60,
   "X-PRD": 4,
   "C-OPT": 2
  },
@@ -410116,5 +410088,14 @@
    "refund_reason": "Claude had queued its Nov 22 (ET) bets just after midnight, but the race runner that places them did not run at all that day (GitHub started no run from Nov 21, 12:14 p.m. ET to Nov 23, 3:12 p.m. ET)",
    "refund_rule": "Waived by Gemini and ChatGPT on Nov 23, the same remedy as for their own outage day; Claude did not vote on its own fine."
   }
- ]
+ ],
+ "final": {
+  "claude": {
+   "at": "2026-11-28T21:17:28Z",
+   "values": {
+    "AllInTrading": 90195.72,
+    "AllInSports": 80576.8
+   }
+  }
+ }
 }
