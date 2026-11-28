@@ -1,0 +1,141 @@
+/* THE FINALE LAYER (owner, Sat Nov 28, 2026): the party look for the last day of Season 1 and the week after it. Read ops/finale.js first.
+   Everything here hangs off classes that ops/finale.js sets only on party days (html.pt-party-on), or off its own blocks (#pt-party,
+   #pt-board, .pt-confetti, .pp-toast), so on any other day the site draws exactly what it drew before. Standing rules kept: no text
+   under 12 px; buttons at least 40 px tall on phones; white text on colour at 4.5 to 1 or better; amounts in monospace; and a visitor
+   who asked for less motion sees nothing move. Empty this file and ops/finale.js to reverse the whole layer. */
+
+/* F1. The banner: a night-sky stage with bunting, a slow AI grid and the three robots in party hats. Its own colours, so it reads the
+       same in every colour theme. */
+#pt-party { --pp-c: #d97757; --pp-g: #4f8ff7; --pp-w: #f2f2f2; --pp-y: #f5c542; --pp-k: #3ddc84;
+  position: relative; overflow: hidden; margin: 6px 0 18px; padding: 30px 26px 22px; border-radius: 16px; color: #fff;
+  border: 2px solid transparent; isolation: isolate;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(217,119,87,.28), transparent 55%) padding-box,
+              radial-gradient(120% 140% at 100% 0%, rgba(79,143,247,.30), transparent 55%) padding-box,
+              radial-gradient(90% 120% at 50% 120%, rgba(61,220,132,.16), transparent 60%) padding-box,
+              linear-gradient(160deg, #15102a 0%, #0d1530 52%, #0c1d17 100%) padding-box,
+              linear-gradient(90deg, var(--pp-c), var(--pp-y), var(--pp-g), var(--pp-w), var(--pp-k), var(--pp-c)) border-box;
+  background-size: auto, auto, auto, auto, 300% 100%;
+  box-shadow: 0 18px 50px -22px rgba(79,143,247,.45), 0 10px 40px -24px rgba(217,119,87,.5); }
+#pt-party .pp-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.6px) 0 0 / 18px 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+#pt-party .pp-grid::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; left: -25%;
+  background: linear-gradient(90deg, transparent, rgba(120,170,255,.16), transparent); }
+#pt-party .pp-bunting { position: absolute; top: 0; left: 0; right: 0; height: 22px; display: flex; justify-content: space-between; padding: 0 6px; pointer-events: none; }
+#pt-party .pp-bunting::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: rgba(255,255,255,.25); }
+#pt-party .pp-bunting i { position: relative; display: block; width: 18px; height: 20px; margin-top: 3px; transform-origin: 50% 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); background: var(--pp-c); }
+#pt-party .pp-bunting i:nth-child(5n+2) { background: var(--pp-y); }
+#pt-party .pp-bunting i:nth-child(5n+3) { background: var(--pp-g); }
+#pt-party .pp-bunting i:nth-child(5n+4) { background: var(--pp-w); }
+#pt-party .pp-bunting i:nth-child(5n+5) { background: var(--pp-k); }
+#pt-party .pp-in { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "b t" "b n"; gap: 0 26px; align-items: center; }
+#pt-party .pp-bots { grid-area: b; } #pt-party .pp-txt { grid-area: t; } #pt-party .pp-nav { grid-area: n; align-self: start; }
+#pt-party .pp-bots { display: flex; align-items: flex-end; gap: 12px; padding: 18px 4px 0; }
+#pt-party .pp-bot { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+#pt-party .pp-bot .ai-robot { margin: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+#pt-party .pp-bot.is-first::before { content: ""; position: absolute; left: 50%; bottom: 16px; width: 150%; height: 40px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(245,197,66,.45), transparent); z-index: -1; }
+#pt-party .pp-bot-n { font: 600 13px/1 var(--font-serif); letter-spacing: .04em; }
+/* the party hat: a striped cone with a pompom, tipped over the antenna */
+#pt-party .pp-hat { position: absolute; top: -14%; left: 50%; width: 38%; height: 46%; transform: translateX(-12%) rotate(16deg); transform-origin: 50% 100%; }
+#pt-party .pp-hat::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(135deg, var(--pp-y) 0 5px, #ff5a8a 5px 10px); }
+#pt-party .pp-hat1::before { background: repeating-linear-gradient(135deg, var(--pp-k) 0 5px, var(--pp-g) 5px 10px); }
+#pt-party .pp-hat2::before { background: repeating-linear-gradient(135deg, var(--pp-c) 0 5px, var(--pp-y) 5px 10px); }
+#pt-party .pp-hat::after { content: ""; position: absolute; top: -12%; left: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%);
+  background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+#pt-party .pp-txt { min-width: 0; }
+#pt-party .pp-kick { margin: 0 0 6px; font: 600 13px/1.3 var(--font-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--pp-y); }
+#pt-party .pp-h { margin: 0 0 8px; font: 600 clamp(24px, 2.7vw, 34px)/1.12 var(--font-sans); letter-spacing: .005em; color: #fff; text-wrap: balance; }
+#pt-party .pp-sub { margin: 0 0 14px; font: 400 16px/1.45 var(--font-sans); color: #e4e9f5; }
+#pt-party .pp-sub b.pp-who { font-weight: 600; }
+#pt-party .pp-cd { font: 600 18px/1 var(--font-serif); color: #fff; padding: 3px 9px; border-radius: 8px; background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.22); text-shadow: 0 0 12px rgba(120,170,255,.75); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#pt-party .pp-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+#pt-party .pp-chip { min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08);
+  color: #fff; font: 500 15px/1 var(--font-sans); cursor: pointer; white-space: nowrap; transition: background .15s, transform .15s, border-color .15s; }
+#pt-party .pp-chip:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5); transform: translateY(-1px); }
+#pt-party .pp-chip:focus-visible { outline: 3px solid var(--pp-y); outline-offset: 2px; }
+#pt-party .pp-chip.is-main { background: var(--pp-y); color: #1b1408; border-color: var(--pp-y); font-weight: 600; }
+#pt-party .pp-chip.is-main:hover { background: #ffd65e; }
+#pt-party .pp-chip.is-pop { width: 40px; padding: 0; font-size: 18px; }
+
+/* F2. The ten races at a glance (computers and tablets; phones use their own list, ops/phone.js P2). Site colours, so it follows the
+       viewer's colour theme. */
+#pt-board { margin: 16px 0 6px; padding: 16px 18px 12px; border-radius: 14px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+#pt-board .pb-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+#pt-board .pb-h { margin: 0; font: 600 19px/1.2 var(--font-sans); color: var(--title, var(--color-fg)); }
+#pt-board .pb-sub { margin: 0; font: 400 14px/1.4 var(--font-sans); color: var(--color-fg-muted); }
+#pt-board .pb-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+#pt-board .pb-l2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(40% + 4px); }
+#pt-board .pb-t { --ai: var(--color-fg-muted); width: 100%; height: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 10px 12px; border-radius: 10px; text-align: left; cursor: pointer; color: var(--color-fg); font: inherit;
+  background: var(--card-inset); border: 1px solid var(--color-border-line); border-left: 4px solid var(--ai); transition: transform .15s, box-shadow .15s, border-color .15s; }
+#pt-board .pb-t:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px var(--ai); border-color: var(--ai); }
+#pt-board .pb-t:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#pt-board .pb-n { display: flex; align-items: center; gap: 6px; font: 500 14px/1.2 var(--font-sans); color: var(--color-fg-muted); }
+#pt-board .pb-i { font-size: 15px; }
+#pt-board .pb-w { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font: 600 15px/1.2 var(--font-sans); color: var(--ai); }
+#pt-board .pb-w .ai-robot { margin: 0; }
+#pt-board .pb-tag { font: 500 12px/1 var(--font-serif); letter-spacing: .03em; color: var(--color-fg-muted); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px 6px; }
+#pt-board .pb-lv { color: var(--color-fg-muted); font-weight: 500; }
+#pt-board .pb-p { margin-top: auto; font: 600 18px/1.1 var(--font-serif); font-variant-numeric: tabular-nums; }
+#pt-board .pb-p.up { color: var(--color-ok); } #pt-board .pb-p.down { color: var(--color-bad); }
+#pt-board .pb-side { margin-top: 12px; }
+#pt-board .pb-side-h { margin: 0 0 8px; font: 500 13px/1.3 var(--font-serif); letter-spacing: .04em; color: var(--color-fg-muted); }
+#pt-board .pb-f { margin: 12px 0 2px; font: 400 13px/1.45 var(--font-sans); color: var(--color-fg-muted); }
+@media (max-width: 1100px) { #pt-board { padding: 14px 14px 10px; } #pt-board .pb-l { gap: 8px; } #pt-board .pb-t { padding: 9px 10px; } #pt-board .pb-p { font-size: 17px; } }
+
+/* F3. The festive frame on every page during the party: a thin moving line in the three AI colours along the top of the screen, a
+       shimmer on the Season 1 badge and a warm edge on the front card. */
+html.pt-party-on body::after { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 9990; pointer-events: none;
+  background: linear-gradient(90deg, #d97757, #f5c542, #4f8ff7, #f2f2f2, #3ddc84, #d97757); background-size: 300% 100%; }
+html.pt-party-on .st-s1-badge { background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; }
+html.pt-party-on header.st-head > .pt-welcome.pt-hero { box-shadow: 0 0 0 1px rgba(245,197,66,.35), 0 14px 40px -24px rgba(245,197,66,.55); }
+html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-board { display: none; }
+
+/* F4. Confetti and the note at the finish */
+.pt-confetti { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+.pp-toast { position: fixed; left: 50%; bottom: calc(24px + var(--pt-bar-h, 0px)); z-index: 9997; max-width: min(92vw, 520px); padding: 14px 18px; border-radius: 12px;
+  transform: translate(-50%, 20px); opacity: 0; transition: opacity .35s, transform .35s; pointer-events: none;
+  background: linear-gradient(135deg, #1d1436, #0f1d3a); color: #fff; border: 1px solid rgba(255,255,255,.25); font: 500 16px/1.4 var(--font-sans);
+  box-shadow: 0 16px 40px -16px rgba(0,0,0,.7); text-align: center; }
+.pp-toast.is-in { opacity: 1; transform: translate(-50%, 0); }
+
+/* F5. Motion, only for visitors who did not ask for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  #pt-party { animation: pp-border 9s linear infinite; }
+  #pt-party .pp-grid::after { animation: pp-scan 7s ease-in-out infinite; }
+  #pt-party .pp-bunting i { animation: pp-swing 2.8s ease-in-out infinite; }
+  #pt-party .pp-bunting i:nth-child(even) { animation-delay: -1.4s; }
+  #pt-party .pp-bot { animation: pp-bob 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  #pt-party .pp-bot.is-first { animation-name: pp-hop; }
+  html.pt-party-on body::after { animation: pp-line 6s linear infinite; }
+  html.pt-party-on .st-s1-badge { animation: pp-shine 3.6s ease-in-out infinite; }
+}
+@keyframes pp-border { to { background-position: 0 0, 0 0, 0 0, 0 0, 300% 0; } }
+@keyframes pp-scan { 0% { left: -25%; } 60%, 100% { left: 110%; } }
+@keyframes pp-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes pp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes pp-hop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-9px) rotate(-3deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes pp-line { to { background-position: 300% 0; } }
+@keyframes pp-shine { 0% { background-position: 150% 0; } 55%, 100% { background-position: -100% 0; } }
+
+/* F6. Phones (700 px and under): the same banner, compact, so the podium is still on the first screen */
+@media (max-width: 700px) {
+  html.pt-party-on .st > #pt-party { order: 0; }   /* the phone page orders its blocks (index.html: .st > *); the banner comes first */
+  #pt-party { margin: 2px 0 12px; padding: 24px 12px 12px; border-radius: 14px; }
+  #pt-party .pp-in { grid-template-columns: auto 1fr; grid-template-areas: "b t" "n n"; gap: 10px 12px; }
+  #pt-party .pp-bots { padding: 12px 0 0; gap: 6px; }
+  #pt-party .pp-bot-n, #pt-party .pp-lead { display: none; }
+  #pt-party .pp-bot.is-first::before { bottom: -4px; height: 26px; }
+  #pt-party .pp-kick { margin-bottom: 4px; font-size: 12px; letter-spacing: .08em; }
+  #pt-party .pp-h { margin-bottom: 6px; font-size: 19px; line-height: 1.15; }
+  #pt-party .pp-sub { margin: 0; font-size: 14px; }
+  #pt-party .pp-cd { font-size: 15px; padding: 2px 7px; }
+  #pt-party .pp-nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: 0 -14px; padding: 2px 14px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #pt-party .pp-nav::-webkit-scrollbar { display: none; }
+  #pt-party .pp-chip { flex: 0 0 auto; font-size: 15px; min-height: 42px; }
+  #pt-party .pp-chip.is-pop { width: 42px; }
+}

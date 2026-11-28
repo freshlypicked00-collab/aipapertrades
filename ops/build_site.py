@@ -462,6 +462,12 @@ POLISH_JS = open(os.path.join(_pol, 'polish.js')).read() if os.path.exists(os.pa
 # 700 px wide and under, so computers draw what they drew before. Reverse the pass by emptying them.
 PHONE_CSS = open(os.path.join(_pol, 'phone.css')).read() if os.path.exists(os.path.join(_pol, 'phone.css')) else ''
 PHONE_JS = open(os.path.join(_pol, 'phone.js')).read() if os.path.exists(os.path.join(_pol, 'phone.js')) else ''
+# The finale layer (owner, Sat Nov 28: "make the website themed for the last day of the race ... look like a party ... improve the UI ...
+# make it easy, people complain it's not easy to track"). Two files of its own, added last: a party banner and confetti on the Overview, a
+# "ten races at a glance" board on computers and tablets, a festive frame. On by itself from Nov 28 to Dec 5 (ET); looks and navigation
+# only, no new numbers. Reverse it with PARTY = false in ops/finale.js, or by emptying both files.
+FINALE_CSS = open(os.path.join(_pol, 'finale.css')).read() if os.path.exists(os.path.join(_pol, 'finale.css')) else ''
+FINALE_JS = open(os.path.join(_pol, 'finale.js')).read() if os.path.exists(os.path.join(_pol, 'finale.js')) else ''
 
 html = f"""<!doctype html>
 <html lang="en">
@@ -509,6 +515,7 @@ html = f"""<!doctype html>
 {TERMINAL}
 {POLISH_CSS}
 {PHONE_CSS}
+{FINALE_CSS}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>window.d3 || document.write('<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"><\\/script>');   /* the same d3 from a second CDN if cdnjs is down (all three AIs agreed, Oct 30) */</script>
@@ -554,6 +561,9 @@ html = f"""<!doctype html>
 </script>
 <script>
 {PHONE_JS}
+</script>
+<script>
+{FINALE_JS}
 </script>
 </body>
 </html>
