@@ -244,20 +244,36 @@ def run(mid):
             try:
                 text, meta = openrouter(key, model, q, 'plugin' if SEARCH else 'none', 'high')
             except urllib.error.HTTPError as e:
-                # Nov 28: with little credit left OpenRouter refuses a request that could cost more than the credit ("... can only
-                # afford N" tokens), though a normal answer costs far less. Ask once more for an answer that fits: at most ASK_CAP
-                # tokens and never more than 85% of what the credit can pay for. The answer's note says so.
+                # Nov 28: with little credit left OpenRouter refuses a request that could cost more than the credit, though a normal
+                # answer costs far less. It says so in two ways ("... can only afford N" tokens, or "maximum cost exceeds your
+                # available credits"). Ask again for an answer that fits: at most ASK_CAP tokens (and never more than 85% of what
+                # the credit can pay for, when it says), then shorter still. A refused request costs nothing. The answer's note says so.
                 import re as _re
                 try:
                     _body = e.read().decode()
                 except Exception:
                     _body = ''
-                _m = _re.search(r'can only afford (\d+)', _body)
-                _cap = min(int(os.environ.get('ASK_CAP') or 12000), int(int(_m.group(1)) * 0.85)) if _m else 0
-                if e.code != 402 or _cap < 2500:
+                if e.code != 402:
                     raise RuntimeError(f'HTTP {e.code}: {_body[:400]}')
-                text, meta = openrouter(key, model, q, 'none', 'medium', max_tokens=_cap)
-                meta['note'] = f'low credit: answered within {_cap} tokens (reasoning effort medium, no web search)'
+                _m = _re.search(r'can only afford (\d+)', _body)
+                _top = int(os.environ.get('ASK_CAP') or 12000)
+                _caps = [c for c in ([min(_top, int(int(_m.group(1)) * 0.85))] if _m else [_top]) + [6000, 3500] if c >= 2500]
+                _caps = sorted(set(_caps), reverse=True)
+                text = None
+                for _cap in _caps:
+                    try:
+                        text, meta = openrouter(key, model, q, 'none', 'medium', max_tokens=_cap)
+                        meta['note'] = f'low credit: answered within {_cap} tokens (reasoning effort medium, no web search)'
+                        break
+                    except urllib.error.HTTPError as e2:
+                        try:
+                            _body = e2.read().decode()
+                        except Exception:
+                            _body = ''
+                        if e2.code != 402:
+                            raise RuntimeError(f'HTTP {e2.code}: {_body[:400]}')
+                if text is None:
+                    raise RuntimeError(f'HTTP 402 (even for a {_caps[-1]}-token answer): {_body[:400]}')
         else:
             text, meta = openai(key, model, q, SEARCH)
         answers[mid] = {'model': model, 'answer': text, 'meta': meta}
