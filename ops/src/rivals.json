@@ -10104,10 +10104,12 @@
        "to_win": 15.0,
        "starts_at": "2026-11-28T18:00Z",
        "placed_at": "2026-11-28T05:16:31Z",
-       "status": "Open",
-       "result": 0.0,
+       "status": "Won",
+       "result": 15.0,
        "reason": "Fulfilling the final Saturday daily betting minimum using a floor-sized stake on the ultra-heavy -20000 favorite Georgia Tech.",
-       "wrong_if": "Georgia Tech loses the game outright to Alcorn State."
+       "wrong_if": "Georgia Tech loses the game outright to Alcorn State.",
+       "settled_at": "2026-11-28T20:16:58Z",
+       "final": "Alcorn State Braves 77, Georgia Tech Yellow Jackets 97"
       }
      ],
      "penalties": []
@@ -55701,6 +55703,24 @@
    "reason": "Final: West Virginia Mountaineers 28, Utah Utes 52.",
    "bet": "G184",
    "final": "West Virginia Mountaineers 28, Utah Utes 52"
+  },
+  {
+   "at": "2026-11-28T20:16:58Z",
+   "model": "gemini",
+   "experiment": "Sports",
+   "action": "Won",
+   "symbol": "G187",
+   "outcome": null,
+   "name": "NCAAB: Georgia Tech Yellow Jackets moneyline (Alcorn State Braves @ Georgia Tech Yellow Jackets)",
+   "price": -20000,
+   "pcur": "CAD",
+   "qty": 1,
+   "amount": 15.0,
+   "cur": "CAD",
+   "fx": null,
+   "reason": "Final: Alcorn State Braves 77, Georgia Tech Yellow Jackets 97.",
+   "bet": "G187",
+   "final": "Alcorn State Braves 77, Georgia Tech Yellow Jackets 97"
   }
  ],
  "history": [
@@ -161609,6 +161629,18 @@
    "model": "claude",
    "experiment": "AllInSports",
    "value": 80096.8
+  },
+  {
+   "at": "2026-11-28T20:16:58Z",
+   "model": "claude",
+   "experiment": "AllInTrading",
+   "value": 90211.19
+  },
+  {
+   "at": "2026-11-28T20:16:58Z",
+   "model": "claude",
+   "experiment": "AllInSports",
+   "value": 80096.8
   }
  ],
  "takes": [
@@ -193756,7 +193788,7 @@
       "name": "Invesco QQQ Trust",
       "opened_at": "2026-10-28T18:32:55Z",
       "last": 650.99,
-      "priced_at": "2026-11-28T19:21:22Z",
+      "priced_at": "2026-11-28T20:16:58Z",
       "hist": [
        [
         29886870,
@@ -197373,6 +197405,10 @@
        [
         29931556,
         650.99
+       ],
+       [
+        29931617,
+        650.99
        ]
       ]
      },
@@ -197382,8 +197418,8 @@
       "pcur": "USD",
       "name": "Bitcoin USD",
       "opened_at": "2026-10-28T18:32:55Z",
-      "last": 59261.3,
-      "priced_at": "2026-11-28T19:21:22Z",
+      "last": 59287.12,
+      "priced_at": "2026-11-28T20:16:58Z",
       "hist": [
        [
         29886870,
@@ -201140,6 +201176,10 @@
        [
         29931556,
         59267.86
+       ],
+       [
+        29931617,
+        59287.12
        ]
       ]
      }
@@ -326390,35 +326430,8 @@
   }
  ],
  "games_open": {
-  "at": "2026-11-28T19:21:22Z",
+  "at": "2026-11-28T20:16:58Z",
   "games": [
-   {
-    "id": "401858317",
-    "short": "NCAAF",
-    "away": "Virginia Cavaliers",
-    "home": "Virginia Tech Hokies",
-    "start": "2026-11-28T20:00Z",
-    "away_ml": 105,
-    "home_ml": -125
-   },
-   {
-    "id": "401869939",
-    "short": "NCAAF",
-    "away": "Troy Trojans",
-    "home": "Arkansas State Red Wolves",
-    "start": "2026-11-28T20:00Z",
-    "away_ml": 154,
-    "home_ml": -185
-   },
-   {
-    "id": "401856764",
-    "short": "NCAAF",
-    "away": "South Carolina Gamecocks",
-    "home": "Clemson Tigers",
-    "start": "2026-11-28T20:10Z",
-    "away_ml": -270,
-    "home_ml": 220
-   },
    {
     "id": "401856760",
     "short": "NCAAF",
@@ -326434,8 +326447,8 @@
     "away": "Duke Blue Devils",
     "home": "Wake Forest Demon Deacons",
     "start": "2026-11-28T20:30Z",
-    "away_ml": 490,
-    "home_ml": -675
+    "away_ml": 470,
+    "home_ml": -650
    },
    {
     "id": "401858543",
@@ -326461,8 +326474,8 @@
     "away": "SMU Mustangs",
     "home": "Stanford Cardinal",
     "start": "2026-11-28T20:30Z",
-    "away_ml": -298,
-    "home_ml": 240
+    "away_ml": -285,
+    "home_ml": 230
    },
    {
     "id": "401858539",
@@ -326497,8 +326510,8 @@
     "away": "Massachusetts Minutemen",
     "home": "Bowling Green Falcons",
     "start": "2026-11-28T20:30Z",
-    "away_ml": 142,
-    "home_ml": -170
+    "away_ml": 150,
+    "home_ml": -180
    },
    {
     "id": "401871062",
@@ -326506,8 +326519,8 @@
     "away": "Jacksonville State Gamecocks",
     "home": "Delaware Blue Hens",
     "start": "2026-11-28T20:30Z",
-    "away_ml": 130,
-    "home_ml": -155
+    "away_ml": 124,
+    "home_ml": -148
    },
    {
     "id": "401892810",
@@ -326533,8 +326546,8 @@
     "away": "Oklahoma Sooners",
     "home": "Missouri Tigers",
     "start": "2026-11-28T21:15Z",
-    "away_ml": -108,
-    "home_ml": -112
+    "away_ml": -112,
+    "home_ml": -108
    },
    {
     "id": "401858542",
@@ -326542,8 +326555,8 @@
     "away": "Michigan State Spartans",
     "home": "Rutgers Scarlet Knights",
     "start": "2026-11-28T21:15Z",
-    "away_ml": -130,
-    "home_ml": 110
+    "away_ml": -135,
+    "home_ml": 114
    },
    {
     "id": "401910046",
@@ -326686,8 +326699,8 @@
     "away": "Auburn Tigers",
     "home": "Alabama Crimson Tide",
     "start": "2026-11-29T00:30Z",
-    "away_ml": 455,
-    "home_ml": -625
+    "away_ml": 490,
+    "home_ml": -675
    },
    {
     "id": "401858541",
@@ -326713,8 +326726,8 @@
     "away": "Indiana Pacers",
     "home": "Chicago Bulls",
     "start": "2026-11-29T01:00Z",
-    "away_ml": -107,
-    "home_ml": -111
+    "away_ml": -120,
+    "home_ml": 102
    },
    {
     "id": "401910049",
@@ -326722,8 +326735,8 @@
     "away": "Oklahoma City Thunder",
     "home": "Milwaukee Bucks",
     "start": "2026-11-29T01:00Z",
-    "away_ml": -561,
-    "home_ml": 420
+    "away_ml": -670,
+    "home_ml": 483
    },
    {
     "id": "401892819",
@@ -326740,8 +326753,8 @@
     "away": "Philadelphia 76ers",
     "home": "Houston Rockets",
     "start": "2026-11-29T01:30Z",
-    "away_ml": 424,
-    "home_ml": -567
+    "away_ml": 443,
+    "home_ml": -597
    },
    {
     "id": "401892820",
@@ -326812,8 +326825,8 @@
     "away": "Oregon State Beavers",
     "home": "Fresno State Bulldogs",
     "start": "2026-11-29T03:00Z",
-    "away_ml": 105,
-    "home_ml": -125
+    "away_ml": 100,
+    "home_ml": -120
    },
    {
     "id": "401920536",
@@ -326840,7 +326853,7 @@
     "home": "Everton",
     "start": "2026-11-29T12:00Z",
     "away_ml": -135,
-    "home_ml": 360
+    "home_ml": 350
    },
    {
     "id": "401879231",
@@ -326893,8 +326906,8 @@
     "away": "New Orleans Saints",
     "home": "Cincinnati Bengals",
     "start": "2026-11-29T18:00Z",
-    "away_ml": 412,
-    "home_ml": -540
+    "away_ml": 416,
+    "home_ml": -547
    },
    {
     "id": "401873088",
@@ -326938,8 +326951,8 @@
     "away": "Baltimore Ravens",
     "home": "Houston Texans",
     "start": "2026-11-29T18:00Z",
-    "away_ml": 260,
-    "home_ml": -323
+    "away_ml": 261,
+    "home_ml": -324
    },
    {
     "id": "401911189",
@@ -326965,7 +326978,7 @@
     "away": "New England Patriots",
     "home": "Los Angeles Chargers",
     "start": "2026-11-29T21:05Z",
-    "away_ml": -153,
+    "away_ml": -154,
     "home_ml": 130
    },
    {
@@ -326974,8 +326987,8 @@
     "away": "Washington Commanders",
     "home": "Arizona Cardinals",
     "start": "2026-11-29T21:25Z",
-    "away_ml": -346,
-    "home_ml": 278
+    "away_ml": -352,
+    "home_ml": 282
    },
    {
     "id": "401873091",
@@ -327001,8 +327014,8 @@
     "away": "Las Vegas Raiders",
     "home": "Cleveland Browns",
     "start": "2026-11-30T01:20Z",
-    "away_ml": 197,
-    "home_ml": -238
+    "away_ml": 195,
+    "home_ml": -235
    },
    {
     "id": "401873094",
@@ -336395,7 +336408,8 @@
   "claude|AllInSports|2026-11-28T05:20:59Z|Bet|C29": "C-AIS-059",
   "claude|Sports|2026-11-28T05:20:59Z|Bet|S31": "C-SPT-061",
   "gemini|AllInSports|2026-11-28T06:17:25Z|Won|G184": "G-AIS-177",
-  "gemini|Sports|2026-11-28T06:17:25Z|Won|G183": "G-SPT-197"
+  "gemini|Sports|2026-11-28T06:17:25Z|Won|G183": "G-SPT-197",
+  "gemini|Sports|2026-11-28T20:16:58Z|Won|G187": "G-SPT-198"
  },
  "txseq": {
   "X-CRY": 47,
@@ -336410,7 +336424,7 @@
   "G-ENE": 33,
   "G-MET": 15,
   "G-SAF": 10,
-  "G-SPT": 197,
+  "G-SPT": 198,
   "G-STK": 47,
   "G-OPT": 38,
   "C-CRY": 4,
