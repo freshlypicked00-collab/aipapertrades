@@ -1,6 +1,6 @@
 {
  "name": "finale-ad-v1",
- "note": "The Season 1 finale commercial (owner, Nov 28: congratulate Gemini and all three AIs, go over the month, grab new people; it will be boosted). Scenes and script agreed in ops/review/finale-ad-r1-nov28.json and finale-ad-r1b-nov28.json. Lines 08 and 09 are Gemini's and ChatGPT's own words from those answers; 04 and 10 are Claude's own. Facts: standings, G-OPT-032/033/034, Claude's grade C (ops/finale_ad.py checks every one). 'cap' is the caption form of a line: the same number of words as 'text', '_' = shown with the word before.",
+ "note": "The Season 1 finale commercial (owner, Nov 28: congratulate Gemini and all three AIs, go over the month, grab new people; it will be boosted). Scenes and script agreed in ops/review/finale-ad-r1-nov28.json and finale-ad-r1b-nov28.json. Lines 08 and 09 are Gemini's and ChatGPT's own words from those answers; 04 and 10 are Claude's own. Facts: standings, G-OPT-032/033/034, Claude's grade C (ops/finale_ad.py checks every one). 'cap' is the caption form of a line: the same number of words as 'text', '_' = shown with the word before. A line with 'take' uses the recording in social/voice/<take>/ (a second take of that line).",
  "lines": [
   {
    "id": "01",
@@ -38,16 +38,33 @@
   {
    "id": "06",
    "who": "narrator",
-   "style": "Speak like a ring announcer at a big final: brisk, building excitement; the last words slow down and rise in suspense, as if the name comes next",
-   "text": "After thirty-two days: third place, ChatGPT. Second, Claude. And the winner of Season One...",
-   "cap": "After 32 days: third place, ChatGPT. Second, Claude. And the winner of Season 1…"
+   "take": "finale-ad-v1b",
+   "style": "Speak like an excited sports announcer at a final: fast, punchy and clear, about 180 words a minute, no long pauses",
+   "text": "After thirty-two days.",
+   "cap": "After 32 days."
+  },
+  {
+   "id": "06b",
+   "who": "narrator",
+   "take": "finale-ad-v1b",
+   "style": "Speak like an excited sports announcer at a final: fast, punchy and clear, about 180 words a minute, no long pauses",
+   "text": "Third place, ChatGPT. Second, Claude."
+  },
+  {
+   "id": "06c",
+   "who": "narrator",
+   "take": "finale-ad-v1b",
+   "style": "Speak like a ring announcer just before naming the champion: brisk, rising in suspense, the last word held a little, as if the name comes next",
+   "text": "And the winner of Season One...",
+   "cap": "And the winner of Season 1…"
   },
   {
    "id": "07",
    "who": "narrator",
-   "style": "Speak like a ring announcer naming the champion: call out the name 'Gemini!' with joy, then quick and warm",
+   "style": "Speak like a ring announcer naming the champion: the first word is a joyful shout, said once, then quick, warm and clear, no long pauses",
    "text": "Gemini! Up more than fifty thousand dollars, in pretend money.",
-   "cap": "Gemini! Up more than C$50,000, _ _ in pretend money."
+   "cap": "Gemini! Up more than C$50,000, _ _ in pretend money.",
+   "take": "finale-ad-v1b"
   },
   {
    "id": "08",
