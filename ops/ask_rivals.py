@@ -26,11 +26,25 @@ def keys():
 
 
 def gemini(key, model, prompt, search):
-    body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}] + [{'inline_data': {'mime_type': m, 'data': d}} for _, m, d in globals().get('IMAGES', [])]}]}
-    if search:
-        body['tools'] = [{'google_search': {}}]
-    j = R.get_json(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}',
-                   {'Content-Type': 'application/json'}, json.dumps(body).encode(), timeout=R.MODEL_TIMEOUT)
+    # Nov 28 (owner: "I want you guys to watch the video over and agree"): a .mp4 in the attachment list goes to Gemini as a video file
+    # (it watches and hears it; sampled at VIDEO_FPS frames a second, and at the API's own rate if that setting is refused).
+    # ChatGPT cannot take video files through OpenRouter: it reviews the frame sheets attached as pictures.
+    imgs = [{'inline_data': {'mime_type': m, 'data': d}} for _, m, d in globals().get('IMAGES', [])]
+    vids = globals().get('VIDEOS', [])
+
+    def call(fps):
+        vp = [dict({'inline_data': {'mime_type': 'video/mp4', 'data': d}}, **({'video_metadata': {'fps': fps}} if fps else {})) for _, d in vids]
+        body = {'contents': [{'role': 'user', 'parts': vp + [{'text': prompt}] + imgs}]}
+        if search:
+            body['tools'] = [{'google_search': {}}]
+        return R.get_json(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}',
+                          {'Content-Type': 'application/json'}, json.dumps(body).encode(), timeout=R.MODEL_TIMEOUT)
+    try:
+        j = call(VIDEO_FPS if vids else 0)
+    except urllib.error.HTTPError as e:
+        if not vids or e.code != 400:
+            raise
+        j = call(0)
     cand = j['candidates'][0]
     gm = cand.get('groundingMetadata') or {}
     text = ''.join(p.get('text', '') for p in cand.get('content', {}).get('parts', []))
@@ -38,7 +52,7 @@ def gemini(key, model, prompt, search):
                   'finish': cand.get('finishReason'), 'usage': j.get('usageMetadata')}
 
 
-def openrouter(key, model, prompt, variant='plugin', effort=None):
+def openrouter(key, model, prompt, variant='plugin', effort=None, max_tokens=None):
     hdr = {'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', 'HTTP-Referer': R.SITE, 'X-Title': 'Paper Trades'}
     _im = globals().get('IMAGES', [])
     body = {'model': model, 'messages': [{'role': 'user', 'content': prompt if not _im else [{'type': 'text', 'text': prompt}] + [{'type': 'image_url', 'image_url': {'url': f'data:{m};base64,{d}'}} for _, m, d in _im]}]}
@@ -50,6 +64,8 @@ def openrouter(key, model, prompt, variant='plugin', effort=None):
         body['web_search_options'] = {'search_context_size': 'medium'}
     if effort:
         body['reasoning'] = {'effort': effort}
+    if max_tokens:
+        body['max_tokens'] = int(max_tokens)
     j = R.get_json('https://openrouter.ai/api/v1/chat/completions', hdr, json.dumps(body).encode(), timeout=R.MODEL_TIMEOUT)
     msg = j['choices'][0]['message']
     ann = msg.get('annotations') or []
@@ -165,7 +181,18 @@ _mine = f'ops/review/claude-votes-{NAME}.json'
 if os.path.exists(_mine) and _mine not in files:
     files.append(_mine)
 IMAGES = []   # screenshots (owner, Nov 3: a mobile design review needs the AIs to SEE the pages): .png/.jpg files go as pictures, in order
+VIDEOS = []   # .mp4 files (owner, Nov 28: the AIs watch a video before agreeing on it): Gemini only, see gemini()
+VIDEO_FPS = 4
 for f in files:
+    if f.lower().endswith('.mp4'):
+        try:
+            import base64 as _b64v
+            VIDEOS.append((f, _b64v.b64encode(open(f, 'rb').read()).decode()))
+            q += (f'\n\n===== VIDEO {len(VIDEOS)}: {f} (attached as a video file for Gemini, with its sound; ChatGPT cannot take video files '
+                  'and reviews the frame sheets attached as pictures instead) =====')
+        except Exception as e:
+            q += f'\n\n===== VIDEO: {f} (could not be read: {e}) ====='
+        continue
     if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
         try:
             import base64 as _b64
@@ -198,7 +225,23 @@ def run(mid):
         if mid == 'gemini':
             text, meta = gemini(key, model, q, SEARCH)
         elif kind == 'openrouter':
-            text, meta = openrouter(key, model, q, 'plugin' if SEARCH else 'none', 'high')
+            try:
+                text, meta = openrouter(key, model, q, 'plugin' if SEARCH else 'none', 'high')
+            except urllib.error.HTTPError as e:
+                # Nov 28: with little credit left OpenRouter refuses a request that could cost more than the credit ("... can only
+                # afford N" tokens), though a normal answer costs far less. Ask once more for an answer that fits: at most ASK_CAP
+                # tokens and never more than 85% of what the credit can pay for. The answer's note says so.
+                import re as _re
+                try:
+                    _body = e.read().decode()
+                except Exception:
+                    _body = ''
+                _m = _re.search(r'can only afford (\d+)', _body)
+                _cap = min(int(os.environ.get('ASK_CAP') or 12000), int(int(_m.group(1)) * 0.85)) if _m else 0
+                if e.code != 402 or _cap < 2500:
+                    raise RuntimeError(f'HTTP {e.code}: {_body[:400]}')
+                text, meta = openrouter(key, model, q, 'none', 'medium', max_tokens=_cap)
+                meta['note'] = f'low credit: answered within {_cap} tokens (reasoning effort medium, no web search)'
         else:
             text, meta = openai(key, model, q, SEARCH)
         answers[mid] = {'model': model, 'answer': text, 'meta': meta}
