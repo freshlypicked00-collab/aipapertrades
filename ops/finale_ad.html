@@ -51,7 +51,7 @@ canvas#confetti { left: 0; top: 0; z-index: 2; }
 #cap .who { position: absolute; left: 0; right: 0; top: -44px; text-align: center; font: 700 26px/34px "Plex Mono"; letter-spacing: .14em; }
 #cap .txt { position: relative; text-wrap: balance; text-align: center; font: 700 68px/78px "Plex Sans"; letter-spacing: .005em;
   text-shadow: 0 0 10px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.9), 0 5px 0 rgba(0,0,0,.55); }
-#cap .txt span { position: relative; display: inline-block; margin: 0 .11em; transform-origin: 50% 70%; }
+#cap .txt span { position: relative; display: inline-block; margin: 0 .15em; transform-origin: 50% 70%; }
 /* robots */
 .bot { left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; transform-origin: 50% 50%; }
 .bot svg { left: 0; top: 0; width: 200px; height: 200px; overflow: visible; }
@@ -108,6 +108,7 @@ canvas#confetti { left: 0; top: 0; z-index: 2; }
 .sr .s { left: 210px; top: 60px; font: 500 26px/32px "Plex Sans"; color: #cfc6b3; white-space: nowrap; }
 .sr .a { right: 20px; top: 5px; font: 700 48px/54px "Plex Mono"; letter-spacing: -.02em; }
 .sr .myst { left: 208px; top: 17px; font: 700 60px/66px "Plex Mono"; letter-spacing: .3em; color: var(--gold); }
+#winsbg { left: 52px; top: 1172px; width: 906px; height: 108px; border-radius: 18px; background: linear-gradient(180deg, rgba(30,24,8,.94), rgba(10,9,6,.94)); border: 3px solid #f5c542; box-shadow: 0 0 40px rgba(245,197,66,.28), 0 14px 30px rgba(0,0,0,.6); }
 #wins { left: 0; width: 1010px; top: 1182px; text-align: center; font: 700 80px/88px "Plex Sans"; letter-spacing: .01em; white-space: nowrap;
   background: linear-gradient(180deg, #fff3c4, #f5c542 55%, #d99a1b); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(245,197,66,.45)); }
 .rope { left: 30px; width: 1020px; height: 9px; border-radius: 5px; box-shadow: 0 3px 0 rgba(0,0,0,.5); }
@@ -119,7 +120,8 @@ canvas#confetti { left: 0; top: 0; z-index: 2; }
 #qsub { left: 85px; width: 840px; top: 956px; text-align: center; white-space: nowrap; }
 #qtxt { left: 105px; width: 800px; top: 1022px; height: 270px; display: flex; align-items: center; justify-content: center; }
 #qtxt div { position: relative; text-wrap: balance; text-align: center; font: 700 74px/86px "Plex Sans"; text-shadow: 0 5px 0 rgba(0,0,0,.5), 0 0 24px rgba(0,0,0,.8); }
-#qtxt span { position: relative; display: inline-block; margin: 0 .1em; }
+#qtxt span { position: relative; display: inline-block; margin: 0 .13em; }
+#qtxt em { font-style: normal; }
 /* end */
 #logo { left: 0; top: 0; width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 50%; box-shadow: 0 0 0 5px rgba(255,255,255,.14), 0 0 90px rgba(61,220,132,.38), 0 24px 60px rgba(0,0,0,.6); }
 #e1 { left: 85px; width: 840px; top: 772px; text-align: center; font: 700 66px/76px "Plex Sans"; color: #fff; white-space: nowrap; }
@@ -234,7 +236,7 @@ for (let i = 0; i < 17; i++) { const f = el('i', '', '', bunt); f.style.left = (
 // --- hook
 const H = S.hook.f;
 const h1 = ['3 AIs', 'traded', 'for a', 'month.'].map(w => { const e = el('div', 'c h', w, H); e.style.font = '700 132px/140px "Plex Sans"'; return e; });
-const h2 = el('div', 'c h', 'Only <span style="position:static;color:#3ddc84">1</span> made money.', H); h2.style.font = '700 112px/120px "Plex Sans"';
+const h2 = el('div', 'c h', 'Only <span style="position:static;color:#3ddc84">1</span> made money.', H); h2.style.font = '700 98px/120px "Plex Sans"';
 const h3 = el('div', 'c tag', 'PRETEND MONEY · REAL PRICES', H); h3.style.color = '#ffb000'; h3.style.fontSize = '30px';
 const qs = AIS.map(() => el('div', 'q', '?', H));
 // --- race
@@ -291,6 +293,7 @@ const ropes = [0, 1, 2].map(i => { const r = el('div', 'rope', '', RB); r.style.
 const posts = [56, 994].map(x => { const p = el('div', 'post', '', RB); p.style.left = x + 'px'; return p; });
 const PODX = { claude: 285, gemini: 505, chatgpt: 725 }, PODH = { gemini: 130, claude: 84, chatgpt: 40 }, PODN = { gemini: '1', claude: '2', chatgpt: '3' };
 const pods = {}; AIS.forEach(a => { const p = el('div', 'pod', PODN[a], RB); p.style.left = (PODX[a] - 108) + 'px'; pods[a] = p; });
+const winsbg = el('div', '', '', RF); winsbg.id = 'winsbg';
 const wins = el('div', '', `${NAME[F.order[0]].toUpperCase()} WINS SEASON 1`, RF); wins.id = 'wins';
 const trophy = el('div', '', `<svg width="190" height="230" viewBox="0 0 95 115" style="overflow:visible"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#d99a1b"/><stop offset=".45" stop-color="#ffe680"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs>`
   + `<path d="M22 14H10c-3 0-5 2-5 5 0 14 8 24 20 27M73 14h12c3 0 5 2 5 5 0 14-8 24-20 27" fill="none" stroke="#e0a81f" stroke-width="7" stroke-linecap="round"/><path d="M22 14H10c-3 0-5 2-5 5 0 14 8 24 20 27M73 14h12c3 0 5 2 5 5 0 14-8 24-20 27" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round" opacity=".0"/>`
@@ -460,7 +463,7 @@ function trade(lt, t) {
   rows.forEach((r, i) => { const u = seg(t, g - 0.05 + i * 0.3, 0.3); T(r, { x: -40 * (1 - eOut(u)), y: 0, o: u * 2 }); });
   const tu = seg(t, sev - 0.08, 0.3); T(tot, { x: 0, y: 0, o: tu * 2 }); tot.querySelector('.v').style.transform = `scale(${lerp(1.5, 1, eOut(tu)).toFixed(3)})`; tot.querySelector('.v').style.transformOrigin = '100% 50%';
   const su = seg(t, c04 - 0.02, 0.22), hit = t - (c04 + 0.2), mv = eIO(seg(t, Math.max(c04 + 0.75, l5 - 0.42), 0.4));   // it lands on the card, then sits on its corner
-  T(stamp, { x: lerp(505, 858, mv), y: lerp(812, 594, mv) + (hit > 0 && hit < 0.25 ? Math.sin(hit * 60) * 5 * (1 - hit / 0.25) : 0), s: lerp(3.2, 1, eIn(su) * 0.4 + eOut(su) * 0.6) * lerp(1, 0.5, mv), r: lerp(-13, 9, mv), o: Math.min(su * 4, 1 - seg(t, out, 0.2)) });
+  T(stamp, { x: lerp(505, 502, mv), y: lerp(812, 492, mv) + (hit > 0 && hit < 0.25 ? Math.sin(hit * 60) * 5 * (1 - hit / 0.25) : 0), s: lerp(3.2, 1, eIn(su) * 0.4 + eOut(su) * 0.6) * lerp(1, 0.29, mv), r: lerp(-13, -8, mv), o: Math.min(su * 4, 1 - seg(t, out, 0.2)) });
   pop(stl, t, c04 + 0.28, 505 - stl.offsetWidth / 2, 1086, { out: Math.min(l5 - 0.1, out), plain: 1 });
   const ru = seg(t, l5 - 0.02, 0.4);
   T(res, { x: 0, y: 80 * (1 - eOut(ru)), s: 1, o: Math.min(ru * 2.5, 1 - seg(t, out, 0.2)) });
@@ -500,7 +503,7 @@ function ring(lt, t) {
   T(mat, { x: 0, y: 0, o: fade }); ropes.forEach(r => T(r, { x: 0, y: 0, o: fade * 0.9 })); posts.forEach(p => T(p, { x: 0, y: 0, o: fade }));
   AIS.forEach(a => { const up = eOut(seg(t, podT(a), 0.5)), h = PODH[a] * up, p = pods[a]; p.style.top = (1220 - h) + 'px'; p.style.height = (h + 160) + 'px'; p.style.lineHeight = '0px'; p.style.fontSize = '0px'; p.style.opacity = (fade * Math.min(1, up * 4)).toFixed(3);
     p.style.color = a === F.order[0] && rev > 0 ? '#f5c542' : '#8c8472'; p.style.borderColor = a === F.order[0] && rev > 0 ? '#f5c542' : '#5a5548'; });
-  const wu = seg(rev, 0.12, 0.4); T(wins, { x: 0, y: 0, s: wu <= 0 ? 0 : lerp(1.7, 1, eOut(wu)) * (1 + 0.012 * Math.sin(t * 7)), o: Math.min(wu * 3, 1 - seg(t, out, 0.22)) });
+  const wu = seg(rev, 0.12, 0.4); T(winsbg, { x: 0, y: 0, sx: wu <= 0 ? 0 : eBack(seg(rev, 0.08, 0.34), 1.2), sy: 1, o: Math.min(wu * 3, 1 - seg(t, out, 0.22)) }); T(wins, { x: 0, y: 0, s: wu <= 0 ? 0 : lerp(1.7, 1, eOut(wu)) * (1 + 0.012 * Math.sin(t * 7)), o: Math.min(wu * 3, 1 - seg(t, out, 0.22)) });
   const tu = seg(rev, 0.3, 0.55), g = F.order[0];
   T(trophy, { x: PODX[g] + 68, y: lerp(330, 737, eOut(tu)) + (tu >= 1 ? Math.sin(t * 2.6) * 5 : 0), r: lerp(-30, 8, eOut(tu)) + Math.sin(t * 2.2) * 3, s: 0.78, o: Math.min(tu * 4, 1 - seg(t, out, 0.2)) });
 }
@@ -508,7 +511,7 @@ function speak(lt, t) {
   const out = SC.speak.s1 - 0.05;
   const cur = SPK.find(s => t < LN[s.id].start + LN[s.id].dur + 0.26) || SPK[SPK.length - 1], l = LN[cur.id], a = cur.who;
   const vis = Math.min(seg(t, l.start - 0.1, 0.22), 1 - seg(t, l.start + l.dur + 0.04, 0.16), 1 - seg(t, out, 0.2));
-  if (qtxt.dataset.id !== cur.id) { qtxt.dataset.id = cur.id; const box = qtxt.firstChild; box.innerHTML = ''; box.style.fontSize = l.text.length > 52 ? '66px' : '74px'; box.style.lineHeight = l.text.length > 52 ? '78px' : '86px'; el('span', '', '“', box).style.color = COL[a]; cur.spans = l.cap.map(w => el('span', '', w === '_' ? '' : w, box)); el('span', '', '”', box).style.color = COL[a]; }
+  if (qtxt.dataset.id !== cur.id) { qtxt.dataset.id = cur.id; const box = qtxt.firstChild; box.innerHTML = ''; box.style.fontSize = l.text.length > 52 ? '66px' : '74px'; box.style.lineHeight = l.text.length > 52 ? '78px' : '86px'; const last = l.cap.map(w => w !== '_').lastIndexOf(true); cur.spans = l.cap.map((w, k) => el('span', '', w === '_' ? '' : (k === 0 ? `<em style="color:${COL[a]}">“</em>` : '') + w + (k === last ? `<em style="color:${COL[a]}">”</em>` : ''), box)); }
   qname.textContent = NAME[a].toUpperCase(); qname.style.color = COLT[a]; qname.style.opacity = vis; qname.style.transform = `translateY(${(16 * (1 - eOut(seg(t, l.start - 0.2, 0.3)))).toFixed(1)}px)`;
   qsub.innerHTML = `<span style="position:static;color:#f5c542">${PLACE[a]}</span> · IN ITS OWN WORDS`; qsub.style.color = '#cfc6b3'; qsub.style.opacity = vis;
   qtxt.style.opacity = vis;
