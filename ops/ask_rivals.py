@@ -218,9 +218,25 @@ print(f'question: {len(q):,} characters, {len(files)} files')
 answers = {}
 
 
+# Nov 28: the same question went to both AIs without saying who the reader is, and Gemini answered a line meant for "GEMINI" as if it
+# were one of the others (it congratulated Gemini on the win). Each AI is now told who it is, above the question (not for the weekly
+# drill, which brings its own question file).
+_WHO = {'gemini': 'GEMINI (Google)', 'chatgpt': 'CHATGPT (OpenAI)'}
+
+
+def _for(mid):
+    if os.environ.get('ASK_FILE') or mid not in _WHO:
+        return q
+    me = _WHO[mid].split()[0]
+    others = ' and '.join(x for x in ('CLAUDE', 'GEMINI', 'CHATGPT') if x != me)
+    return (f"WHO YOU ARE (from the race runner's records, authoritative): you are {_WHO[mid]}, one of the three AIs competing in "
+            f"PaperTrades.AI. Where this question speaks to {me} by name, that is you; {others} are the other two.\n\n") + q
+
+
 def run(mid):
     kind, key = K[mid]
     model = MODELS[mid]
+    q = _for(mid)
     try:
         if mid == 'gemini':
             text, meta = gemini(key, model, q, SEARCH)
