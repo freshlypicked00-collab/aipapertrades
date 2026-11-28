@@ -218,6 +218,59 @@
     board = sec; hero.after(sec);
   };
 
+  /* ---------- N1. ON EVERY RACE PAGE, ALL THE RACES IN ONE ROW (permanent: not part of the party switch) ----------
+     Before, a race page did not say which race it was except in a card title, and the only way to another race was the Menu or back to
+     the Overview. Now the top of each race page has one row: "All races" (back to the board) and every race, the one open now lit up.
+     The small dot is the colour of the AI that is first in that race (the standings data's own `leads` list; no dot when level). A
+     click keeps the AI being viewed, as the Menu does. */
+  var RACE_ORDER = KEYS.concat(['allin']);
+  var rnav = null, rnSig = '';
+  var leaderOf = function (k) {
+    var A = ais(), st; try { st = dash.baseData('standings'); } catch (e) { return null; }
+    if (!A || !Array.isArray(st) || !LEADS[k]) return null;
+    var who = null; st.forEach(function (x) { if (A[x.id] && (x.leads || []).indexOf(LEADS[k]) >= 0) who = x.id; });
+    return who;
+  };
+  var drawRaceNav = function () {
+    var tab = root.getAttribute('data-tab') || '', A = ais();
+    var key = null; KEYS.forEach(function (k) { if (TABOF[k] === tab) key = k; }); if (tab === 'allin') key = 'allin';
+    var page = key ? document.getElementById(tab) : null;
+    if (!page || !A) { if (rnav) rnav.remove(); rnav = null; rnSig = ''; return; }
+    var leaders = KEYS.map(function (k) { return leaderOf(k) || ''; });
+    var sig = [tab, leaders.join(), ph2()].join('|');
+    if (rnav && rnav.isConnected && rnav.parentNode === page && sig === rnSig) return;
+    if (!$(':scope > .pt-pagetop', page) && !later.__rn) { later.__rn = 1; later(function () { later.__rn = 0; rnSig = ''; drawRaceNav(); }, 900); }
+    rnSig = sig;
+    var label = function (k) { try { return LABEL[k] || k; } catch (e) { return k; } };
+    var nav = mk('nav', 'pt-rnav'); nav.setAttribute('aria-label', 'All the races');
+    var back = mk('button', 'pt-rn-all', '← All races'); back.type = 'button';
+    back.addEventListener('click', function () { count('nav/all-races', 'Race row: all races'); go('overview');
+      later(function () { spot(PH.matches ? $('#pt-races') : ($('#pt-board') || $('.st-crown-line'))); }, 120); });
+    nav.appendChild(back);
+    var row = mk('div', 'pt-rn-l');
+    RACE_ORDER.forEach(function (k, i) {
+      var isSide = k === 'allin', t = isSide ? 'allin' : TABOF[k], on = t === tab;
+      var b = mk('button', 'pt-rn-c' + (on ? ' is-on' : '') + (isSide ? ' is-side' : '')); b.type = 'button';
+      var who = isSide ? null : leaders[i];
+      if (who && A[who]) { var d = mk('i', 'pt-rn-d'); d.style.background = A[who].color; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+      b.appendChild(document.createTextNode(isSide ? 'High risk (side race)' : label(k)));
+      b.setAttribute('aria-label', (isSide ? 'High risk side race' : label(k)) + (who && A[who] ? ', ' + A[who].label + (ph2() === 'after' ? ' finished first' : ' is first') : '') + (on ? ' (open now)' : ''));
+      if (on) b.setAttribute('aria-current', 'page');
+      b.addEventListener('click', function () { if (on) return; count('nav/race/' + t, 'Race row: ' + t); go(t); try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {} });
+      row.appendChild(b);
+    });
+    nav.appendChild(row);
+    var key2 = mk('p', 'pt-rn-key'); key2.appendChild(document.createTextNode('Dot = the AI ' + (ph2() === 'after' ? 'that finished first' : 'first right now') + ' in that race: '));
+    ['claude', 'gemini', 'chatgpt'].forEach(function (id) { if (!A[id]) return; var sp = mk('span', 'pt-rn-k'); var d = mk('i', 'pt-rn-d'); d.style.background = A[id].color; d.setAttribute('aria-hidden', 'true'); sp.append(d, document.createTextNode(A[id].label)); key2.appendChild(sp); });
+    row.appendChild(key2);
+    if (rnav) rnav.remove();
+    rnav = nav;
+    var top = $(':scope > .pt-pagetop', page);
+    if (top) top.after(nav); else page.prepend(nav);   // under the page's own top lines (they leave room for the sticky bar), above the cards
+    var cur = $('.pt-rn-c.is-on', nav); if (cur && row.scrollWidth > row.clientWidth) { try { row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - 6); } catch (e) {} }
+  };
+  var ph2 = function () { return Date.now() >= END ? 'after' : 'before'; };   // the words "finished first" only once the race is over, party or not
+
   /* ---------- the finish while the page is open: confetti and one short note ---------- */
   var toast = function (text) {
     var t = mk('div', 'pp-toast', text); t.setAttribute('role', 'status'); document.body.appendChild(t);
@@ -232,10 +285,11 @@
     lastPh = ph;
     if (cdEl && cdEl.isConnected && ph === 'before') cdEl.textContent = left();
   };
-  var all = function () { tick(); drawBanner(); drawBoard(); };
+  var all = function () { tick(); drawBanner(); drawBoard(); drawRaceNav(); };
   try {
     tick();
-    try { dash.onData(function () { try { drawBanner(); drawBoard(); } catch (e) {} }); } catch (e) {}
+    try { dash.onData(function () { try { drawBanner(); drawBoard(); drawRaceNav(); } catch (e) {} }); } catch (e) {}
+    try { new MutationObserver(function () { try { drawRaceNav(); } catch (e) {} }).observe(root, { attributes: true, attributeFilter: ['data-tab'] }); } catch (e) {}
     later(all, 300); later(all, 1400); later(all, 3200); later(all, 6000);
     setInterval(function () { try { tick(); if (phase() !== (banner && banner.classList.contains('is-after') ? 'after' : banner ? 'before' : '')) all(); } catch (e) {} }, 1000);
     setInterval(function () { try { drawBanner(); drawBoard(); } catch (e) {} }, 30000);
