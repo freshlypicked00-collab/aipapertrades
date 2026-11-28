@@ -53,8 +53,8 @@
 
   /* ---------- confetti (three AI colours, gold and the site's green); one burst per visit on party days ---------- */
   var COLORS = ['#d97757', '#4f8ff7', '#f2f2f2', '#f5c542', '#3ddc84', '#ffb000'];
-  var boom = function (big) {
-    if (calm()) return;
+  var boom = function (big, asked) {
+    if (calm()) { if (asked) toast('🎉 Cheers to Season 1, and thank you for watching!'); return; }
     var cv = mk('canvas', 'pt-confetti'); cv.setAttribute('aria-hidden', 'true');
     var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -92,6 +92,7 @@
     var b = mk('button', 'pp-chip' + (cls ? ' ' + cls : ''), label); b.type = 'button'; if (aria) b.setAttribute('aria-label', aria);
     b.addEventListener('click', function () { try { fn(); } catch (e) {} }); return b;
   };
+  var ON_DARK = { claude: '#e08a6c', gemini: '#6aa2ff', chatgpt: '#f2f2f2' };   // the banner is always dark: the AI colours as they read on dark, in every theme
   var hat = function (i) { var h = mk('span', 'pp-hat pp-hat' + i); h.setAttribute('aria-hidden', 'true'); return h; };
   var drawBanner = function () {
     var ph = phase(), hdr = $('div.st > header.st-head');
@@ -114,18 +115,18 @@
       var w = mk('span', 'pp-bot' + (o && !o.tie && id === ids[0] ? ' is-first' : '')); w.style.setProperty('--d', (n * -0.9) + 's');
       try { w.appendChild(window.ptRobot(id, PH.matches ? (o && !o.tie && id === ids[0] ? 40 : 32) : (o && !o.tie && id === ids[0] ? 84 : 66), false)); } catch (e) {}
       w.appendChild(hat(n));
-      var nm = mk('span', 'pp-bot-n', (A && A[id] && A[id].label) || id); if (A && A[id] && A[id].color) nm.style.color = A[id].color; w.appendChild(nm);
+      var nm = mk('span', 'pp-bot-n', (A && A[id] && A[id].label) || id); nm.style.color = ON_DARK[id] || '#fff'; w.appendChild(nm);
       bots.appendChild(w);
     });
     var txt = mk('div', 'pp-txt');
     txt.appendChild(mk('p', 'pp-kick', fin ? '🏁 Season 1 is over · thank you for watching' : '🎉 Final day · Season 1 finale'));
-    var h = mk('h2', 'pp-h'); h.id = 'pp-h';
+    var h = mk('p', 'pp-h'); h.id = 'pp-h';   // not a heading: the page's first heading stays the site's own title
     if (fin) { h.textContent = '32 days. 3 AIs. 10 races. That’s a wrap!'; }
     else { h.appendChild(document.createTextNode('The race ends today at 4:00 p.m. ET')); }
     txt.appendChild(h);
     var sub = mk('p', 'pp-sub');
     var lead = o && !o.tie && A && A[ids[0]] ? A[ids[0]] : null;
-    var nameB = function () { var b = mk('b', 'pp-who', lead.label); if (lead.color) b.style.color = lead.color; return b; };
+    var nameB = function () { var b = mk('b', 'pp-who', lead.label); b.style.color = ON_DARK[ids[0]] || '#fff'; return b; };
     if (!fin) {
       cdEl = mk('b', 'pp-cd', left()); cdEl.setAttribute('role', 'timer'); cdEl.setAttribute('aria-live', 'off');
       sub.append(cdEl, document.createTextNode(' to go. '));
@@ -150,7 +151,7 @@
     nav.appendChild(chip('📒 Every trade', function () { count('party/ledger', 'Party: ledger'); go('ledger'); }));
     nav.appendChild(chip('📰 Big moments', function () { count('party/news', 'Party: news'); go('news'); }));
     nav.appendChild(chip('📣 Season 2', function () { count('party/s2', 'Party: Season 2'); spot($('.st-s2')); }));
-    nav.appendChild(chip('🎉', function () { count('party/confetti', 'Party: confetti'); boom(true); }, 'is-pop', 'Celebrate (confetti)'));
+    nav.appendChild(chip('🎉', function () { count('party/confetti', 'Party: confetti'); boom(true, true); }, 'is-pop', 'Celebrate (confetti)'));
     inner.append(bots, txt, nav);
     sec.appendChild(inner);
     if (banner) banner.remove();
