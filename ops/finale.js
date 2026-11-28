@@ -18,6 +18,8 @@
   'use strict';
   var PARTY = true;
   var START = Date.parse('2026-11-28T00:00:00-05:00'), END = Date.parse('2026-11-28T16:00:00-05:00'), UNTIL = Date.parse('2026-12-06T00:00:00-05:00');
+  var LIVELY_UNTIL = Date.parse('2026-11-30T16:00:00-05:00');   // Gemini's change, Claude agreed (ops/review/finale-party-nov28.json, item 6): the party hats and the confetti that starts by itself stop 48 hours after the finish, so the site never looks like a party left unattended; the wrap-up banner stays until UNTIL
+  var lively = function () { return PREV || Date.now() < LIVELY_UNTIL; };
   var Q = location.search, PREV = /[?&]party\b/.test(Q), PREV_AFTER = /[?&]party=after\b/.test(Q) || /[?&]finale\b/.test(Q);
   var root = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -98,7 +100,7 @@
     var ph = phase(), hdr = $('div.st > header.st-head');
     if (!ph || !hdr) { if (banner) banner.remove(); banner = null; bSig = ''; return; }
     var o = order(), A = ais(), fin = ph === 'after', done = fin && isFinal();
-    var sig = [ph, o ? o.ids.join() + o.tie : '', done, PH.matches].join('|');
+    var sig = [ph, o ? o.ids.join() + o.tie : '', done, PH.matches, lively()].join('|');
     if (banner && banner.isConnected && sig === bSig) return;
     bSig = sig;
     var sec = mk('section', 'pt-party ' + (fin ? 'is-after' : 'is-before')); sec.id = 'pt-party'; sec.setAttribute('aria-label', fin ? 'Season 1 is over' : 'Final day of Season 1');
@@ -114,7 +116,7 @@
     stage.forEach(function (id, n) {
       var w = mk('span', 'pp-bot' + (o && !o.tie && id === ids[0] ? ' is-first' : '')); w.style.setProperty('--d', (n * -0.9) + 's');
       try { w.appendChild(window.ptRobot(id, PH.matches ? (o && !o.tie && id === ids[0] ? 40 : 32) : (o && !o.tie && id === ids[0] ? 84 : 66), false)); } catch (e) {}
-      w.appendChild(hat(n));
+      if (lively()) w.appendChild(hat(n));
       var nm = mk('span', 'pp-bot-n', (A && A[id] && A[id].label) || id); nm.style.color = ON_DARK[id] || '#fff'; w.appendChild(nm);
       bots.appendChild(w);
     });
@@ -298,7 +300,7 @@
     document.addEventListener('change', function (e) { if (e.target && e.target.id === 'cur-pick') later(drawBoard, 120); });   // the viewer's currency choice, as on the Scoreboard
     // one burst per visit on party days, after the opening animation has gone
     later(function () {
-      if (!phase()) return;
+      if (!phase() || !lively()) return;
       var k = 'pt-party-boom-' + phase(); var seen = false; try { seen = !!sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) {}
       if (!seen) boom(false);
     }, 2300);
