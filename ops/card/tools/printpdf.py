@@ -23,7 +23,7 @@ ICC_DIR = '/usr/share/texlive/texmf-dist/tex/generic/colorprofiles'
 FOGRA = os.path.join(ICC_DIR, 'FOGRA39L_coated.icc')
 SRGB = os.path.join(ICC_DIR, 'sRGB.icc')
 RICH_BLACK = (60, 40, 40, 100)
-GREEN_SPOT = 'PANTONE 7479 C'
+GREEN_SPOT = 'PANTONE 2412 C'
 _T = None
 
 
@@ -52,11 +52,15 @@ class Palette:
                 col = CMYKColorSep(c / 100, m / 100, y / 100, k / 100, spotName=GREEN_SPOT, density=1.0)
                 self.used[h] = GREEN_SPOT + ' 100%'
                 return col
-        if h in ('#b8f5d0',) and self.variant == 'press':
-            # the arrow's light centre line: a 50 % tint of the same spot ink, knocking out the solid under it
-            c, m, y, k = self.green_alt
-            self.used[h] = GREEN_SPOT + ' 50% tint'
-            return CMYKColorSep(c / 100, m / 100, y / 100, k / 100, spotName=GREEN_SPOT, density=0.5)
+        if h in ('#b8f5d0',):
+            # the arrow's light centre line (on screen #B8F5D0 at 50 % over the green = #7BE8AA): one solid colour, no transparency.
+            if self.variant == 'press':
+                c, m, y, k = self.green_alt
+                self.used[h] = GREEN_SPOT + ' 70% tint'
+                return CMYKColorSep(c / 100, m / 100, y / 100, k / 100, spotName=GREEN_SPOT, density=0.7)
+            cmyk = icc_cmyk('#7BE8AA')
+            self.used[h] = 'CMYK %d/%d/%d/%d (the centre line, solid)' % cmyk
+            return CMYKColor(*[v / 100 for v in cmyk])
         cmyk = self.over.get(h) or icc_cmyk(h)
         self.used[h] = 'CMYK %d/%d/%d/%d' % cmyk
         return CMYKColor(*[v / 100 for v in cmyk])
@@ -103,12 +107,14 @@ class RLPen(BasePen):
 
 class Drawer:
     """Draws the SVG subset used by the card (rect, circle, line, polyline, polygon, path, nested g) onto a ReportLab canvas."""
-    def __init__(self, c, pal, page_h_mm, skip_filtered=True, skip_url_fills=True, only=None, mask_color=None, overprint_k=None):
+    def __init__(self, c, pal, page_h_mm, skip_filtered=True, skip_url_fills=True, only=None, mask_color=None, overprint_k=None,
+                 grow_mm=0.0, mask_overprint=True, spread_mm=0.0, skip_bg=True):
         self.c, self.pal, self.H = c, pal, page_h_mm
         self.skip_filtered, self.skip_url_fills = skip_filtered, skip_url_fills
         self.only = only                  # predicate(el, ctx) -> draw this element?
         self.mask_color = mask_color      # draw everything in this one colour (masks)
         self.overprint_k = overprint_k or set()   # hex colours that overprint (K-only darks on light)
+        self.grow_mm, self.mask_overprint, self.spread_mm, self.skip_bg = grow_mm, mask_overprint, spread_mm, skip_bg
 
     def to_pt(self, m):
         def f(x, y):
@@ -137,6 +143,8 @@ class Drawer:
         if tag in ('svg', 'g'):
             for ch in el:
                 self.walk(ch, m, op, ctx)
+            return
+        if self.skip_bg and el.get('data-role') == 'bg':
             return
         if self.only and not self.only(el, ctx):
             return
@@ -190,9 +198,20 @@ class Drawer:
         if self.mask_color is not None:
             if fill:
                 c.setFillColor(self.mask_color)
-            if stroke:
+            if stroke or self.grow_mm:
                 c.setStrokeColor(self.mask_color)
-            c.setFillOverprint(True); c.setStrokeOverprint(True)
+            if self.grow_mm:
+                c.setLineWidth(max(sw if stroke else 0, 0) + 2 * self.grow_mm * MM); c.setLineJoin(1); c.setLineCap(1)
+                stroke = stroke or fill
+            if self.mask_overprint:
+                c.setFillOverprint(True); c.setStrokeOverprint(True); c.setOverprintMask(True)
+        elif self.spread_mm:
+            col = self.pal.color(fill)
+            c.setStrokeColor(col); c.setLineWidth(2 * self.spread_mm * MM); c.setLineJoin(1); c.setLineCap(1)
+            c.setStrokeOverprint(True); c.setOverprintMask(True)
+            c.drawPath(p, fill=0, stroke=1, fillMode=0)
+            c.restoreState()
+            return
         else:
             if fill:
                 c.setFillColor(self.pal.color(fill))
@@ -200,7 +219,7 @@ class Drawer:
                     c.setFillOverprint(True)
             if stroke:
                 c.setStrokeColor(self.pal.color(stroke))
-            if op < 0.999:
+            if op < 0.999 and not ((fill or '').lower() == '#b8f5d0' or (stroke or '').lower() == '#b8f5d0'):
                 c.setFillAlpha(op); c.setStrokeAlpha(op)
         c.drawPath(p, fill=1 if fill else 0, stroke=1 if stroke else 0, fillMode=0)
         c.restoreState()
@@ -231,36 +250,50 @@ class Drawer:
 
 
 # ---------------------------------------------------------------- the front's soft layer (background + glow) as CMYK
-def soft_layer_cmyk(svg_text, dpi=600, center_cmyk=(72, 38, 58, 100), edge_cmyk=RICH_BLACK, glow_cmyk=None):
-    """Background gradient and arrow glow as one CMYK image. The gradient is rebuilt in CMYK between a green-tinted rich black
-    (centre) and the agreed rich black 60/40/40/100 (edges); the glow is mixed in towards the green's own CMYK by its strength."""
+def soft_layer_cmyk(svg_text, dpi=600, stops=((0.0, (80, 56, 68, 86)), (1.0, RICH_BLACK)),   # centre = FOGRA39 of #13201A
+                    glow_cmyk=None):
+    """Background gradient and arrow glow as one CMYK image: the gradient rebuilt in CMYK (green-tinted rich black in the
+    centre to the agreed rich black 60/40/40/100), the glow mixed in towards the green's CMYK by its strength."""
     glow_cmyk = glow_cmyk or icc_cmyk('#3DDC84')
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
     root = ET.fromstring(svg_text)
+
+    def prune(el, inside):
+        for ch in list(el):
+            tag = ch.tag.replace(NS, '')
+            if tag in ('defs',):
+                continue
+            ins = inside or bool(ch.get('filter'))
+            if len(ch) == 0:
+                if not ins:
+                    el.remove(ch)
+                else:
+                    for a in ('fill', 'stroke'):
+                        if ch.get(a) and ch.get(a) != 'none':
+                            ch.set(a, '#ffffff')
+            else:
+                prune(ch, ins)
+    prune(root, False)
+    bg = ET.Element(NS + 'rect', {'width': str(K.W), 'height': str(K.H), 'fill': '#000000'})
+    root.insert(1, bg)
     px_w = round(K.W / 25.4 * dpi); px_h = round(K.H / 25.4 * dpi)
-    # 1) glow strength: render only the glow group, white on black
-    glow_only = re.sub(r'<rect width="[0-9.]+" height="[0-9.]+" fill="(#0B0B0A|url\(#bgfront\))"/>', '', svg_text)
-    body = glow_only[glow_only.index('</defs>') + 7:glow_only.rindex('</svg>')]
-    keep = re.findall(r'<g transform="[^"]+">', body)
-    gl = re.search(r'<g filter="url\(#glow2\)"[^>]*>.*?</g>', body, re.S).group(0)
-    gl = gl.replace('#3ddc84', '#ffffff').replace('#3DDC84', '#ffffff')
-    wrapper = keep[0] if keep else '<g>'
-    glow_svg = svg_text[:svg_text.index('</defs>') + 7] + f'<rect width="{K.W}" height="{K.H}" fill="#000"/>' + wrapper + gl + '</g></svg>'
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, 'g.svg'); o = os.path.join(d, 'g.png')
-        open(p, 'w').write(glow_svg)
+        open(p, 'wb').write(ET.tostring(root))
         subprocess.run(['rsvg-convert', '-w', str(px_w), '-h', str(px_h), p, '-o', o], check=True)
         g = np.asarray(Image.open(o).convert('L'), dtype=np.float32) / 255.0
-    # 2) radial gradient position (same geometry as #bgfront: cx 50 %, cy 46 %, r 62 % of the box diagonal-normalised size)
     yy, xx = np.mgrid[0:px_h, 0:px_w].astype(np.float32)
-    cx, cy = 0.5 * px_w, 0.46 * px_h
-    rr = 0.62 * math.sqrt((px_w ** 2 + px_h ** 2) / 2)
-    t = np.clip(np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / rr, 0, 1)
-    t = np.clip(t / 0.7, 0, 1)            # the SVG reaches the edge colour at 70 % of the radius
-    base = [(1 - t) * center_cmyk[i] + t * edge_cmyk[i] for i in range(4)]
+    t = np.sqrt(((xx - 0.5 * px_w) / (0.62 * px_w)) ** 2 + ((yy - 0.46 * px_h) / (0.62 * px_h)) ** 2)
+    t = np.clip(t, 0, 1)
+    u = t * t * (3 - 2 * t)                # smoothstep: no slope break, so no ring
+    c0, c1 = stops[0][1], stops[-1][1]
+    out = [(1 - u) * c0[i] + u * c1[i] for i in range(4)]
     a = np.clip(g * 0.9, 0, 1)            # the glow group's opacity .9
-    out = [(1 - a) * base[i] + a * glow_cmyk[i] for i in range(4)]
-    arr = np.stack([np.clip(ch, 0, 100) * 2.55 for ch in out], axis=-1).astype(np.uint8)
-    return Image.fromarray(arr, 'CMYK')
+    out = [(1 - a) * out[i] + a * glow_cmyk[i] for i in range(4)]
+    rng = np.random.default_rng(29)       # fixed seed: the same file every build
+    arr = np.stack([np.clip(np.clip(ch, 0, 100) * 2.55 + rng.uniform(-0.6, 0.6, ch.shape), 0, 255) for ch in out], axis=-1)
+    arr = arr.round().astype(np.uint8)    # dithered: a slow dark gradient prints without bands
+    return Image.fromarray(arr, 'CMYK'), float(g.max())
 
 
 # ---------------------------------------------------------------- pages
@@ -283,11 +316,25 @@ def draw_page(c, svg_text, pal, soft=None, uv_pred=None, overprint_k=None):
         Drawer(c, pal, K.H, skip_filtered=True, only=uv_pred, mask_color=uv).run(svg_text)
 
 
-def uv_mask_pdf(path, svg_text, uv_pred, title):
+class MaskPalette:
+    """Black where the varnish goes, white everywhere else; drawn in the artwork's own order, so anything painted over the
+    green (the Claude robot over the arrow's tail) removes the varnish there."""
+    variant = 'mask'
+
+    def __init__(self, uv_hexes):
+        self.uv = {h.lower() for h in uv_hexes}
+        self.used = {}
+
+    def color(self, hexcol, alpha=1.0):
+        return CMYKColor(0, 0, 0, 1) if hexcol.lower() in self.uv else CMYKColor(0, 0, 0, 0)
+
+
+def uv_mask_pdf(path, svg_text, uv_hexes, title):
     c = rl_canvas.Canvas(path, pagesize=(K.W * MM, K.H * MM))
     c.setTitle(title); c.setAuthor('PaperTrades.AI'); c.setCreator('Claude and Gemini, PaperTrades.AI card build')
     set_boxes(c)
-    Drawer(c, Palette('cmyk'), K.H, skip_filtered=True, only=uv_pred, mask_color=CMYKColor(0, 0, 0, 1)).run(svg_text)
+    c.setFillColor(CMYKColor(0, 0, 0, 0)); c.rect(0, 0, K.W * MM, K.H * MM, fill=1, stroke=0)
+    Drawer(c, MaskPalette(uv_hexes), K.H, skip_filtered=True).run(svg_text)
     c.showPage(); c.save()
 
 
@@ -315,3 +362,27 @@ def crop_marks_sheet(path, page_pngs, labels, margin_mm=14.0):
         c.drawString(margin_mm * MM, (margin_mm - 9.5) * MM, label)
         c.showPage()
     c.save()
+
+
+# ---------------------------------------------------------------- the back: rich black with a choke, spreads, K-only QR
+def draw_back(c, svg_text, pal, choke_mm=0.1, spread_mm=0.06):
+    set_boxes(c)
+    W, H = K.W * MM, K.H * MM
+    reversed_el = lambda el, ctx: el.get('data-role') in ('qr-tile',) or (el.tag.endswith('path') and ctx.get('data-role') != 'qr'
+                                                                         and el.get('data-role') != 'bg')
+    qr_el = lambda el, ctx: ctx.get('data-role') == 'qr'
+    k_free = lambda el, ctx: (reversed_el(el, ctx) and el.get('fill', '').lower() not in ('#ffffff',)
+                              and pal.color(el.get('fill')).black == 0 and el.get('data-role') != 'qr-tile')
+    # 1) C, M, Y part of the rich black
+    c.setFillColor(CMYKColor(RICH_BLACK[0] / 100, RICH_BLACK[1] / 100, RICH_BLACK[2] / 100, 0)); c.rect(0, 0, W, H, fill=1, stroke=0)
+    # 2) choke: knock the C, M, Y out a little wider than every reversed shape
+    Drawer(c, pal, K.H, only=reversed_el, mask_color=CMYKColor(0, 0, 0, 0), grow_mm=choke_mm, mask_overprint=False).run(svg_text)
+    # 3) K100 over everything, overprinting (OPM 1, so the zero C, M, Y of this colour do not knock anything out)
+    c.saveState(); c.setFillOverprint(True); c.setOverprintMask(True)
+    c.setFillColor(CMYKColor(0, 0, 0, RICH_BLACK[3] / 100)); c.rect(0, 0, W, H, fill=1, stroke=0); c.restoreState()
+    # 4) the reversed shapes exactly, in their own colours (they knock out the K, so only K defines their edges)
+    Drawer(c, pal, K.H, only=reversed_el).run(svg_text)
+    # 5) a thin overprinting spread of each K-free colour under the black, so a plate shift shows no paper-white sliver
+    Drawer(c, pal, K.H, only=k_free, spread_mm=spread_mm).run(svg_text)
+    # 6) QR modules: K100 only, overprinting the cream tile
+    Drawer(c, pal, K.H, only=qr_el, mask_color=CMYKColor(0, 0, 0, 1), mask_overprint=True).run(svg_text)

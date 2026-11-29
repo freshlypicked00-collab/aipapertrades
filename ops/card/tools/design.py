@@ -11,7 +11,8 @@ ROBOT_RADIUS_MM = 1.91     # the robot faces' corner radius on the front (37 mm 
 
 
 def front(lockup_h=37.0):
-    bg = f'<rect width="{K.W}" height="{K.H}" fill="#0B0B0A"/><rect width="{K.W}" height="{K.H}" fill="url(#bgfront)"/>'
+    bg = (f'<rect width="{K.W}" height="{K.H}" fill="#0B0B0A" data-role="bg"/>'
+          f'<rect width="{K.W}" height="{K.H}" fill="url(#bgfront)" data-role="bg"/>')
     g, box, k = K.place_lockup('stacked', tx(44.45), tx(25.4), height=lockup_h)
     return K.svg_doc(bg + f'<g data-role="logo">{g}</g>'), box
 
