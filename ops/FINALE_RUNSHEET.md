@@ -79,3 +79,6 @@ known price, today's open bets standing in for bets still open at the finish; th
   ChatGPT) to refund both through the rule's own refund step: ChatGPT -C$29,881 becomes -C$29,381, no place changes. The fix is
   written, tested (38 tests) and rehearsed, and not applied: `ops/review/LASTDAY_NOV28.md`, `ops/review/last-day-outage.patch`.
 - STILL TO COME: the last race day's fingerprint, at the first run after 9:00 p.m. ET.
+- Sat 10:01 p.m. ET: the fingerprint is not out yet. The last race run was GitHub's timer at 7:33 p.m., before the fingerprint was
+  due; no run has come since 9:00 p.m., and Claude starts none. The record is still the same, key by key, as at 4:19 p.m.; the
+  two fines are still on it (no word from the owner yet). Next look: Sun Nov 29, 10:00 a.m. ET.
