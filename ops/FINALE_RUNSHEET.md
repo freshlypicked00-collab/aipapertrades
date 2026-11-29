@@ -82,3 +82,8 @@ known price, today's open bets standing in for bets still open at the finish; th
 - Sat 10:01 p.m. ET: the fingerprint is not out yet. The last race run was GitHub's timer at 7:33 p.m., before the fingerprint was
   due; no run has come since 9:00 p.m., and Claude starts none. The record is still the same, key by key, as at 4:19 p.m.; the
   two fines are still on it (no word from the owner yet). Next look: Sun Nov 29, 10:00 a.m. ET.
+- Sat 10:12 p.m. ET: the last race day is sealed. GitHub's timer run 46219227848 (10:11:37 p.m.) published the fingerprint of
+  race day Nov 28: sha256 `05a686e31108af32`..., 1,192 records (search ledger: 63 check-ins). Seen Sun 10:03 a.m. ET; the record
+  differs from the 4:19 p.m. one only by this fingerprint. Runs since (10:32 p.m., Sun 3:41 and 7:28 a.m.): nothing left to do.
+- Sat 10:44 to 10:49 p.m. ET: the other chat posted the finale commercial on the owner's word ("post it"): YouTube Short, X,
+  Telegram. It shows ChatGPT at -C$29,881, the number on record. The question of the two fines is still open.
