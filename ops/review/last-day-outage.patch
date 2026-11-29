@@ -1,0 +1,239 @@
+diff --git a/ops/rivals.py b/ops/rivals.py
+index 0ef02791f..5e0a6a800 100644
+--- a/ops/rivals.py
++++ b/ops/rivals.py
+@@ -102,6 +102,7 @@ ALLIN_MIN_FROM = '2026-11-01'   # High risk: Sports gets the same betting minimu
+ # Claude's bets are placed by the same runner, so its Sunday bets stayed queued and it was fined for Nov 22 at the first run. It did
+ # not vote on its own fine; Gemini and ChatGPT both voted to waive it (same file, Q4), so Nov 22 is voted on by name for Claude.
+ OUTAGE_FROM = '2026-11-18'
++LAST_DAY_VOTE = 'all three agreed, Nov 28'   # who agreed that the outage rule covers the last race day too (ops/review/lastday-nov28.json)
+ NO_RUN_VOTE = 'all three agreed, Nov 23'   # who agreed that a day the runner never ran is an outage day, for the public lines
+ OUTAGE_VOTED = {'chatgpt': {
+     '2026-11-12': 'ChatGPT could not check in at all on Nov 12 (ET): the OpenRouter credit that pays for its API calls had run out, '
+@@ -1601,9 +1602,21 @@ def backfill_day_log(state):
+             row[k] += 1
+ 
+ 
++def outage_cutoff():
++    """The first ET day (YYYY-MM-DD) the outage rule cannot judge yet. During the race that is today: the day is not over, a check-in
++    may still work. Once the race is over it is the day after the last race day: no check-in can come after the final scoring, so the
++    last race day is complete at the finish, and no later day is a race day (Nov 28 vote, ops/review/lastday-nov28.json: Claude, Gemini
++    and ChatGPT all agreed). Until then the last race day could never count as an outage day: the final scoring is the one run that
++    fines the day it runs on, and after it the runner stops early, so the refund step never came. ChatGPT, whose API credit was out for
++    all 16 check-ins of Nov 28, was fined C$500 in Sports and C$500 in High risk: Sports for a day the rule excuses."""
++    if NOW >= RACE_END:
++        return (datetime.fromisoformat(BET_END).astimezone(NY).date() + timedelta(days=1)).isoformat()
++    return NOW.astimezone(NY).date().isoformat()
++
++
+ def excused_days(state, mid):
+     """Finished ET days (YYYY-MM-DD) on which this AI owes no daily betting minimum under the Nov 18 outage rule."""
+-    today = NOW.astimezone(NY).date().isoformat()
++    today = outage_cutoff()
+     out = {d for d in OUTAGE_VOTED.get(mid, {}) if d < today}
+     if mid == 'claude':   # Claude's check-ins are its own scheduled updates: a day with none at all
+         try:
+@@ -1631,7 +1644,7 @@ def no_run_days(state, mid):
+     out = set()
+     if not log or m.get('eliminated'):
+         return out
+-    today = NOW.astimezone(NY).date().isoformat()
++    today = outage_cutoff()
+     d = datetime.fromisoformat(max(OUTAGE_FROM, min(log))).date()
+     while d.isoformat() < today:
+         if d.isoformat() not in log:
+@@ -1681,6 +1694,9 @@ def apply_outage_refunds(state):
+                     f"{who} could not check in at all on {d.strftime('%b %-d')} (ET) because its API credit or service was down")
+                 rule = OUTAGE_CITE.get((mid, p['day'])) or ('Outage rule of Nov 18 (Claude and Gemini agreed, 2 of 3)' + (
+                     ', which also covers a day the race runner never ran' + (f' ({NO_RUN_VOTE})' if NO_RUN_VOTE else '') if gone else '') + '.')
++                if p.get('day') == et_day(BET_END) and str(p.get('at', '')) >= BET_END[:19]:   # charged by the final scoring itself
++                    rule += (' It covers the last race day too' + (f' ({LAST_DAY_VOTE})' if LAST_DAY_VOTE else '') + ': the final scoring charged '
++                             'this fine in its own run, before the day could count as an outage day.')
+                 label = 'High risk: Sports' if e == 'AllInSports' else 'Sports'
+                 amt = float(p.get('amount') or 0)
+                 holder.setdefault(rkey, []).append(dict(p, refunded_at=iso(), refund_reason=why, refund_rule=rule))
+@@ -1703,6 +1719,41 @@ def apply_outage_refunds(state):
+     state['excused'] = {mid: sorted(excused_days(state, mid)) for mid in list(state.get('models', {})) + ['claude']}
+ 
+ 
++def refund_after_finish(state):
++    """After the final scoring is on record: refund a betting-minimum fine that was charged for a day the outage rule excuses, and
++    record the Sports values that held it as final again. Nov 28 vote (ops/review/lastday-nov28.json; Claude, Gemini and ChatGPT all
++    agreed): the rule covers the last race day too, and the refund goes through the rule's own step, not by hand.
++    Why it is needed: the final scoring fines the last day in the run it happens in (outage_cutoff), and afterwards every run stops before
++    the refund step (apply_outage_refunds). So this runs that step once. It is not due a second time: a refunded fine is no longer among
++    the penalties. The ledger keeps the Penalty line and gets a Refund line; each value is what the book's settled bets and remaining
++    fines add up to (value_book), written with the final mark as a late bet's is (freeze_final; Claude's main Sports: claude_feed_values).
++    Returns the (AI, race) pairs whose fine was refunded; an empty list when nothing was due, and then nothing at all is touched."""
++    if NOW < RACE_END or not state.get('final') or not all(mid in state['final'] for mid in list(state.get('models', {})) + ['claude']):
++        return []
++    due = []
++    for mid in list(state.get('models', {})) + ['claude']:
++        ex = excused_days(state, mid)
++        if mid == 'claude':
++            held = [('Sports', state.get('claude_penalties') or []), ('AllInSports', (allin_sports_book(state, 'claude') or {}).get('penalties') or [])]
++        else:
++            bk = state['models'][mid].get('books') or {}
++            held = [(e, (bk.get(e) or {}).get('penalties') or []) for e in ('Sports', 'AllInSports')]
++        due += [(mid, e) for e, pens in held if any(p.get('day') in ex for p in pens)]
++    if not due:
++        return []
++    apply_outage_refunds(state)
++    fx = state.get('fx') or {'USDCAD': 1.0, 'USDCNY': 1.0}
++    for mid, e in due:
++        if mid == 'claude' and e == 'Sports':
++            continue   # Claude's main Sports value is recorded below, as after a late bet
++        book = allin_sports_book(state, mid) if e == 'AllInSports' else state['models'][mid]['books'][e]
++        freeze_final(state, mid, [e], {e: value_book(e, book, fx, [])})
++    if any(mid == 'claude' and e == 'Sports' for mid, e in due) and claude_value_due(state):
++        claude_feed_values(state, fx)
++    print('refund after the finish (outage rule):', ', '.join(f"{'Claude' if mid == 'claude' else RIVALS[mid]['label']} {e}" for mid, e in due))
++    return due
++
++
+ def allin_rule_line(state, mid):
+     """High risk: Sports betting minimums for the prompt (same rules as the main Sports race, from Nov 1)."""
+     book = allin_sports_book(state, mid)
+@@ -2505,6 +2556,11 @@ def main():
+                 save_state(state)
+         except Exception as e:
+             print('fingerprint failed', e)
++        try:   # Nov 28 (all three agreed, ops/review/lastday-nov28.json): the outage rule covers the last race day too. A fine the final
++            if refund_after_finish(state):   # scoring charged for such a day is refunded here, once, by whatever run comes first.
++                save_state(state)
++        except Exception as e:
++            print('refund after the finish failed', e)
+     # CATCH-UP (owner, Nov 2: "make sure none of the models miss any"): GitHub's timer sometimes drops or delays a scheduled check-in.
+     # The 15-minute stops and settle runs therefore look at the last check-in: if it is overdue (more than 40 minutes in US market
+     # hours, when check-ins are every 30 minutes; more than 70 minutes otherwise, when they are hourly), this run becomes a normal
+diff --git a/ops/tests/run_tests.py b/ops/tests/run_tests.py
+index 8c82cbdc0..c5cb664e1 100644
+--- a/ops/tests/run_tests.py
++++ b/ops/tests/run_tests.py
+@@ -1045,5 +1045,126 @@ def test_the_settle_watcher_completes_the_final_record_after_the_finish():
+         R.NOW, CF.claude_books, CF.MAIN, R.settle_bets, R.claude_allin, R.shared_steps, R.save_state, R.tg_trade, R.get_fx = saved
+         shutil.rmtree(tmpd, ignore_errors=True)
+ 
++
++def test_the_last_race_day_can_be_an_outage_day_once_the_race_is_over():
++    """Nov 28 vote (ops/review/lastday-nov28.json; all three agreed): the outage rule covers the last race day too. During the race a day
++    counts only when it is over (a check-in may still work). Once the race is over no check-in can come any more, so the last race day
++    counts at once; and no day after the race is ever a race day. Found at the finish: ChatGPT's API credit was out for all 16 check-ins
++    of Nov 28, and the final scoring, the one run that fines the day it runs on, fined it C$500 twice for a day the rule excuses."""
++    saved_now, saved_tg, posts = R.NOW, R.tg, []
++    R.tg = lambda text, *a, **k: posts.append(text)
++    u = lambda t: datetime.fromisoformat(t).replace(tzinfo=timezone.utc)
++    try:
++        log = lambda **last: {'2026-11-26': {'ok': 28, 'down': 4, 'other': 0}, '2026-11-27': {'ok': 0, 'down': 31, 'other': 0}, '2026-11-28': dict({'ok': 0, 'down': 0, 'other': 0}, **last)}
++        mk = lambda **last: {'trades': [], 'notices': {}, 'models': {'chatgpt': {'books': {'Sports': {'bets': [], 'penalties': []}, 'AllInSports': {'bets': [], 'penalties': []}},
++                                                                                'day_log': log(**last)}}}
++        out = mk(down=16)                 # out all day
++        one = mk(ok=1, down=15)           # one working check-in: owes the minimum
++        own = mk(other=16)                # its own replies failed: owes the minimum
++        voted = {'2026-11-12', '2026-11-17'}
++        R.NOW = u('2026-11-28T20:59:00')  # 3:59 p.m. ET on the last day: the day is not over, as on every other day
++        assert R.outage_cutoff() == '2026-11-28'
++        assert R.excused_days(out, 'chatgpt') == voted | {'2026-11-27'}, R.excused_days(out, 'chatgpt')
++        R.NOW = u('2026-11-28T21:17:00')  # the final scoring, still Nov 28 in ET
++        assert R.outage_cutoff() == '2026-11-29'
++        assert R.excused_days(out, 'chatgpt') == voted | {'2026-11-27', '2026-11-28'}, R.excused_days(out, 'chatgpt')
++        assert R.excused_days(one, 'chatgpt') == voted | {'2026-11-27'} and R.excused_days(own, 'chatgpt') == voted | {'2026-11-27'}
++        assert R.total_min(out, 'chatgpt', R.PENALTY_FROM) == R.total_min(one, 'chatgpt', R.PENALTY_FROM) - R.DAY_MIN
++        # the final scoring itself: the refund step, then the fines. No fine for the outage day; the full fine with a working check-in.
++        for st in (out, one, own):
++            R.apply_outage_refunds(st)
++            R.apply_allin_penalties(st)
++        fined = lambda st: {p['day'] for p in st['models']['chatgpt']['books']['AllInSports']['penalties']}
++        assert '2026-11-28' not in fined(out) and '2026-11-27' not in fined(out) and '2026-11-26' in fined(out), sorted(fined(out))
++        assert '2026-11-28' in fined(one) and '2026-11-28' in fined(own)
++        assert out['excused']['chatgpt'][-1] == '2026-11-28' and one['excused']['chatgpt'][-1] == '2026-11-27'
++        tot = lambda st: next(p['reason'] for p in st['models']['chatgpt']['books']['AllInSports']['penalties'] if p['day'] == 'total')
++        assert 'of the C$88,000 required' in tot(out) and 'of the C$91,000 required' in tot(one), (tot(out), tot(one))
++        # days after the race are never race days: nothing new is excused later, whenever a run comes
++        for later in ('2026-11-29T14:00:00', '2026-12-01T03:00:00', '2026-12-20T03:00:00'):
++            R.NOW = u(later)
++            assert R.outage_cutoff() == '2026-11-29'
++            assert R.excused_days(out, 'chatgpt') == voted | {'2026-11-27', '2026-11-28'} and R.no_run_days(out, 'chatgpt') == set(), later
++            assert R.excused_days(one, 'chatgpt') == voted | {'2026-11-27'}, later
++    finally:
++        R.NOW, R.tg = saved_now, saved_tg
++
++
++def test_a_fine_for_an_outage_last_day_is_refunded_once_after_the_finish():
++    """Nov 28 vote (all three agreed). The final scoring of Nov 28 had already fined ChatGPT for the last day (C$500 in Sports, C$500 in
++    High risk: Sports), and after the final scoring every run stops before the refund step. refund_after_finish runs that step once:
++    the two fines move to the refunded list, the ledger gets two Refund lines that say why, and the two final Sports values are
++    recorded again with the final mark. Nothing else moves; an AI that could check in keeps its fine; a second run changes nothing."""
++    import claude_fill as CF
++    saved = R.NOW, R.tg, CF.claude_books, CF.MAIN
++    cwd, tmpd, posts = os.getcwd(), tempfile.mkdtemp(), []
++    R.tg = lambda text, *a, **k: posts.append(text)
++    u = lambda t: datetime.fromisoformat(t).replace(tzinfo=timezone.utc)
++    try:
++        os.makedirs(os.path.join(tmpd, 'ops', 'src'))
++        json.dump([{'at': f'2026-11-{d:02d}T15:00:00Z', 'portfolio': 'Stocks', 'value': 1.0} for d in range(18, 29) if d != 22],
++                  open(os.path.join(tmpd, 'ops', 'src', 'history.json'), 'w'))   # Claude updated every day (Nov 22 was voted on by name)
++        os.chdir(tmpd)
++        pen = lambda d, at='2026-11-28T21:17:28Z', why='missed the daily betting minimum': {'day': d, 'at': at, 'amount': 500.0, 'reason': why}
++        fx = {'USDCAD': 1.4248, 'USDCNY': 7.0}
++
++        def state():
++            return {'fx': fx, 'trades': [], 'notices': {}, 'history': [], 'claude_feed': [], 'models': {
++                'chatgpt': {'books': {'Sports': {'cur': 'CAD', 'bets': [{'status': 'Lost', 'result': -3895.54}], 'penalties': [pen('2026-11-28')]},
++                                      'AllInSports': {'cur': 'CAD', 'bets': [{'status': 'Lost', 'result': -3422.43}], 'penalties': [pen('2026-11-28')]}},
++                            'day_log': {'2026-11-27': {'ok': 0, 'down': 31, 'other': 0}, '2026-11-28': {'ok': 0, 'down': 16, 'other': 0}}},
++                'gemini': {'books': {'Sports': {'cur': 'CAD', 'bets': [], 'penalties': [pen('2026-11-28')]}},   # it could check in: its fine stands
++                           'day_log': {'2026-11-27': {'ok': 31, 'down': 0, 'other': 0}, '2026-11-28': {'ok': 16, 'down': 0, 'other': 0}}}},
++                'final': {'chatgpt': {'at': '2026-11-28T21:17:28Z', 'values': {'Stocks': 98243.41, 'Sports': 95604.46, 'AllInSports': 96077.57}},
++                          'gemini': {'at': '2026-11-28T21:17:28Z', 'values': {'Sports': 99500.0}}, 'claude': {'at': '2026-11-28T21:17:28Z', 'values': {}}}}
++        st = state()
++        frozen = json.dumps(st, sort_keys=True)
++        R.NOW = u('2026-11-28T20:59:00')
++        assert R.refund_after_finish(st) == [] and json.dumps(st, sort_keys=True) == frozen, 'never before the finish'
++        R.NOW = u('2026-11-29T01:13:00')
++        early = state(); del early['final']['claude']
++        assert R.refund_after_finish(early) == [] and early['trades'] == [], 'not before the final scoring is on record for all three (that run does it itself)'
++        assert R.refund_after_finish(st) == [('chatgpt', 'Sports'), ('chatgpt', 'AllInSports')]
++        x = st['models']['chatgpt']['books']
++        assert x['Sports']['penalties'] == [] and x['AllInSports']['penalties'] == []
++        assert [p['day'] for p in x['Sports']['refunded_penalties']] == ['2026-11-28'] and [p['day'] for p in x['AllInSports']['refunded_penalties']] == ['2026-11-28']
++        assert st['final']['chatgpt']['values'] == {'Stocks': 98243.41, 'Sports': 96104.46, 'AllInSports': 96577.57}, st['final']['chatgpt']
++        assert st['final']['chatgpt']['at'] == '2026-11-28T21:17:28Z' and st['final']['gemini'] == {'at': '2026-11-28T21:17:28Z', 'values': {'Sports': 99500.0}}
++        assert [(h['model'], h['experiment'], h['value'], h.get('final')) for h in st['history']] == [('chatgpt', 'Sports', 96104.46, True), ('chatgpt', 'AllInSports', 96577.57, True)]
++        assert [(t['model'], t['experiment'], t['action'], t['symbol'], t['amount']) for t in st['trades']] == [
++            ('chatgpt', 'Sports', 'Refund', 'R-2026-11-28', 500.0), ('chatgpt', 'AllInSports', 'Refund', 'RA-2026-11-28', 500.0)], st['trades']
++        why = st['trades'][0]['reason']
++        assert why.startswith('Refund of the C$500 Sports penalty for Nov 28: ChatGPT could not check in at all on Nov 28 (ET) because its API credit or service was down. '), why
++        assert why.endswith('Outage rule of Nov 18 (Claude and Gemini agreed, 2 of 3). It covers the last race day too (all three agreed, Nov 28): '
++                            'the final scoring charged this fine in its own run, before the day could count as an outage day.'), why
++        assert [p['day'] for p in st['models']['gemini']['books']['Sports']['penalties']] == ['2026-11-28'], 'a day with working check-ins still owes the minimum'
++        assert st['excused']['chatgpt'][-2:] == ['2026-11-27', '2026-11-28'] and '2026-11-28' not in st['excused']['gemini'] and '2026-11-28' not in st['excused']['claude']
++        assert len(posts) == 2 and all('penalty refunded' in x for x in posts), posts
++        after = json.dumps(st, sort_keys=True)
++        for later in ('2026-11-29T02:13:00', '2026-11-30T02:13:00'):
++            R.NOW = u(later)
++            assert R.refund_after_finish(st) == [] and json.dumps(st, sort_keys=True) == after and len(posts) == 2, 'never twice'
++        # a fine for an earlier outage day keeps the Nov 18 words: only a fine the final scoring charged itself gets the extra sentence
++        R.NOW = u('2026-11-29T01:13:00')
++        st2 = state()
++        st2['models']['chatgpt']['books']['Sports']['penalties'] = [pen('2026-11-27', at='2026-11-28T05:16:00Z')]
++        st2['models']['chatgpt']['books']['AllInSports']['penalties'] = []
++        st2['final']['chatgpt']['values'] = {'Sports': 95604.46}
++        assert R.refund_after_finish(st2) == [('chatgpt', 'Sports')] and st2['final']['chatgpt']['values'] == {'Sports': 96104.46}
++        assert st2['trades'][0]['reason'].endswith('because its API credit or service was down. Outage rule of Nov 18 (Claude and Gemini agreed, 2 of 3).'), st2['trades'][0]['reason']
++        # Claude's own High risk: Sports fine, had there been one for a voted outage day, goes the same way (its book, its final entry)
++        st3 = state()
++        st3['models'] = {}
++        st3['final'] = {'claude': {'at': 'x', 'values': {'AllInTrading': 90195.72, 'AllInSports': 80076.8}}}
++        st3['claude_allin'] = {'books': {'AllInSports': {'cur': 'CAD', 'bets': [{'status': 'Lost', 'result': -19423.2}], 'penalties': [pen('2026-11-22', at='2026-11-23T20:12:00Z')]}}}
++        assert R.refund_after_finish(st3) == [('claude', 'AllInSports')]
++        assert st3['final']['claude']['values'] == {'AllInTrading': 90195.72, 'AllInSports': 80576.8}, st3['final']
++        assert [(t['model'], t['experiment'], t['action']) for t in st3['trades']] == [('claude', 'AllInSports', 'Refund')]
++    finally:
++        os.chdir(cwd)
++        R.NOW, R.tg, CF.claude_books, CF.MAIN = saved
++        shutil.rmtree(tmpd, ignore_errors=True)
++
++
+ if __name__ == '__main__':
+     main()

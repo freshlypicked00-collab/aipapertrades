@@ -164,3 +164,11 @@ and the race tests (36); publish; then on GitHub one dry look (`inputs[dry]=true
 one test of the chain (`inputs[test_hops]=2`: two runs 20 seconds apart, the race is not looked at); the run sheet and one Site
 updates line. **If he says nothing:** Saturday evening runs on GitHub's timers, slow but correct, and he or Claude on his word
 can start a settling run from the Actions page ("Head to head", Run workflow) after a game ends.
+
+## Live on Sat Nov 28
+- First and second pass: worked. The final scoring run (4:16:47 p.m. ET, started by Claude's hourly task; GitHub's 4:01 p.m. timer
+  did not come) recorded all three AIs' final values at 4:17:28 p.m., Claude's ten races with them. No bet was open, the site said
+  "Final" at 4:19 p.m., and the record has not changed since (compared key by key at 7:12 p.m.).
+- Third pass (the finish watch): never switched on, and not needed this time.
+- Not covered by any of the three passes, found at 7:05 p.m.: the final scoring fined ChatGPT for the last day although its API
+  credit was out all day. `ops/review/LASTDAY_NOV28.md` (all three agreed to refund; held for the owner).

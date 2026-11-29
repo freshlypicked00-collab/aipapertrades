@@ -59,3 +59,23 @@ known price, today's open bets standing in for bets still open at the finish; th
 - Fri 1:17 p.m. ET: still not topped up; 21 failed check-ins in a row (the latest at 12:46 p.m. ET). ChatGPT could not check in once during the last US session of the race (Fri 9:30 a.m. to 1:00 p.m. ET), so it could not trade its US books on the last trading day; its stops stayed in force (the runner checks them). Phone reminder sent at 11:01 a.m. ET.
 - FOR THE FINAL REPORT: say plainly which model answered for ChatGPT in the last days and from when (the run logs have a line "ChatGPT (openai/...)" for every check-in), and which check-ins it missed, if any.
 
+
+## What happened at the finish (Sat Nov 28; written 7:25 p.m. ET)
+- 4:00 p.m. ET: the race ended. GitHub's 4:01 p.m. timer did not come. Claude's hourly task started the final scoring run at
+  4:16:47 p.m. (run 46190760047); the final values of all three AIs were recorded at 4:17:28 p.m., Claude's ten races included (the
+  Nov 25 fix worked). Gemini's last bet settled in the same run. No bet was left open, so the site said "Final" at its 4:19 p.m. build.
+- 4:24 to 4:31 p.m.: the 4:25 p.m. task wrote Claude's final log entries, the backup `ops/archive/final-2026-11-28`, the Race Report
+  entry "Final result" and the Telegram note (posted 4:30:41 p.m.). Totals: Gemini +C$50,654, Claude -C$16,301, ChatGPT -C$29,881.
+- GitHub's timers came at 4:36 and 5:26 p.m.: "nothing left to do". The record is the same, key by key, as at 4:19 p.m. (compared
+  at 7:12 p.m.). The finish watch was never switched on and was not needed.
+- ChatGPT never got its credit back: 51 failed check-ins from Thu 8:37 p.m. ET to the finish (4 on Thu, 31 on Fri, 16 on Sat).
+- The other chat made the party layer and the finale commercial (cut 4, all three agreed, not posted). The day's automatic story
+  Short went out at 5:38 p.m. as on every day.
+- NOT DONE by the 4:25 p.m. task: the recurring "Paper Trades" tasks are still switched on (seen at 7:02 p.m.). Only the owner can
+  ask for them to be switched off.
+- FOUND at 7:05 p.m., WAITS FOR THE OWNER (`refund yes` or `leave it`): the final scoring fined ChatGPT C$500 in Sports and C$500 in
+  High risk: Sports for Nov 28, a day it could not check in at all. The outage rule excuses such a day (Nov 27 was excused); the
+  final scoring is the one run that fines the day it runs on, so the rule could not see it. All three agreed (Claude, Gemini,
+  ChatGPT) to refund both through the rule's own refund step: ChatGPT -C$29,881 becomes -C$29,381, no place changes. The fix is
+  written, tested (38 tests) and rehearsed, and not applied: `ops/review/LASTDAY_NOV28.md`, `ops/review/last-day-outage.patch`.
+- STILL TO COME: the last race day's fingerprint, at the first run after 9:00 p.m. ET.
