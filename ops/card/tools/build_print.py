@@ -27,7 +27,7 @@ def build(variant, path):
     back_svg, info, _ = D.back(POLICY)
     soft, gmax = P.soft_layer_cmyk(front_svg)
     c = rl_canvas.Canvas(path, pagesize=(K.W * P.MM, K.H * P.MM))
-    c.setTitle('PaperTrades.AI business card ([founder initials], Founder): %s' % ('press, PANTONE 2412 C + spot UV' if variant == 'press' else 'plain CMYK'))
+    c.setTitle('PaperTrades.AI business card (%s, Founder): %s' % (D.founder(), 'press, PANTONE 2412 C + spot UV' if variant == 'press' else 'plain CMYK'))
     c.setAuthor('PaperTrades.AI'); c.setSubject('88.9 x 50.8 mm trim, 3.175 mm bleed'); c.setCreator('Claude and Gemini')
     P.draw_page(c, front_svg, pal, soft=soft)   # spot UV goes to its own file (printers ask for it separately)
     c.showPage()

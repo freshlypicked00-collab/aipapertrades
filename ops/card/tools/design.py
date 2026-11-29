@@ -6,6 +6,20 @@ import cardkit as K
 from cardkit import tx, C
 
 URL = 'https://papertrades.ai/?utm_source=card'
+
+
+def founder():
+    """The founder's initials. Kept OUT of this public repo (owner, Nov 29): put them in ops/card/founder.local
+    (git-ignored) or in the FOUNDER_INITIALS environment variable before building."""
+    import os
+    v = os.environ.get('FOUNDER_INITIALS')
+    if v:
+        return v.strip()
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'founder.local')
+    try:
+        return open(p, encoding='utf-8').read().strip()
+    except OSError:
+        raise SystemExit('founder initials missing: write them to ops/card/founder.local (git-ignored) or set FOUNDER_INITIALS')
 WHITE = '#FFFFFF'          # paper white: no ink at all (small reversed text, so nothing can fill in on press)
 ROBOT_RADIUS_MM = 1.91     # the robot faces' corner radius on the front (37 mm lockup), reused for the QR tile
 
@@ -29,7 +43,7 @@ def back(policy='C', name_pt=13.0, tag_pt=7.5, contact_pt=7.0, s1_pt=6.5, tile=2
     x = tx(6)
     cap = K.T.cap_height_mm('mono-600', name_pt)
     base = 6 + cap
-    p.append(K.text('[founder initials]', 'mono-600', name_pt, x, tx(base), cream, 0.04))
+    p.append(K.text(founder(), 'mono-600', name_pt, x, tx(base), cream, 0.04))
     p.append(K.text('Founder', 'cond-400', 7, x, tx(base + 3.9), muted))
     p.append(K.text('Three AIs, Pretend Money, No Deposits.', 'cond-600', tag_pt, x, tx(base + 9.4), cream))
     y0 = base + 15.0

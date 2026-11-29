@@ -37,7 +37,8 @@ def make(press_pdf, uv_pdf, out_pdf, margin=14.0):
             marks += [f'{x:.3f} {y0 - off:.3f} m {x:.3f} {y0 - off - ln:.3f} l S', f'{x:.3f} {y1 + off:.3f} m {x:.3f} {y1 + off + ln:.3f} l S']
         for y in (y0, y1):
             marks += [f'{x0 - off:.3f} {y:.3f} m {x0 - off - ln:.3f} {y:.3f} l S', f'{x1 + off:.3f} {y:.3f} m {x1 + off + ln:.3f} {y:.3f} l S']
-        slug1 = 'PaperTrades.AI business card, [founder initials] (Founder) / trim 88.9 x 50.8 mm (3.5 x 2 in) / bleed 3.175 mm'
+        import design as D
+        slug1 = f'PaperTrades.AI business card, {D.founder()} (Founder) / trim 88.9 x 50.8 mm (3.5 x 2 in) / bleed 3.175 mm'
         slug2 = '32 pt duplex, soft-touch laminate both sides, raised spot UV (front), edges painted PANTONE 2412 C, square corners'
         esc = lambda s: s.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')
         content = (f'q {ox:.3f} 0 0 {oy:.3f} 0 0 cm Q '
