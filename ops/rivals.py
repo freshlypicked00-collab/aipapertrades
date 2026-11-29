@@ -578,8 +578,13 @@ def value_book(exp, book, fx, notes):
 
 
 # ---------------- models ----------------
+# Owner, Nov 28 (after Season 1): "we will use gpt 5.4". GPT-5.5 cost about 31 US cents a check-in in Season 1, GPT-5.4 about 11.
+# The repo variable OPENAI_MODEL, when set, still wins; empty means this one (no fallback to a newer, dearer model).
+CHATGPT_DEFAULT = 'gpt-5.4'
+
+
 def pick_openai(key):
-    want = os.environ.get('OPENAI_MODEL')
+    want = os.environ.get('OPENAI_MODEL') or CHATGPT_DEFAULT
     if want:
         return want
     ids = [m['id'] for m in get_json('https://api.openai.com/v1/models', {'Authorization': f'Bearer {key}'})['data']]
@@ -606,7 +611,7 @@ def pick_gemini(key):
 
 
 def pick_openrouter(key):
-    want = os.environ.get('OPENAI_MODEL')
+    want = os.environ.get('OPENAI_MODEL') or CHATGPT_DEFAULT
     if want:
         return [want if '/' in want else 'openai/' + want]
     ms = get_json('https://openrouter.ai/api/v1/models', {'Authorization': f'Bearer {key}'})['data']
