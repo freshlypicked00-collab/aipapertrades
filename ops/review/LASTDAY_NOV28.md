@@ -3,6 +3,9 @@
 **Status: all three agreed (Claude, Gemini, ChatGPT) that the two fines are refunded. The fix is written and rehearsed but NOT
 applied: it changes an announced final number, so it waits for the owner's word (`refund yes` or `leave it`).**
 
+Sun Nov 29, 10:03 a.m. ET: still no word. The record is unchanged, the last race day's fingerprint is published (it does not include
+a refund, which would land on a later day), and the patch still applies cleanly to the newest code.
+
 ## What happened
 - The race ended Sat Nov 28 at 4:00 p.m. ET. The final scoring run (4:16:47 p.m. ET, run 46190760047) recorded the final values at
   4:17:28 p.m. ET.
@@ -72,9 +75,11 @@ within its remaining credit (6,000 tokens, about US$0.01).
 3. Check the record against the rehearsal list above; rebuild; the site must still say "Final" with ChatGPT at -C$29,381.
 4. Race Report: a NEW entry "Correction to the final result" (the 4:30 p.m. entry is not edited). Site updates: one line.
 5. Telegram: one short correction note with the corrected standings (draft below).
-6. The finale video: rendered again from the corrected record before it is posted (`ops/finale_ad.py` reads every number from
-   data.json; no spoken line says ChatGPT's number, so no new voice takes). `social/ads/finale-ad-v1.txt` gets -C$29,381 in two places.
-7. Already public with the old number, left as posted: the 4:30 p.m. Telegram note, and today's story Short C-AIS-058 (its High
+6. The finale video was posted on Sat Nov 28, 10:44 to 10:49 p.m. ET (YouTube Short, X, Telegram; owner: "post it") with
+   ChatGPT at -C$29,881, the number on record then and now. A posted video cannot be edited: after a refund it stays C$500 off for
+   ChatGPT unless the owner wants a corrected render posted in its place (`ops/finale_ad.py` reads every number from data.json; no
+   spoken line says ChatGPT's number, so no new voice takes). `social/ads/finale-ad-v1.txt` has -C$29,881 in two places.
+7. Also public with the old number, left as posted: the 4:30 p.m. Telegram note, and Saturday's story Short C-AIS-058 (its High
    risk: Sports standings card shows ChatGPT at -C$3,922; with the refund it is -C$3,422).
 
 Draft of the Telegram correction: "Correction to the Season 1 final result. At the final scoring ChatGPT was fined C$500 twice for
