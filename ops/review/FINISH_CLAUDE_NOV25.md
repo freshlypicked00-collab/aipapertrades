@@ -168,7 +168,7 @@ can start a settling run from the Actions page ("Head to head", Run workflow) af
 ## Live on Sat Nov 28
 - First and second pass: worked. The final scoring run (4:16:47 p.m. ET, started by Claude's hourly task; GitHub's 4:01 p.m. timer
   did not come) recorded all three AIs' final values at 4:17:28 p.m., Claude's ten races with them. No bet was open, the site said
-  "Final" at 4:19 p.m., and the record has not changed since (compared key by key at 7:12 p.m.).
+  "Final" at 4:19 p.m., and the record has not changed since (compared key by key at about 7:11 p.m.).
 - Third pass (the finish watch): never switched on, and not needed this time.
 - Not covered by any of the three passes, found at 7:05 p.m.: the final scoring fined ChatGPT for the last day although its API
   credit was out all day. `ops/review/LASTDAY_NOV28.md` (all three agreed to refund; held for the owner).

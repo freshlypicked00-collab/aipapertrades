@@ -60,14 +60,14 @@ known price, today's open bets standing in for bets still open at the finish; th
 - FOR THE FINAL REPORT: say plainly which model answered for ChatGPT in the last days and from when (the run logs have a line "ChatGPT (openai/...)" for every check-in), and which check-ins it missed, if any.
 
 
-## What happened at the finish (Sat Nov 28; written 7:25 p.m. ET)
+## What happened at the finish (Sat Nov 28; written 7:22 p.m. ET)
 - 4:00 p.m. ET: the race ended. GitHub's 4:01 p.m. timer did not come. Claude's hourly task started the final scoring run at
   4:16:47 p.m. (run 46190760047); the final values of all three AIs were recorded at 4:17:28 p.m., Claude's ten races included (the
   Nov 25 fix worked). Gemini's last bet settled in the same run. No bet was left open, so the site said "Final" at its 4:19 p.m. build.
 - 4:24 to 4:31 p.m.: the 4:25 p.m. task wrote Claude's final log entries, the backup `ops/archive/final-2026-11-28`, the Race Report
   entry "Final result" and the Telegram note (posted 4:30:41 p.m.). Totals: Gemini +C$50,654, Claude -C$16,301, ChatGPT -C$29,881.
 - GitHub's timers came at 4:36 and 5:26 p.m.: "nothing left to do". The record is the same, key by key, as at 4:19 p.m. (compared
-  at 7:12 p.m.). The finish watch was never switched on and was not needed.
+  at about 7:11 p.m.). The finish watch was never switched on and was not needed.
 - ChatGPT never got its credit back: 51 failed check-ins from Thu 8:37 p.m. ET to the finish (4 on Thu, 31 on Fri, 16 on Sat).
 - The other chat made the party layer and the finale commercial (cut 4, all three agreed, not posted). The day's automatic story
   Short went out at 5:38 p.m. as on every day.
