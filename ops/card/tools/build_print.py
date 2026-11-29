@@ -38,9 +38,27 @@ def build(variant, path):
     return pal.used, info, gmax
 
 
+def strip_unused_font(pdf):
+    """ReportLab opens every page with 'BT /F1 12 Tf 14.4 TL ET' (an unused, non-embedded Helvetica). All our text is
+    outlines, so remove that preamble and the font resource: a PDF/X preflight would flag the font as not embedded."""
+    for p in pdf.pages:
+        cs = p.obj.Contents
+        parts = list(cs) if isinstance(cs, pikepdf.Array) else [cs]
+        for s in parts:
+            data = s.read_bytes()
+            new = data.replace(b'BT /F1 12 Tf 14.4 TL ET', b'')
+            if b' Tf' in new:
+                raise SystemExit('unexpected text left in the page content')
+            s.write(new)
+        res = p.obj.get('/Resources')
+        if res is not None and '/Font' in res:
+            del res['/Font']
+
+
 def finish_pdfx(path, variant):
-    """PDF/X-4 structure: FOGRA39 output intent, version 1.6, Trapped key, XMP identification."""
+    """PDF/X-4 structure: FOGRA39 output intent, version 1.6, Trapped key, XMP identification; no unused fonts."""
     with pikepdf.open(path, allow_overwriting_input=True) as pdf:
+        strip_unused_font(pdf)
         icc = pikepdf.Stream(pdf, open(P.FOGRA, 'rb').read())
         icc['/N'] = 4
         oi = pikepdf.Dictionary({'/Type': pikepdf.Name('/OutputIntent'), '/S': pikepdf.Name('/GTS_PDFX'),
@@ -59,6 +77,9 @@ def finish_pdfx(path, variant):
 def uv_mask(path):
     front_svg, _ = D.front()
     P.uv_mask_pdf(path, front_svg, ['#3DDC84', '#B8F5D0'], 'PaperTrades.AI card, front: spot UV mask (black = gloss)')
+    with pikepdf.open(path, allow_overwriting_input=True) as pdf:
+        strip_unused_font(pdf)
+        pdf.save(path)
 
 
 if __name__ == '__main__':

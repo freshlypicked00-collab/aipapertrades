@@ -1,0 +1,43 @@
+PaperTrades.AI business card: print specification
+Founder: [founder initials]. Designed and agreed 100% by Claude and Gemini, Nov 29, 2026 (see DECISIONS.md).
+
+SIZE
+  3.5 x 2 in (88.9 x 50.8 mm), North American standard, landscape, two sides.
+  Every PDF carries 0.125 in (3.175 mm) bleed on all sides, with TrimBox and BleedBox set.
+  Nothing important sits closer than 6 mm to the trim; the spot UV stays more than 5 mm from every edge.
+
+THE TOP VERSION (what we designed for)
+  Stock:    32 pt (about 0.8 mm) duplexed board.
+  Coating:  soft-touch (velvet matte) laminate, both sides.
+  Front:    CMYK + one spot ink, PANTONE 2412 C (the green arrow and ".AI").
+            Raised spot UV (gloss) on the visible green only: the arrow and ".AI".
+  Back:     CMYK. No UV. The QR code is matte so it scans in any light.
+  Edges:    painted PANTONE 2412 C.
+  Corners:  square. No foil.
+
+FILES
+  PaperTrades-card-press.pdf               2 pages (front, back). CMYK + PANTONE 2412 C. Use this for the top version.
+  PaperTrades-card-front-spot-UV-mask.pdf  front only, black = raised gloss. Send with either PDF when ordering spot UV.
+  PaperTrades-card-plain-CMYK.pdf          the same card in CMYK only (the green as CMYK) for printers without spot ink.
+  PaperTrades-card-proof-with-crop-marks.pdf  proof: front, UV mask and back with trim marks. Not for printing.
+  PaperTrades-card-front.png / -back.png   screen previews (sRGB). Not for printing.
+  PaperTrades-card-mockup.jpg              mockup.
+
+PREPRESS NOTES FOR THE PRINTER
+  - Colour: CMYK built for FOGRA39 (ISO coated, close to GRACoL); output intent embedded. Please proof the green
+    against PANTONE 2412 C (Google's own print value for #3DDC84).
+  - Rich black: C60 M40 Y40 K100. On the back, the C, M and Y plates are already choked 0.1 mm around every reversed
+    letter and the QR tile, and coloured text has a 0.06 mm overprinting spread (the file is flagged Trapped: False, so
+    your usual trapping may still run).
+  - Text under 7 pt prints as paper white (no ink). The two coloured Season 1 figures are two-ink builds
+    (blue C65 M41; orange M60 Y66).
+  - QR modules are K100 only and overprint the cream tile. QR target: https://papertrades.ai/?utm_source=card
+  - The front's background halo and arrow glow are one 600 ppi CMYK image (dithered); everything sharp is vector.
+  - No fonts in the print PDFs: all text is outlines.
+
+HOW TO ORDER (beginner version)
+  Top version (every finish): ask a custom print shop that does any-PMS painted edges with soft-touch and raised spot UV
+  for a quote. Send them this whole folder and the TOP VERSION list above.
+  Quick version: an online printer's raised spot gloss card: upload PaperTrades-card-plain-CMYK.pdf as the artwork and
+  PaperTrades-card-front-spot-UV-mask.pdf as the special-finish file. (Online painted-edge cards usually can't be
+  combined with soft-touch or spot UV, and offer only a few edge colours.)

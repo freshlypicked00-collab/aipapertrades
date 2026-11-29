@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 2400px; height: 1600px; overflow: hidden; background: #16171a; }
+  .scene { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 30%;
+    background:
+      radial-gradient(1400px 900px at 28% 18%, rgba(255, 236, 205, .13), transparent 70%),
+      radial-gradient(1800px 1200px at 70% 90%, rgba(0, 0, 0, .55), transparent 70%),
+      linear-gradient(160deg, #2a2b2f 0%, #1c1d20 55%, #141517 100%); }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+  .table { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(52deg); }
+  .card { position: absolute; width: 889px; height: 508px; transform-style: preserve-3d; }
+  .card .layer { position: absolute; inset: 0; background: #2fcf87; }
+  .card .layer.seam { background: #1f9a63; }
+  .card .face { position: absolute; inset: 0; background-size: cover; transform: translateZ(8px); box-shadow: inset 0 0 0 .6px rgba(255,255,255,.05); }
+  .card .gloss { position: absolute; inset: 0; transform: translateZ(8.4px); pointer-events: none;
+    -webkit-mask-image: url(uv-alpha.png); mask-image: url(uv-alpha.png); -webkit-mask-size: cover; mask-size: cover;
+    background: linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 44%, rgba(255,255,255,.12) 52%, rgba(255,255,255,0) 64%); }
+  .card .matte { position: absolute; inset: 0; transform: translateZ(8.2px); pointer-events: none;
+    background: radial-gradient(900px 500px at 20% 0%, rgba(255,255,255,.06), transparent 70%); }
+  .shadow { position: absolute; width: 889px; height: 508px; background: rgba(0,0,0,.6); filter: blur(28px); transform: translateZ(-1px); }
+</style></head>
+<body>
+<div class="scene">
+  <div class="grain"></div>
+  <div class="table">
+    <!-- stack of cards, showing the painted green edges -->
+    <div class="shadow" style="transform: translate(-1240px,-560px) rotateZ(-14deg) translateZ(-1px) scale(1.02);"></div>
+    <div id="stack" class="card" style="transform: translate(-1230px,-570px) rotateZ(-14deg);"></div>
+    <!-- the back, lying flat -->
+    <div class="shadow" style="transform: translate(-260px,-130px) rotateZ(9deg) translateZ(-1px) translate(16px,22px);"></div>
+    <div class="card" id="back" style="transform: translate(-280px,-150px) rotateZ(9deg);">
+      <div class="layer" style="transform: translateZ(0px)"></div><div class="layer" style="transform: translateZ(4px)"></div>
+      <div class="face" style="background-image:url(PaperTrades-card-back.png)"></div>
+      <div class="matte"></div>
+    </div>
+    <!-- the front, lying on top -->
+    <div class="shadow" style="transform: translate(-610px,-430px) rotateZ(-5deg) translateZ(18px) translate(20px,28px);"></div>
+    <div class="card" id="front" style="transform: translate(-640px,-460px) rotateZ(-5deg) translateZ(10px);">
+      <div class="layer" style="transform: translateZ(0px)"></div><div class="layer" style="transform: translateZ(4px)"></div>
+      <div class="face" style="background-image:url(PaperTrades-card-front.png)"></div>
+      <div class="matte"></div>
+      <div class="gloss"></div>
+    </div>
+  </div>
+</div>
+<script>
+  // a stack of seven cards: each 8 px thick (32 pt at this scale), with a darker seam where two cards meet
+  const st = document.getElementById('stack');
+  for (let i = 0; i < 7; i++) {
+    for (let z = 0; z < 8; z++) {
+      const l = document.createElement('div');
+      l.className = 'layer' + (z === 0 ? ' seam' : '');
+      l.style.transform = `translateZ(${i * 8 + z}px)`;
+      st.appendChild(l);
+    }
+  }
+  const top = document.createElement('div'); top.className = 'face';
+  top.style.backgroundImage = 'url(PaperTrades-card-front.png)'; top.style.transform = `translateZ(${7 * 8}px)`;
+  st.appendChild(top);
+  const g = document.createElement('div'); g.className = 'gloss'; g.style.transform = `translateZ(${7 * 8 + 0.4}px)`; st.appendChild(g);
+</script>
+</body></html>
