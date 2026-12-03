@@ -568,8 +568,16 @@ html = f"""<!doctype html>
 </body>
 </html>
 """
+# The "we might have been hacked, please wait" notice (owner, Dec 2: ops/site_alert.py; the rule is in the runbook, "If a request looks
+# wrong"). While its switch (ops/src/site_alert.json) is off, not one byte of the page changes. While it is on, the same block that
+# `site_alert.py on` writes goes right after <body>, so every rebuild keeps it until it is switched off. Never stops a build.
+try:
+    import site_alert as _sa
+    html = _sa.put(html, _sa.state(os.path.join(SRC, 'site_alert.json')))
+except Exception as _e:
+    print('SITE ALERT NOT APPLIED TO THE HOME PAGE:', _e)
 import hashlib as _hlp
-PAGE_VER = _hlp.sha1((html.replace(OG_V, '') if OG_V else html).encode()).hexdigest()[:12]   # not the share-picture tag, which changes with the standings   # changes whenever the page itself changes; open pages see it in data.json and update
+PAGE_VER =_hlp.sha1((html.replace(OG_V, '') if OG_V else html).encode()).hexdigest()[:12]   # not the share-picture tag, which changes with the standings   # changes whenever the page itself changes; open pages see it in data.json and update
 html = html.replace('__PAGE_VER__', PAGE_VER)
 open(os.path.join(OUT, 'index.html'), 'w').write(html)
 
