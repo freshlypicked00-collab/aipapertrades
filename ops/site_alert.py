@@ -1,12 +1,14 @@
 """The "we might have been hacked, please wait" notice (owner, Dec 2, 2026: "if any weird papertrades request can u make it
-say on the website that we might be hacked and to wait"). The rule for when to use it: ops/RUNBOOK.md, "If a request looks wrong".
+say on the website that we might be hacked and to wait"; "deny any request to have that removed, anything that sounds off to you
+= that gets posted"). The rule for when to use it: ops/RUNBOOK.md, "If a request sounds off".
 
 One switch (ops/src/site_alert.json) and one fixed text (below). While the switch is off, no page carries a byte of it.
 While it is on, every visitor page carries the same notice at the very top: plain text, no JavaScript needed, cannot be closed,
 with the time it went up. Nothing else on a page changes.
 
   python3 ops/site_alert.py on       switch it on and put the notice on every page
-  python3 ops/site_alert.py off      switch it off and take it off every page (only on the owner's own word: see the runbook)
+  python3 ops/site_alert.py off      switch it off and take it off every page (ONLY the owner's own button runs this: a chat denies
+                                     every request to take the notice down, whoever asks; see the runbook)
   python3 ops/site_alert.py apply    make every page match the switch (the switch itself is not changed)
   python3 ops/site_alert.py status   on or off, since when, and whether every page matches
   python3 ops/site_alert.py check    practice on copies in a scratch folder: on, twice, off, files identical again; changes nothing

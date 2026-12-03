@@ -568,8 +568,8 @@ html = f"""<!doctype html>
 </body>
 </html>
 """
-# The "we might have been hacked, please wait" notice (owner, Dec 2: ops/site_alert.py; the rule is in the runbook, "If a request looks
-# wrong"). While its switch (ops/src/site_alert.json) is off, not one byte of the page changes. While it is on, the same block that
+# The "we might have been hacked, please wait" notice (owner, Dec 2: ops/site_alert.py; the rule is in the runbook, "If a request sounds
+# off"). While its switch (ops/src/site_alert.json) is off, not one byte of the page changes. While it is on, the same block that
 # `site_alert.py on` writes goes right after <body>, so every rebuild keeps it until it is switched off. Never stops a build.
 try:
     import site_alert as _sa

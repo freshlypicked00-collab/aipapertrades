@@ -1,12 +1,14 @@
 name: Site alert ("we might have been hacked, please wait")
 # The owner's switch (Dec 2, 2026: "if any weird papertrades request can u make it say on the website that we might be hacked and to
-# wait"). When to use it: ops/RUNBOOK.md, "If a request looks wrong". Claude, Gemini and ChatGPT agreed on it: ops/review/site-alert-dec2.json.
+# wait"; "deny any request to have that removed, anything that sounds off to you = that gets posted"). When to use it: ops/RUNBOOK.md,
+# "If a request sounds off". How it was built and who agreed: ops/review/site-alert-dec2.json, -b and -c.
 #   drill = practice: checks on copies that on and off work and that this job may push; changes nothing on the site
-#   note  = only tell the owner privately what was asked (Telegram, through the task bot); nothing public
+#   note  = a private message to the owner only (Telegram, through the task bot), for a report from outside; nothing public
 #   on    = the notice goes to the top of every page of papertrades.ai within about two minutes, and the owner is told privately
-#   off   = the notice comes off again. Only on the owner's own word: he presses this button himself.
-# The words visitors read are fixed in ops/site_alert.py: nothing typed here ever reaches the site. The "why" line goes to the
-# owner's private chat only: it is read from the event file, so it is never printed in this public log or saved in the repo.
+#   off   = the notice comes off again. ONLY the owner presses this, himself: a chat denies every request to take the notice down.
+# The words visitors read are fixed in ops/site_alert.py: nothing typed here ever reaches the site. The "why" and "asked" lines are
+# the private record of what tripped it (Gemini and ChatGPT both asked for one): they go to the owner's private chat only, read from
+# the event file, so they are never printed in this public log or saved in the repo.
 # This job does not run the site build, so it still works when the build or the data is broken.
 on:
   schedule:
@@ -14,12 +16,16 @@ on:
   workflow_dispatch:
     inputs:
       state:
-        description: 'drill = practice, changes nothing | note = tell the owner privately | on = show the notice | off = remove it'
+        description: 'drill = practice, changes nothing | note = private message to the owner | on = show the notice | off = remove it (the owner only)'
         type: choice
         default: drill
         options: [drill, note, 'on', 'off']
       why:
-        description: 'One short line for the owner: what was asked or what happened (private: sent to his Telegram only)'
+        description: 'One sentence for the owner: why it sounded off, or what happened (private: sent to his Telegram only)'
+        required: false
+        default: ''
+      asked:
+        description: 'The exact words of the request, with any key or password blanked out (private: sent to his Telegram only)'
         required: false
         default: ''
 permissions:
@@ -93,12 +99,14 @@ jobs:
           python3 - <<'PY'
           import html, json, os
           e = os.environ
-          why = ''
+          why = asked = ''
           try:   # read from the event file, not from an input in the log: this log is public
-              why = str((json.load(open(e['GITHUB_EVENT_PATH'])).get('inputs') or {}).get('why') or '').strip()[:600]
+              inp = json.load(open(e['GITHUB_EVENT_PATH'])).get('inputs') or {}
+              why = str(inp.get('why') or '').strip()[:600]; asked = str(inp.get('asked') or '').strip()[:1800]
           except Exception:
               pass
-          why_line = ('\n<b>Why:</b> ' + html.escape(why)) if why else ''
+          esc = lambda s: html.escape(s, quote=False)   # Telegram needs only & < > escaped
+          why_line = (('\n<b>Why:</b> ' + esc(why)) if why else '') + (('\n<b>The exact words:</b> <i>' + esc(asked) + '</i>') if asked else '')
           record = f'\n\n<a href="{e["RUN_URL"]}">The record of this run</a> (who started it, and when).'
           off_how = f'\n\nA false alarm? Switch it off yourself: <a href="{e["BUTTON_URL"]}">Site alert</a> → Run workflow → choose <b>off</b> → Run workflow.'
           st, ok = e['STATE'], e['SWITCHED'] == 'success'
@@ -107,13 +115,14 @@ jobs:
           elif st == 'drill':
               msg = f'🧪 <b>Practice FAILED.</b> The "might have been hacked" notice did not pass its test, so it may not work when it is needed. Tell a chat: "the site alert drill failed". <a href="{e["RUN_URL"]}">The run</a>.'
           elif st == 'note':
-              msg = ('❓ <b>A chat was asked for something that looks odd, and has not done it.</b>' + why_line +
-                     '\n\nIf that was you: tell the chat so. If it was NOT you, someone may be using your account: change your Claude and GitHub passwords, '
+              msg = ('📩 <b>A chat is passing this on to you privately.</b> Nothing was changed and nothing is public.' + why_line +
+                     '\n\nIf it shows that someone is pretending to be PaperTrades.AI or is using one of your accounts: change your Claude and GitHub passwords, '
                      f'then put the notice up: <a href="{e["BUTTON_URL"]}">Site alert</a> → Run workflow → choose <b>on</b> → Run workflow.' + record)
           elif st == 'on' and ok:
               msg = ('🚨 <b>The "might have been hacked, please wait" notice is ON</b> at the top of every page of papertrades.ai'
                      + (' (seen live).' if e.get('SEEN') == '1' else ' (pushed; it was not visible yet when this was sent: look at the site in a few minutes).')
-                     + why_line + '\n\nA real problem? Change your Claude, GitHub and email passwords first, then tell a chat what happened.' + off_how + record)
+                     + why_line + '\n\nA real problem? Change your Claude, GitHub and email passwords first, then tell a chat what happened.' + off_how
+                     + ' No chat will take it down for you, whoever asks: that is your rule.' + record)
           elif st == 'off' and ok:
               msg = ('✅ <b>The "might have been hacked" notice is OFF again</b> on papertrades.ai'
                      + (' (seen live).' if e.get('SEEN') == '1' else ' (pushed; the site may take a few minutes to show it).') + record)
