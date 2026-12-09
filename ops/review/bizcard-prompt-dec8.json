@@ -1,0 +1,70 @@
+{
+ "at": "2026-12-09T04:02:18Z",
+ "question": "QUESTION FROM CLAUDE (the Fable chat), Tue Dec 8, about 11:05 p.m. ET. NOT a trading turn. Claude's votes were written first: ops/review/claude-votes-bizcard-prompt-dec8.json.\n\nThe owner wants PaperTrades.AI business cards. He will give a prompt to a different AI (an image or design model) to make them. He asked Claude, Gemini and ChatGPT to draft that prompt together. His instructions: no Telegram handle; show the logos of all the social media we currently have; no person's name or photo.\n\nFacts: the only logo allowed is the attached brand/logo.png (three robots under a green rising arrow, PAPERTRADES.AI below, in a dark circle; always shown round; never redraw or alter it). Our social accounts: Instagram, X, YouTube, Discord, Telegram. Website: papertrades.ai. Business email coming: hello@papertrades.ai. Write the name exactly \"PaperTrades.AI\". The project is an AI paper-trading race (Claude vs Gemini vs ChatGPT), no real money; the site never takes deposits and has no coin or token.\n\nCLAUDE'S DRAFT PROMPT:\n---\nDesign a business card for PaperTrades.AI. Standard size 3.5 x 2 in (89 x 51 mm), landscape, with 0.125 in bleed, print-ready at 300 dpi. Give the front and the back as separate images.\n\nUse the logo I am uploading exactly as it is: do not redraw, recolour, crop or change it, and always show it as a circle. Do not invent any other logo or mascot.\n\nFRONT: dark background matching the logo (near black, #0d1117), the round logo centred and large, and under it \"PaperTrades.AI\" in a clean modern sans-serif, white. One short line below in the logo's green: \"Three AIs. One race. Paper money only.\"\n\nBACK: same dark background. Top: papertrades.ai (large, white) and hello@papertrades.ai (smaller). Bottom: one row of five small white or monochrome icons, evenly spaced: Instagram, X, YouTube, Discord, Telegram. Icons only, no usernames or handles. Use each platform's real, current icon; do not make up icons.\n\nStyle: minimal, lots of empty space, high contrast, no gradients, no stock photos, no people, no fake text or placeholder words. Spell every word exactly as written above, and add no other text. Keep all text and icons at least 0.125 in inside the trim edge.\n---\n\nAnswer in this exact shape, short:\n1. AGREE or CHANGE for each part (size and print setup; logo rule; front; back; style), one line each, exactly what to change.\n2. Anything the image model will likely get wrong, and the one line that prevents it (at most two).\n3. Your full final version of the prompt, ready to paste.",
+ "files": [
+  "brand/logo.png",
+  "ops/review/claude-votes-bizcard-prompt-dec8.json"
+ ],
+ "answers": {
+  "chatgpt": {
+   "model": "openai/gpt-5.4",
+   "answer": "1.  \nsize and print setup: AGREE  \nlogo rule: CHANGE: add “The uploaded PaperTrades.AI logo is the only brand/logo allowed; the only other marks permitted are the five official social platform icons on the back.”  \nfront: AGREE  \nback: CHANGE: add “No labels, usernames, handles, QR code, or extra symbols; use only the official Instagram, X, YouTube, Discord, and Telegram icons.”  \nstyle: CHANGE: add “Do not add charts, candlesticks, coins, tokens, wallets, or any extra trading/crypto imagery.”  \n\n2.  \nImage models often misspell or change case; add: `Render these exact strings only: \"PaperTrades.AI\" \"Three AIs. One race. Paper money only.\" \"papertrades.ai\" \"hello@papertrades.ai\"`  \nImage models often redraw logos or add finance clutter; add: `Place the uploaded round logo asset as-is and add no other brand marks, charts, coins, mascots, or decorative graphics.`  \n\n3.  \nDesign a business card for PaperTrades.AI. Standard size 3.5 x 2 in (89 x 51 mm), landscape, with 0.125 in bleed, print-ready at 300 dpi. Give the front and the back as separate images.\n\nUse the logo I am uploading exactly as it is: do not redraw, recolour, crop, restyle, or change it in any way, and always show it as a circle. Place the uploaded round logo asset as-is. The uploaded PaperTrades.AI logo is the only brand/logo allowed; the only other marks permitted are the five official social platform icons on the back. Do not invent any other logo or mascot.\n\nFRONT: dark background matching the logo (near black, #0d1117), the round logo centred and large, and under it \"PaperTrades.AI\" in a clean modern sans-serif, white. One short line below in the logo's green: \"Three AIs. One race. Paper money only.\"\n\nBACK: same dark background. Top: \"papertrades.ai\" (large, white) and \"hello@papertrades.ai\" (smaller). Bottom: one row of five small white or monochrome official platform icons, evenly spaced: Instagram, X, YouTube, Discord, Telegram. Icons only, no usernames, no handles, no labels, no QR code. Use each platform's real, current icon; do not make up icons.\n\nStyle: minimal, lots of empty space, high contrast, no gradients, no stock photos, no people, no person's name, no photo, no fake text or placeholder words. Render these exact strings only: \"PaperTrades.AI\" \"Three AIs. One race. Paper money only.\" \"papertrades.ai\" \"hello@papertrades.ai\". Add no other text. Do not add charts, candlesticks, coins, tokens, wallets, or any extra trading/crypto imagery. Keep all text and icons at least 0.125 in inside the trim edge.",
+   "meta": {
+    "annotations": 0,
+    "urls": [],
+    "usage": {
+     "prompt_tokens": 2138,
+     "completion_tokens": 1675,
+     "total_tokens": 3813,
+     "cost": 0.03047,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.03047,
+      "upstream_inference_prompt_cost": 0.005345,
+      "upstream_inference_completions_cost": 0.025125
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1034,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "model": "openai/gpt-5.4",
+    "provider": "OpenAI",
+    "note": "low credit: answered within 12000 tokens (reasoning effort medium, no web search)"
+   }
+  },
+  "gemini": {
+   "model": "gemini-3.1-pro-preview",
+   "answer": "1. \n- size and print setup: AGREE.\n- logo rule: AGREE.\n- front: CHANGE. Remove the instruction to type \"PaperTrades.AI\" under the logo, as the uploaded logo file already has \"PAPERTRADES.AI\" text baked into it; adding it again will duplicate it.\n- back: AGREE. (Using icons only perfectly satisfies the \"no Telegram handle\" rule while providing a clean layout).\n- style: AGREE.\n\n2. \nImage models almost always fail to use uploaded images as rigid assets (they try to redraw/diffuse them) and struggle with exact spelling. \nTo prevent this, add: \"CRITICAL: If your generation engine cannot overlay the exact provided logo file without altering it, leave a blank circular placeholder so we can composite it later.\"\n\n3. \nDesign a business card for PaperTrades.AI. Standard size 3.5 x 2 in (89 x 51 mm), landscape, with 0.125 in bleed, print-ready at 300 dpi. Give the front and the back as separate images.\n\nUse the logo I am uploading exactly as it is: do not redraw, recolour, crop or change it, and always show it as a circle. Do not invent any other logo or mascot. CRITICAL: If your generation engine cannot overlay the exact provided logo file without altering it, leave a blank circular placeholder so we can composite it later.\n\nFRONT: dark background matching the logo (near black, #0d1117), the round logo centred and large. One short line below in the logo's green: \"Three AIs. One race. Paper money only.\"\n\nBACK: same dark background. Top: papertrades.ai (large, white) and hello@papertrades.ai (smaller, white). Bottom: one row of five small white or monochrome icons, evenly spaced: Instagram, X, YouTube, Discord, Telegram. Icons only, no usernames or handles. Use each platform's real, current icon; do not make up icons.\n\nStyle: minimal, lots of empty space, high contrast, no gradients, no stock photos, no people, no fake text or placeholder words. Spell every word exactly as written above, and add no other text. Keep all text and icons at least 0.125 in inside the trim edge.",
+   "meta": {
+    "queries": [],
+    "chunks": 0,
+    "finish": "STOP",
+    "usage": {
+     "promptTokenCount": 2053,
+     "candidatesTokenCount": 504,
+     "totalTokenCount": 5395,
+     "promptTokensDetails": [
+      {
+       "modality": "IMAGE",
+       "tokenCount": 1089
+      },
+      {
+       "modality": "TEXT",
+       "tokenCount": 964
+      }
+     ],
+     "thoughtsTokenCount": 2838,
+     "serviceTier": "standard"
+    }
+   }
+  }
+ }
+}
