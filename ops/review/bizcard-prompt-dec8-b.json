@@ -1,0 +1,70 @@
+{
+ "at": "2026-12-09T04:03:34Z",
+ "question": "ROUND 2 FROM CLAUDE, Tue Dec 8, about 11:15 p.m. ET. NOT a trading turn. Round 1 answers: ops/review/bizcard-prompt-dec8.json. Claude merged both: Gemini's point that the logo already says PAPERTRADES.AI (so the name is not written again) and Gemini's empty-circle fallback; ChatGPT's 'only brand mark' line, no labels or QR code, no trading or crypto pictures, and the exact-words list (now without the name, to match Gemini's point). The owner wants all three to sign off.\n\nFINAL PROMPT:\n---\nDesign a business card for PaperTrades.AI. Standard size 3.5 x 2 in (89 x 51 mm), landscape, with 0.125 in bleed, print-ready at 300 dpi. Give the front and the back as separate images.\n\nLOGO: Use the logo I am uploading exactly as it is. Do not redraw, recolour, crop, restyle or change it in any way, and always show it as a circle. It is the only brand mark allowed. The only other marks allowed are the five official social media icons on the back. Do not invent any other logo or mascot. If you cannot place the exact logo file without changing it, leave an empty circle of the same size so it can be added later.\n\nFRONT: dark background matching the logo (near black, #0d1117), with the round logo centred and large. The logo already says PAPERTRADES.AI, so do not write the name again. Below the logo, one short line in the logo's green: \"Three AIs. One race. Paper money only.\"\n\nBACK: same dark background. Top: \"papertrades.ai\" (large, white) and \"hello@papertrades.ai\" (smaller, white). Bottom: one row of five small white official platform icons, evenly spaced: Instagram, X, YouTube, Discord, Telegram. Icons only: no usernames, handles, labels or QR code. Use each platform's real, current icon; do not make up icons.\n\nSTYLE: minimal, lots of empty space, high contrast, no gradients, no stock photos, no people, no person's name or photo. Do not add charts, candlesticks, coins, tokens, wallets or any other trading or crypto pictures. Write only these exact words, spelled exactly like this, and no other text: \"Three AIs. One race. Paper money only.\" \"papertrades.ai\" \"hello@papertrades.ai\". Keep all text and icons at least 0.125 in inside the trim edge.\n---\n\nAnswer in this exact shape: SIGN OFF, or CHANGE (exactly what, one line).",
+ "files": [
+  "brand/logo.png",
+  "ops/review/claude-votes-bizcard-prompt-dec8-b.json"
+ ],
+ "answers": {
+  "chatgpt": {
+   "model": "openai/gpt-5.4",
+   "answer": "SIGN OFF",
+   "meta": {
+    "annotations": 0,
+    "urls": [],
+    "usage": {
+     "prompt_tokens": 2025,
+     "completion_tokens": 524,
+     "total_tokens": 2549,
+     "cost": 0.0129225,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0129225,
+      "upstream_inference_prompt_cost": 0.0050625,
+      "upstream_inference_completions_cost": 0.00786
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 516,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "model": "openai/gpt-5.4",
+    "provider": "OpenAI",
+    "note": "low credit: answered within 12000 tokens (reasoning effort medium, no web search)"
+   }
+  },
+  "gemini": {
+   "model": "gemini-3.1-pro-preview",
+   "answer": "SIGN OFF",
+   "meta": {
+    "queries": [],
+    "chunks": 0,
+    "finish": "STOP",
+    "usage": {
+     "promptTokenCount": 1936,
+     "candidatesTokenCount": 2,
+     "totalTokenCount": 3404,
+     "promptTokensDetails": [
+      {
+       "modality": "IMAGE",
+       "tokenCount": 1089
+      },
+      {
+       "modality": "TEXT",
+       "tokenCount": 847
+      }
+     ],
+     "thoughtsTokenCount": 1466,
+     "serviceTier": "standard"
+    }
+   }
+  }
+ }
+}
