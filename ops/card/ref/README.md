@@ -1,0 +1,1 @@
+Five official icons (Instagram, X, YouTube, Discord, Telegram) from Simple Icons v16.40.0 (CC0 icon data; each mark belongs to its owner), white on #0E1310, for the image model reference. Built Dec 11, 2026.
