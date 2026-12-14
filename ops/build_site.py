@@ -497,6 +497,10 @@ PHONE_JS = open(os.path.join(_pol, 'phone.js')).read() if os.path.exists(os.path
 # only, no new numbers. Reverse it with PARTY = false in ops/finale.js, or by emptying both files.
 FINALE_CSS = open(os.path.join(_pol, 'finale.css')).read() if os.path.exists(os.path.join(_pol, 'finale.css')) else ''
 FINALE_JS = open(os.path.join(_pol, 'finale.js')).read() if os.path.exists(os.path.join(_pol, 'finale.js')) else ''
+# The clean-up pass (owner, Dec 13; Claude and Gemini agreed, ops/review/declutter-dec13.json): computers only, after the finish; looks
+# and one Settings button, no numbers. Reverse it by emptying both files.
+DECLUTTER_CSS = open(os.path.join(_pol, 'declutter.css')).read() if os.path.exists(os.path.join(_pol, 'declutter.css')) else ''
+DECLUTTER_JS = open(os.path.join(_pol, 'declutter.js')).read() if os.path.exists(os.path.join(_pol, 'declutter.js')) else ''
 
 html = f"""<!doctype html>
 <html lang="en">
@@ -545,6 +549,7 @@ html = f"""<!doctype html>
 {POLISH_CSS}
 {PHONE_CSS}
 {FINALE_CSS}
+{DECLUTTER_CSS}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>window.d3 || document.write('<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"><\\/script>');   /* the same d3 from a second CDN if cdnjs is down (all three AIs agreed, Oct 30) */</script>
@@ -593,6 +598,7 @@ html = f"""<!doctype html>
 </script>
 <script>
 {FINALE_JS}
+{DECLUTTER_JS}
 </script>
 </body>
 </html>

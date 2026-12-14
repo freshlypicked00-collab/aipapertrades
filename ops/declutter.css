@@ -1,0 +1,47 @@
+/* The clean-up pass (owner, Dec 13: "clean this place up, just make it less cluttered and look better"; Claude and Gemini agreed on
+   C1 to C8 plus Gemini's three extras: ops/review/declutter-dec13.json). Computers only (701 px and up), and only after the finish
+   (html.pt-finale, from Sat Nov 28, 4:00 p.m. ET): the top of the page is a results page until Season 2. Looks only: no number changes.
+   Reverse the pass by emptying this file and ops/declutter.js. */
+@media (min-width: 701px) {
+  /* C1: one status line. The day counter, the day-close note, "last updated ... ago", the red status pill and "The experiment has ended"
+     all go; the countdown span (already "Season 1 is over ..." since the finish) carries the one line. "How to read this" stays (Gemini:
+     it holds the pretend-money disclaimer). */
+  html.pt-finale header.st-head .st-progress[data-phase="live"] > span:has(> [data-draw="day-num"]),
+  html.pt-finale header.st-head .st-dayclose,
+  html.pt-finale header.st-head .st-since,
+  html.pt-finale header.st-head .st-status-dot,
+  html.pt-finale header.st-head .st-progress[data-phase="ended"] { display: none !important; }
+  html.pt-finale header.st-head .st-progress > span:has(> [data-draw="countdown"])::after { content: "Season 1 is over. Final results below, frozen Sat Nov 28, 4:00 p.m. ET."; font-size: 15px; font-weight: 500; color: var(--color-fg-muted); }
+  /* C2: the clocks and market-status row rests until Season 2 */
+  html.pt-finale header.st-head .st-clock, html.pt-finale header.st-head .st-mkt { display: none !important; }
+  /* C3: the controls row: Beginner stays, the rest sit behind one Settings button (declutter.js builds the panel) */
+  html.pt-finale header.st-head .pt-settings { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; margin-left: 8px; }
+  html.pt-finale header.st-head .pt-settings-btn { font: 600 12px var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 6px 12px; min-height: 32px; cursor: pointer; }
+  html.pt-finale header.st-head .pt-settings-panel { display: none; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: 100%; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); }
+  html.pt-finale header.st-head .pt-settings.is-open { display: flex; flex-wrap: wrap; width: 100%; }
+  html.pt-finale header.st-head .pt-settings.is-open .pt-settings-panel { display: flex; }
+  html.pt-finale header.st-head .st-progress[data-phase="live"] { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  html.pt-finale header.st-head .st-progress > span:has(> [data-draw="countdown"]) { flex: 0 0 100%; }
+  html.pt-finale header.st-head .pt-settings > #beginner-btn { order: 0; margin: 0; }
+  html.pt-finale header.st-head .pt-settings > .pt-settings-btn { order: 1; }
+  html.pt-finale header.st-head .pt-settings > .pt-settings-panel { order: 2; }
+  html.pt-finale header.st-head .pt-settings { order: 6; margin-left: 0; }
+  /* C4 + Gemini: the follow box keeps one sentence and five equal buttons; the LIVE badge, the stale "Latest" line, the yellow tag and the
+     two small links go */
+  html.pt-finale .st-live-top .st-live-badge, html.pt-finale .st-live-top .st-live-last, html.pt-finale .st-live-top .st-live-status,
+  html.pt-finale .st-live-top .st-first-tag { display: none !important; }
+  html.pt-finale .st-live-top .st-live-h { font-size: 16px; }
+  html.pt-finale .st-live-top .st-follow .st-live-btn { min-width: 150px; justify-content: center; min-height: 44px; }
+  /* C5 + Gemini: the sticky bar loses the LIVE pill, the five icons and the bell (they sit in the follow box right above) */
+  html.pt-finale .st-tabs-tools .st-tt-live, html.pt-finale .st-tabs-tools .st-tt-notify { display: none !important; }
+  /* C6: one podium line; the High risk line shows only inside the High risk tab; "most races led" leaves the line */
+  html.pt-finale:not([data-tab="allin"]):not([data-tab="allinledger"]) .st-allin-chip { display: none !important; }
+  html.pt-finale .st-crown-chip:not(.st-allin-chip) .cr-races { display: none !important; }
+  /* C7: rhythm: one gap between the header's blocks, a hairline over each menu group */
+  html.pt-finale header.st-head > * + * { margin-top: 18px; }
+  html.pt-finale header.st-head .st-title { margin-bottom: 4px; }
+  html.pt-finale .st-tabs .st-tabgroup { border-top: 1px solid var(--color-border-line); padding-top: 14px; margin-top: 10px; }
+  html.pt-finale .st-live.st-live-top { margin: 22px 0 6px; padding: 14px 18px; }
+  /* C8: one strip: the prices stay, the headline strip rests (the News tab has every headline) */
+  html.pt-finale header.st-head .pt-news, html.pt-finale .st-tabs .pt-news { display: none !important; }
+}
