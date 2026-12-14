@@ -17,6 +17,8 @@ FONTS = {
     'mono-600': 'IBMPlexMono-SemiBold.ttf', 'mono-700': 'IBMPlexMono-Bold.ttf',
     'cond-400': 'IBMPlexSansCondensed-Regular.ttf', 'cond-500': 'IBMPlexSansCondensed-Medium.ttf',
     'cond-600': 'IBMPlexSansCondensed-SemiBold.ttf', 'cond-700': 'IBMPlexSansCondensed-Bold.ttf',
+    'sans-400': 'IBMPlexSans-Regular.ttf', 'sans-450': 'IBMPlexSans-Text.ttf', 'sans-500': 'IBMPlexSans-Medium.ttf',
+    'sans-600': 'IBMPlexSans-SemiBold.ttf',
 }
 
 
