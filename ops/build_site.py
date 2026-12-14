@@ -35,7 +35,7 @@ for part in ('style', 'markup', 'script'):
 script = re.sub(r"\.attr\('(stroke|fill)', '(var\(--[a-z0-9-]+\))'\)", r".style('\1', '\2')", script)
 
 # site name and About wording
-markup = sub(markup, '<h1 class="st-title">Simulation Tracker</h1>', '<h1 class="st-title"><img class="st-logo" src="/brand/mark-96.png?v=logo5" alt="" width="48" height="48"><span class="st-word">PAPERTRADES<b class="st-word-ai">.AI</b></span><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge>Claude</b></h1>', 1)
+markup = sub(markup, '<h1 class="st-title">Simulation Tracker</h1>', '<h1 class="st-title"><img class="st-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge>Claude</b></h1>', 1)
 markup = sub(markup, '<p class="st-note">Each tab lists the sources used for it; the Ledger tab has the full list.</p>',
              '<p class="st-note">Data last refreshed <b data-draw="refreshed">—</b>. Each tab lists the sources used for it; the Ledger tab has the full list.</p>', 1)
 # sources list at the very end of the About card
@@ -244,9 +244,7 @@ body { background:var(--color-bg); }
 
   .st-title { display: flex; align-items: center; gap: 14px; color: var(--title); }
   .st-title::before { content: none; }
-  .st-logo { width: 1.75em; height: 1.75em; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px var(--color-border-line); }
-  .st-title .st-word { font-family: "Poppins Brand", "Poppins", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
-  .st-title .st-word-ai { color: #32d04c; font-weight: inherit; }
+  .st-lockup { height: 2.3em; width: auto; max-width: min(100%, 420px); flex: none; display: block; }   /* the logo (v5): emblem and name as one vector, no circle (owner, Dec 13) */
   .st-clock { display: inline-flex; align-items: baseline; gap: 8px; }
   .st-mkt { font-family: var(--font-serif); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-fg-muted); }
   .st-mkt.is-open { color: var(--color-ok); }
@@ -452,7 +450,36 @@ try:
 except Exception as _e:
     print('preview picture not updated:', _e)
 
-SPLASH = '<div id="pt-splash" aria-hidden="true">\n  <style>\n    #pt-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #0b0b0a; transition: opacity .38s ease; }\n    #pt-splash.out { opacity: 0; pointer-events: none; }\n    #pt-splash .sp-logo { width: 160px; height: 160px; border-radius: 50%; opacity: 0; transform: scale(.6); animation: sp-pop .5s cubic-bezier(.2,.9,.3,1.3) .1s forwards; box-shadow: 0 0 0 1px #1f2a24; }\n    #pt-splash .sp-grid { stroke: #1f2a24; stroke-width: .6; }\n    #pt-splash .sp-line { stroke-dasharray: 40; stroke-dashoffset: 40; animation: sp-draw .8s cubic-bezier(.6,.1,.2,1) .15s forwards; }\n    #pt-splash .sp-dot { opacity: 0; transform-origin: 25px 11px; animation: sp-pop .35s ease-out .9s forwards; }\n    #pt-splash .sp-name { display: flex; gap: 0; font: 700 clamp(28px, 7vw, 52px)/1 "Poppins Brand", "Poppins", system-ui, sans-serif; letter-spacing: 0; color: #fff; }\n    #pt-splash .sp-name span:nth-last-child(-n+3) { color: #32d04c; }\n    #pt-splash .sp-name span { opacity: 0; transform: translateY(14px); animation: sp-up .45s ease-out forwards; }\n    #pt-splash .sp-sub { opacity: 0; font: 500 clamp(13px, 3.4vw, 17px)/1.3 "IBM Plex Sans Condensed", system-ui, sans-serif; letter-spacing: .04em; color: #9b927f; animation: sp-fade .5s ease-out 1.05s forwards; }\n    #pt-splash .sp-sub b { font-weight: 600; }\n    @keyframes sp-draw { to { stroke-dashoffset: 0; } }\n    @keyframes sp-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }\n    @keyframes sp-up { to { opacity: 1; transform: none; } }\n    @keyframes sp-fade { to { opacity: 1; } }\n    @media (prefers-reduced-motion: reduce) { #pt-splash { display: none; } }\n  </style>\n  <img class="sp-logo" src="/brand/mark-192.png?v=logo5" alt="">\n  <div class="sp-name">PAPERTRADES.AI</div>\n  <div class="sp-sub"><b>SEASON 1</b></div>\n  \n  <script>\n    (function () {\n      var el = document.getElementById(\'pt-splash\'); if (!el) return;\n      try { if (sessionStorage.getItem(\'pt-nosplash\')) { sessionStorage.removeItem(\'pt-nosplash\'); el.remove(); return; } } catch (e) {}\n      if (window.matchMedia && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches) { el.remove(); return; }\n      var n = el.querySelector(\'.sp-name\'), t = n.textContent; n.textContent = \'\';\n      for (var i = 0; i < t.length; i++) { var s = document.createElement(\'span\'); s.textContent = t[i] === \' \' ? \'\\u00a0\' : t[i]; s.style.animationDelay = (0.45 + i * 0.04) + \'s\'; n.appendChild(s); }\n      var done = false;\n      function finish() { if (done) return; done = true; el.classList.add(\'out\'); setTimeout(function () { el.remove(); }, 420); if (!location.hash || location.hash === \'#overview\') window.scrollTo(0, 0); }\n      setTimeout(finish, 1750);\n      [\'click\', \'keydown\', \'touchstart\'].forEach(function (e) { window.addEventListener(e, finish, { once: true, passive: true }); });\n    })();\n  </script>\n</div>\n'   # opening animation (plain string: its CSS braces must not be read as placeholders)
+SPLASH = ('<div id="pt-splash" aria-hidden="true">\n  <style>\n'
+    '    #pt-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: #000; transition: opacity .45s ease; }\n'
+    '    #pt-splash.out { opacity: 0; pointer-events: none; }\n'
+    '    #pt-splash svg { width: min(72vw, 400px); height: auto; overflow: visible; }\n'
+    '    #pt-splash .sp-line { animation: sp-draw 1s cubic-bezier(.5,.05,.2,1) .15s forwards; }\n'
+    '    #pt-splash .sp-head { opacity: 0; transform-box: fill-box; transform-origin: 20% 70%; transform: scale(.2); animation: sp-pop .3s cubic-bezier(.2,.9,.3,1.35) 1.02s forwards; }\n'
+    '    #pt-splash .sp-r { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(60px) scale(.85); animation: sp-rise .55s cubic-bezier(.2,.9,.25,1.2) forwards; }\n'
+    '    #pt-splash .sp-r1 { animation-delay: .35s; } #pt-splash .sp-r2 { animation-delay: .5s; } #pt-splash .sp-r3 { animation-delay: .65s; }\n'
+    '    #pt-splash .sp-ch { opacity: 0; transform-box: fill-box; transform: translateY(18px); animation: sp-up .4s cubic-bezier(.2,.8,.3,1) forwards; }\n'
+    '    #pt-splash .sp-sub { opacity: 0; font: 500 clamp(13px, 3.4vw, 17px)/1.3 "IBM Plex Sans Condensed", system-ui, sans-serif; letter-spacing: .05em; color: #9b927f; animation: sp-fade .5s ease-out 1.6s forwards; }\n'
+    '    #pt-splash .sp-sub b { color: #32d04c; font-weight: 600; }\n'
+    '    @keyframes sp-draw { to { stroke-dashoffset: 0; } }\n'
+    '    @keyframes sp-pop { to { opacity: 1; transform: scale(1); } }\n'
+    '    @keyframes sp-rise { to { opacity: 1; transform: none; } }\n'
+    '    @keyframes sp-up { to { opacity: 1; transform: none; } }\n'
+    '    @keyframes sp-fade { to { opacity: 1; } }\n'
+    '    @media (prefers-reduced-motion: reduce) { #pt-splash { display: none; } }\n'
+    '  </style>\n  ' + open(os.path.join(SRC, 'splash-logo.svg'), encoding='utf-8').read() + '\n'
+    '  <div class="sp-sub">Three <b>AIs</b>. One race. Pretend money only.</div>\n'
+    '  <script>\n'
+    '    (function () {\n'
+    '      var el = document.getElementById(\'pt-splash\'); if (!el) return;\n'
+    '      try { if (sessionStorage.getItem(\'pt-nosplash\') || sessionStorage.getItem(\'pt-splash-seen\')) { sessionStorage.removeItem(\'pt-nosplash\'); el.remove(); return; } sessionStorage.setItem(\'pt-splash-seen\', \'1\'); } catch (e) {}\n'
+    '      if (window.matchMedia && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches) { el.remove(); return; }\n'
+    '      var done = false;\n'
+    '      function finish() { if (done) return; done = true; el.classList.add(\'out\'); setTimeout(function () { el.remove(); }, 480); if (!location.hash || location.hash === \'#overview\') window.scrollTo(0, 0); }\n'
+    '      setTimeout(finish, 2600);\n'
+    '      [\'click\', \'keydown\', \'touchstart\'].forEach(function (e) { window.addEventListener(e, finish, { once: true, passive: true }); });\n'
+    '    })();\n'
+    '  </script>\n</div>\n')   # opening animation (plain string: its CSS braces must not be read as placeholders)
 # The polish pass (owner, Nov 18: "polish papertrades.ai, make it as human friendly as possible ... work with Gemini"; Claude and Gemini:
 # ops/review/polish-nov18.json, ops/review/POLISH_DECISIONS_NOV18.md). It lives in two files of its own, added LAST, so the whole pass
 # can be read in one place and reversed by emptying them: ops/polish.css (looks) and ops/polish.js (small behaviours).

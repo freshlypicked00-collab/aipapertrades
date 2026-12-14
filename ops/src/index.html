@@ -1025,7 +1025,7 @@
     .st-tabs-tools.fit-theme .st-tt-themepick select { max-width: 112px; }   /* squeezed, it still shows the theme's name (was 46px: just 'H'; owner, Oct 30) */
     .st-tabs-tools .st-tt-themepick::before { content: '🎨'; font-size: 15px; letter-spacing: 0; }   /* the icon never hides, even when the labels do, so it is always clear what it is */
     .st-tabs-tools.fit-sec .st-tt-sec select { max-width: 132px; }   /* short names with an icon, never cut to 'Each e' (owner, Oct 30) */
-    .st-tabs-tools.fit-brand-sm .st-tt-brand span { font-size: 11px; letter-spacing: .08em; }
+    .st-tabs-tools.fit-brand-sm .st-tt-brand .tt-lockup { height: 26px; }
     .st-tabs.st-tabs--min > :not(.st-tabs-tools):not(.pt-feed) { display: none !important; }   /* folded: only the slim top row stays */
     .st-tabs.st-tabs--min > .pt-feed .pt-news { display: none !important; }   /* ...plus the live price ticker under it; the headline waits for Open menu (owner, Oct 30) */
     .st-tabs-tools .st-tt-fold[aria-expanded="false"] { background: #ffb000; border-color: #ffb000; color: #111; font-weight: 700; font-size: 13px; padding: 7px 16px; min-height: 36px; box-shadow: 0 0 0 0 rgba(255,176,0,.6); animation: pt-menu-pulse 1.6s ease-out 4; }   /* the menu starts closed, so Open menu is bright and pulses a few times: you cannot miss it (owner, Oct 30) */
@@ -1040,8 +1040,7 @@
     .st-tabs-tools .st-tt-brand svg, .st-tabs-tools .st-tt-brand .tt-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; box-shadow: 0 0 14px rgba(61,220,132,.18); }
     .st-tabs-tools .st-tt-brand .tt-ai { color: #32d04c; font-weight: inherit; }   /* the logo's green (v5) */
     @font-face { font-family: "Poppins Brand"; src: url("/brand/poppins-brand.woff?v=logo5") format("woff"); font-weight: 700; font-display: swap; }   /* the logo's lettering (logo v4, owner, Dec 13): only the 14 letters of the name */
-    .st-tabs-tools .st-tt-brand span { font-family: "Poppins Brand", "Poppins", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; font-size: 17px; }
-    .st-tabs-tools .st-tt-brand .tt-mark { box-shadow: 0 0 0 1px #1f2a24; }
+    .st-tabs-tools .st-tt-brand .tt-lockup { height: 34px; width: auto; flex: none; display: block; border-radius: 0; box-shadow: none; }
     .st-tabs-tools .st-tt-brand { margin-right: 0; }
     .st-tabs-tools .st-tt-live { margin-right: auto; }
     .st-tabs-tools .st-tt-brand span, .st-tabs-tools .st-tt-clock { white-space: nowrap; }
@@ -3748,7 +3747,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
     const box = mk('div', 'st-tabs-tools');
     { const lg = mk('a', 'st-tt-brand'); lg.href = '#'; lg.setAttribute('aria-label', 'PaperTrades.AI: back to Home');
-      lg.innerHTML = '<img class="tt-mark" src="/brand/mark-96.png?v=logo5" alt="" width="40" height="40"><span>PAPERTRADES<b class="tt-ai">.AI</b></span><b class="pt-ai-badge" data-ai-badge>Claude</b>';   // the new logo, wide: the mark and the words (owner, Nov 3) lg.title = 'PaperTrades.AI: independent AI paper-trading experiment. Pretend money only, no deposits, no token, not an exchange.';
+      lg.innerHTML = '<img class="tt-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="pt-ai-badge" data-ai-badge>Claude</b>';   // the logo (v5) as one vector: emblem and name (owner, Dec 13)   // the new logo, wide: the mark and the words (owner, Nov 3) lg.title = 'PaperTrades.AI: independent AI paper-trading experiment. Pretend money only, no deposits, no token, not an exchange.';
       lg.addEventListener('click', (e) => { e.preventDefault(); if (window.ptHome) window.ptHome(); else window.scrollTo(0, 0); }); box.appendChild(lg); }
     box.appendChild(liveBox('st-tt-live'));
     const mirror = (src, label) => {
