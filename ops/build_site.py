@@ -501,6 +501,9 @@ FINALE_JS = open(os.path.join(_pol, 'finale.js')).read() if os.path.exists(os.pa
 # and one Settings button, no numbers. Reverse it by emptying both files.
 DECLUTTER_CSS = open(os.path.join(_pol, 'declutter.css')).read() if os.path.exists(os.path.join(_pol, 'declutter.css')) else ''
 DECLUTTER_JS = open(os.path.join(_pol, 'declutter.js')).read() if os.path.exists(os.path.join(_pol, 'declutter.js')) else ''
+# The race section pass (owner, Dec 13; Claude and Gemini agreed, ops/review/race-section-dec13.json): computers only; looks and folding.
+RACELOOK_CSS = open(os.path.join(_pol, 'racelook.css')).read() if os.path.exists(os.path.join(_pol, 'racelook.css')) else ''
+RACELOOK_JS = open(os.path.join(_pol, 'racelook.js')).read() if os.path.exists(os.path.join(_pol, 'racelook.js')) else ''
 
 html = f"""<!doctype html>
 <html lang="en">
@@ -550,6 +553,7 @@ html = f"""<!doctype html>
 {PHONE_CSS}
 {FINALE_CSS}
 {DECLUTTER_CSS}
+{RACELOOK_CSS}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>window.d3 || document.write('<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"><\\/script>');   /* the same d3 from a second CDN if cdnjs is down (all three AIs agreed, Oct 30) */</script>
@@ -599,6 +603,7 @@ html = f"""<!doctype html>
 <script>
 {FINALE_JS}
 {DECLUTTER_JS}
+{RACELOOK_JS}
 </script>
 </body>
 </html>

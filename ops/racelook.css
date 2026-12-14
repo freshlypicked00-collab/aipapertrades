@@ -1,0 +1,65 @@
+/* The race section pass (owner, Dec 13: "Can you and gemini work on improving how this looks?"; Claude and Gemini agreed on D1 to D8
+   plus Gemini's three extras: ops/review/race-section-dec13.json). Computers only (701 px and up). Looks and folding only: every number,
+   every ID and every AI's words stay exactly as drawn. Reverse the pass by emptying this file and ops/racelook.js. */
+@media (min-width: 701px) {
+  /* D1: the section head on one line: title left, the Model and Currency menus and the "?" tip right */
+  .pt-rl-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 12px; }
+  .pt-rl-head > .st-h2 { margin: 0; flex: 1 1 auto; }
+  .pt-rl-head > .sec-model { margin: 0; }
+  .pt-rl-head .gx-cur { margin: 0; }
+  .pt-rl-tip { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg-muted); font: 700 12px/1 var(--font-mono, monospace); cursor: help; }
+  .pt-rl-note-hidden { display: none !important; }
+  /* D2: one row of pills; the side-race pills keep their dashed outline and one label; the repeated "SIDE RACE" inside them goes */
+  section.st-card:has(#h-ret) > .st-chips .chip-side small { display: none !important; }
+  section.st-card:has(#h-ret) > .st-chips .st-chips-lab { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-fg-muted); align-self: center; margin: 0 6px 0 10px; }
+  /* D3: "Currently viewing" becomes a compact header card */
+  #perf-overview .gx-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 14px; padding: 10px 14px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); }
+  #perf-overview .gx-who .gx-who-l { display: none; }
+  #perf-overview .gx-who .gx-who-m b { font-size: 14px; }
+  #perf-overview .gx-who .gx-lead { margin: 0; order: 1; }
+  #perf-overview .gx-who .pt-aisw.gx-aisw { order: 2; flex-basis: 100%; margin: 2px 0 0; }   /* its own row: the three AIs and their totals */
+  /* D4: the headline block and one segmented range control */
+  #perf-overview .gx-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  #perf-overview .gx-now { display: flex; flex-direction: column; gap: 2px; }
+  #perf-overview .gx-val { font-size: 34px; line-height: 1.1; }
+  #perf-overview .gx-chg { font-size: 15px; }
+  #perf-overview .gx-when { font-size: 12px; color: var(--color-fg-muted); }
+  #perf-overview .gx-ranges { display: inline-flex; gap: 0; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  #perf-overview .gx-ranges button { border: 0; border-radius: 0; margin: 0; padding: 6px 14px; background: transparent; font: 600 12px var(--font-mono, monospace); letter-spacing: .04em; color: var(--color-fg-muted); }
+  #perf-overview .gx-ranges button + button { border-left: 1px solid var(--color-border-line); }
+  #perf-overview .gx-ranges button[aria-pressed="true"], #perf-overview .gx-ranges button.is-on { background: var(--color-fg); color: var(--color-bg); }
+  /* D5: a busy race (more than 40 check-ins) hides its dots until the cursor is over the chart */
+  #perf-overview .gx-plot.pt-many circle { opacity: 0; transition: opacity .2s; }
+  #perf-overview .gx-plot.pt-many:hover circle { opacity: 1; }
+  /* D6 + Gemini: the bet list as three-line cards; the chips fold into Details; no column headers */
+  #perf-overview-hold table.gx-hold-t.pt-cards > thead { display: none; }
+  #perf-overview-hold table.gx-hold-t.pt-cards { border-collapse: separate; border-spacing: 0 10px; }
+  #perf-overview-hold table.gx-hold-t.pt-cards > tbody > tr.gx-hold-last { display: grid; grid-template-columns: 1fr max-content; column-gap: 16px; padding: 12px 16px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); }
+  #perf-overview-hold table.gx-hold-t.pt-cards > tbody > tr.gx-hold-last > td { display: block; border: 0; padding: 0; }
+  #perf-overview-hold table.gx-hold-t.pt-cards > tbody > tr.gx-hold-last > td.wrap:first-child { grid-column: 1; }
+  #perf-overview-hold table.gx-hold-t.pt-cards > tbody > tr.gx-hold-last > td:last-child { grid-column: 2; grid-row: 1; text-align: right; font-family: var(--font-mono, monospace); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  #perf-overview-hold table.gx-hold-t.pt-cards > tbody > tr.gx-hold-last > td:not(:first-child):not(:last-child) { display: none; }
+  #perf-overview-hold .pt-cards td.wrap, #perf-overview-hold .pt-cards td.wrap .pg, #perf-overview-hold .pt-cards td.wrap .pg-row { max-width: none; width: auto; }
+  #perf-overview-hold .pt-cards td.wrap > b { font-size: 15px; display: inline-block; margin-right: 10px; vertical-align: middle; }
+  #perf-overview-hold .pt-cards td.wrap > .gx-sub { display: none; }                 /* the matchup moves into the meta line */
+  #perf-overview-hold .pt-bet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0 0; font-size: 13px; color: var(--color-fg-muted); }
+  #perf-overview-hold .pt-bet-meta .pt-m { font-family: var(--font-mono, monospace); font-size: 12.5px; }
+  #perf-overview-hold .pt-bet-more { display: inline-block; vertical-align: middle; }
+  #perf-overview-hold .pt-bet-more[open] { display: block; margin-top: 2px; }
+  #perf-overview-hold .pt-bet-more > summary { display: inline-block; width: max-content; }
+  #perf-overview-hold .pt-bet-more > summary { cursor: pointer; list-style: none; font: 600 12px var(--font-mono, monospace); letter-spacing: .04em; color: var(--color-fg); padding: 3px 10px; border: 1px solid var(--color-border-line); border-radius: 999px; }
+  #perf-overview-hold .pt-bet-more > summary::-webkit-details-marker { display: none; }
+  #perf-overview-hold .pt-bet-more[open] > summary { background: var(--color-fg); color: var(--color-bg); }
+  #perf-overview-hold .pt-bet-more > .pt-bet-inner { flex-basis: 100%; width: 100%; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  #perf-overview-hold .pt-cards .pg { margin: 6px 0 0; padding: 0; border: 0; background: none; }
+  #perf-overview-hold .pt-cards .pg .pg-row { display: inline; font-size: 13px; color: var(--color-fg-muted); }
+  #perf-overview-hold .pt-cards .pg .pg-grade { display: inline-block; margin-right: 6px; }
+  #perf-overview-hold .pt-cards .pg .pg-out { display: none; }                      /* "Result: bet won. Graded before ..." sits inside Details */
+  /* D7 + Gemini: the pager in one line, the count under it; the "Open High risk" link joins the note line */
+  #perf-overview-hold .st-pager { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 0; }
+  #perf-overview-hold .st-pager > .st-muted { flex-basis: 100%; font-size: 12px; }
+  #perf-overview-hold .st-note + .st-model-cmp, #perf-overview-hold .st-note > .st-model-cmp { display: inline; padding: 0; border: 0; background: none; color: var(--color-fg); text-decoration: underline; font: inherit; margin-left: 4px; cursor: pointer; }
+  /* D8: one body size, mono only for IDs, money and odds */
+  #perf-overview-hold, #perf-overview .gx-key { font-size: 13.5px; }
+  #perf-overview-hold .st-h3 { font-size: 15px; margin: 18px 0 10px; }
+}
