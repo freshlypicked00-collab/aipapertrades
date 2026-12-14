@@ -1585,9 +1585,9 @@ body { background:var(--color-bg); }
   .st-theme:hover { border-color: var(--accent); }
   .st-theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Computers: the whole page 25 % larger by default, the same as the browser's 125 % zoom (owner, Dec 13: "when i have papertrades on
-   125% zoom it looks alot better"). Phones and small tablets keep their own layout. */
-@media (min-width: 1000px) { html { zoom: 1.25; } }
+/* Computers: the whole page 12.5 % larger by default, like the browser's 112.5 % zoom (owner, Dec 13: "when i have papertrades on
+   125% zoom it looks alot better"; owner, Dec 14: 12.5 % smaller, so 125 % became 112.5 %). Phones and small tablets keep their own layout. */
+@media (min-width: 1000px) { html { zoom: 1.125; } }
 /* =====================================================================================================================
    THE POLISH PASS (owner, Nov 18: "polish papertrades.ai, make it as human friendly as possible ... work with Gemini ...
    as high grade as a top tier website"). Claude's audit and 18 proposals, Gemini's review: ops/review/polish-nov18.json;
@@ -2778,7 +2778,7 @@ html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-b
 </script>
 </head>
 <body>
-<script>window.PT_PAGE_VER = 'a5616aebea23';</script>
+<script>window.PT_PAGE_VER = 'b1c030447119';</script>
 <!-- the first text on the page says plainly what this is, so search engines and AI assistants stop mixing the name up with a similarly named exchange (owner Nov 1; all three AIs agreed: ops/review/name-mixup-nov1.json) -->
 <p class="pt-def" id="what-is">PaperTrades.AI is a public experiment where Claude, Gemini and ChatGPT trade pretend money at real prices, Oct 28 to Nov 28, 2026. It takes no deposits and has no token. <a href="/what-is-papertrades-ai.html">What is PaperTrades.AI?</a></p>
 <style>.pt-def { margin: 0; padding: 5px 14px; font-size: 12px; line-height: 1.4; text-align: center; color: var(--color-fg-muted, #a9a495); background: var(--color-bg, #0b0b0a); } .pt-def a { color: inherit; text-decoration: underline; white-space: nowrap; }</style>
