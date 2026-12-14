@@ -79,6 +79,38 @@ def stacked_b():
     return doc(f'<g transform="translate(512,380) scale(1.05) translate(-497,-514)">{emblem()}</g>' + words)
 
 
+def _poppins_words(x, y, size, anchor='middle'):
+    import logo
+    old = logo.FONT; logo.FONT = POPPINS
+    try:
+        return text_path('', x, y, size, tracking=0.0, anchor=anchor, parts=[('PAPERTRADES', '#FFFFFF'), ('.AI', GREEN)])
+    finally:
+        logo.FONT = old
+
+
+def round_b():
+    """Profile picture (B): emblem and name well inside the circle the social sites cut out."""
+    words, wd = _poppins_words(512, 760, 66)
+    return doc(f'<g transform="translate(512,430) scale(.78) translate(-497,-514)">{emblem()}</g>' + words)
+
+
+def maskable_b():
+    """Android maskable icon: everything inside the central 80 % safe zone."""
+    words, wd = _poppins_words(512, 700, 58)
+    return doc(f'<g transform="translate(512,440) scale(.68) translate(-497,-514)">{emblem()}</g>' + words)
+
+
+def favicon_b():
+    """Tiny sizes (16 to 48 px): the emblem alone, filling the square."""
+    return doc(f'<g transform="translate(512,512) scale(1.5) translate(-497,-514)">{emblem()}</g>')
+
+
+def wide_b():
+    words, wd = _poppins_words(0, 0, 150, anchor='start')
+    W = int(1024 * 0.9 + 40 + wd + 80)
+    return doc(f'<g transform="translate(20,40) scale(.9)">{emblem()}</g><g transform="translate({int(1024 * .9 + 40)},560)">{words}</g>', W, 1000)
+
+
 def round_():
     """Profile-picture version: everything well inside the circle the social sites cut out."""
     words, wd = text_path('', 512, 790, 50, parts=WORD)
@@ -93,5 +125,5 @@ def wide():
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'ops/logo'
-    for n, s in (('mark', mark()), ('mark-transparent', mark(bg=None)), ('stacked', stacked()), ('stacked-b', stacked_b()), ('round', round_()), ('wide', wide())):
+    for n, s in (('mark', mark()), ('mark-transparent', mark(bg=None)), ('stacked', stacked()), ('stacked-b', stacked_b()), ('round', round_()), ('round-b', round_b()), ('maskable-b', maskable_b()), ('favicon-b', favicon_b()), ('wide-b', wide_b()), ('wide', wide())):
         open(os.path.join(out, f'v4-{n}.svg'), 'w').write(s); print(os.path.join(out, f'v4-{n}.svg'))
