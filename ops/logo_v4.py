@@ -64,6 +64,21 @@ def stacked():
     return doc(f'<g transform="translate(512,405) scale(1.2) translate(-497,-514)">{emblem()}</g>' + words)
 
 
+POPPINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Poppins-Bold.ttf')
+
+
+def stacked_b():
+    """Variant B (the owner's second Gemini picture, Dec 13): the name in Poppins Bold, white with '.AI' green, no letter
+    spacing, close under the robots. Lettering 1.1x the robots' row width, like the picture."""
+    import logo
+    old = logo.FONT; logo.FONT = POPPINS
+    try:
+        words, wd = text_path('', 512, 790, 88, tracking=0.0, parts=[('PAPERTRADES', '#FFFFFF'), ('.AI', GREEN)])
+    finally:
+        logo.FONT = old
+    return doc(f'<g transform="translate(512,380) scale(1.05) translate(-497,-514)">{emblem()}</g>' + words)
+
+
 def round_():
     """Profile-picture version: everything well inside the circle the social sites cut out."""
     words, wd = text_path('', 512, 790, 50, parts=WORD)
@@ -78,5 +93,5 @@ def wide():
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'ops/logo'
-    for n, s in (('mark', mark()), ('mark-transparent', mark(bg=None)), ('stacked', stacked()), ('round', round_()), ('wide', wide())):
+    for n, s in (('mark', mark()), ('mark-transparent', mark(bg=None)), ('stacked', stacked()), ('stacked-b', stacked_b()), ('round', round_()), ('wide', wide())):
         open(os.path.join(out, f'v4-{n}.svg'), 'w').write(s); print(os.path.join(out, f'v4-{n}.svg'))
