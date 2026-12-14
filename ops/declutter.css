@@ -38,10 +38,13 @@
   html.pt-finale:not([data-tab="allin"]):not([data-tab="allinledger"]) .st-allin-chip { display: none !important; }
   html.pt-finale .st-crown-chip:not(.st-allin-chip) .cr-races { display: none !important; }
   /* C7: rhythm: one gap between the header's blocks, a hairline over each menu group */
-  html.pt-finale header.st-head > * + * { margin-top: 18px; }
-  html.pt-finale header.st-head .st-title { margin-bottom: 4px; }
+  html.pt-finale header.st-head > * + * { margin-top: 12px; }
+  html.pt-finale header.st-head .st-title { margin-bottom: 2px; }
+  html.pt-finale .st { row-gap: 12px; }                                   /* the page's blocks sat 28 px apart; the hidden rows made it look like 90 (owner, Dec 13: "too much empty black space") */
+  html.pt-finale header.st-head .st-progress[data-phase="live"] { gap: 10px; }
+  html.pt-finale .st-tabs-tools .st-tt-brand { margin-right: auto; }        /* the sticky bar's logo starts at the page's left edge, in line with the title's logo (owner, Dec 13) */
   html.pt-finale .st-tabs .st-tabgroup { border-top: 1px solid var(--color-border-line); padding-top: 14px; margin-top: 10px; }
-  html.pt-finale .st-live.st-live-top { margin: 22px 0 6px; padding: 14px 18px; }
+  html.pt-finale .st-live.st-live-top { margin: 4px 0 0; padding: 14px 18px; }
   /* C8: one strip: the prices stay, the headline strip rests (the News tab has every headline) */
   html.pt-finale header.st-head .pt-news, html.pt-finale .st-tabs .pt-news { display: none !important; }
 }
