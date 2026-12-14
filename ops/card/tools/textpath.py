@@ -19,6 +19,7 @@ FONTS = {
     'cond-600': 'IBMPlexSansCondensed-SemiBold.ttf', 'cond-700': 'IBMPlexSansCondensed-Bold.ttf',
     'sans-400': 'IBMPlexSans-Regular.ttf', 'sans-450': 'IBMPlexSans-Text.ttf', 'sans-500': 'IBMPlexSans-Medium.ttf',
     'sans-600': 'IBMPlexSans-SemiBold.ttf',
+    'pop-400': 'Poppins-Regular.ttf', 'pop-500': 'Poppins-Medium.ttf', 'pop-700': 'Poppins-Bold.ttf',
 }
 
 
