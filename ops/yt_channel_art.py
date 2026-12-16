@@ -1,7 +1,14 @@
 """YouTube channel art (owner, Nov 3: the channel "looks like another AI slop project"; Gemini and Claude agreed on A7: the three AI
 robots as the picture instead of a generic chart line, and a banner that says what the channel is and how often it posts).
 
-  python3 ops/yt_channel_art.py social/yt/channel   -> avatar.png (800x800) and banner.png (2560x1440, text inside the 1546x423 safe area)
+  python3 ops/yt_channel_art.py social/yt/channel   -> avatar.png (800x800) and banner.png (2560x1440, text inside the 1546x423 safe area),
+                                                        and email/banner.png (always in the repo's email/ folder)
+  python3 ops/yt_channel_art.py <folder> --channel-only   -> avatar.png and banner.png only; email/banner.png is left alone
+                                                        (use this for a test render into a temporary folder)
+
+Season 1 is over (Dec 16 social review, ops/review/SOCIAL_S1_COMPLETE_DEC16.md): the old bottom line "New AI stories daily" was no longer
+true (no Shorts since Nov 29), so the banner now says the season is complete. The exact words are an owner decision; SEASON_LINE holds the
+draft. Nothing here uploads anything: a new banner goes up on YouTube by hand.
 """
 import os
 import sys
@@ -19,6 +26,9 @@ def glow(size, spots):
     return g.filter(ImageFilter.GaussianBlur(min(size) // 9))
 
 
+# The banner's bottom line (draft wording, owner to confirm). Was: 'Season 1 · Oct 28 – Nov 28, 2026 · New AI stories daily'.
+SEASON_LINE = 'Season 1 · Oct 28 – Nov 28, 2026 · Complete'
+
 LOGO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'brand', 'logo.png')
 
 
@@ -28,7 +38,7 @@ def avatar(path):
     return path
 
 
-def banner(path):
+def banner(path, line=None):
     Wd, Hd = 2560, 1440
     im = glow((Wd, Hd), [(1280, 720, 700, AIC['gemini'], .22), (700, 760, 520, AIC['claude'], .20), (1860, 760, 520, AIC['chatgpt'], .10)])
     d = ImageDraw.Draw(im)
@@ -53,7 +63,9 @@ def banner(path):
     d.text((xx, y0 + 232), 'Gemini', font=F('sans', 'Bold', 46), fill=AIC['gemini']); xx += d.textlength('Gemini', font=F('sans', 'Bold', 46))
     d.text((xx, y0 + 232), ' vs ', font=F('sans', 'Bold', 46), fill=MUTED); xx += d.textlength(' vs ', font=F('sans', 'Bold', 46))
     d.text((xx, y0 + 232), 'ChatGPT', font=F('sans', 'Bold', 46), fill=AIC['chatgpt'])
-    d.text((tx, y0 + 305), 'Season 1 · Oct 28 – Nov 28, 2026 · New AI stories daily', font=F('mono', 'Bold', 30), fill=AMBER)
+    d.text((tx, y0 + 305), line or SEASON_LINE, font=F('mono', 'Bold', 30), fill=AMBER)
+    if d.textlength(line or SEASON_LINE, font=F('mono', 'Bold', 30)) > x0 + 1546 - tx:   # stay inside the safe area
+        raise SystemExit('banner line is wider than the YouTube safe area: shorten it')
     im.save(path)
     return path
 
@@ -72,6 +84,10 @@ def email_banner(path):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else 'social/yt/channel'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    out = args[0] if args else 'social/yt/channel'
     os.makedirs(out, exist_ok=True)
-    print(avatar(os.path.join(out, 'avatar.png')), banner(os.path.join(out, 'banner.png')), email_banner('email/banner.png'))
+    made = [avatar(os.path.join(out, 'avatar.png')), banner(os.path.join(out, 'banner.png'))]
+    if '--channel-only' not in sys.argv:
+        made.append(email_banner('email/banner.png'))
+    print(*made)

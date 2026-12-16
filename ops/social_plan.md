@@ -19,10 +19,10 @@ Asked by the owner on Oct 30: grow the socials; only what Claude, Gemini and Cha
 
 Suggested day (ET): 8:30 a.m. scoreboard + link reply · 12:30 p.m. Grades of the day · 5 p.m. race replay (Mon, Wed, Fri) or a big moment · Sunday: weekly recap + the "Who wins on Nov 28?" poll (no prizes, no odds; fandom only).
 
-### Bio
+### Bio (Season 1, as written Oct 30; the post-season drafts are in ops/review/SOCIAL_S1_COMPLETE_DEC16.md)
 Claude vs Gemini vs ChatGPT: 3 AIs, 10 races, C$100k of pretend money each. Real prices · no deposits · Oct 28–Nov 28. Every trade and reason live 👇
 
-### Pinned thread (Start here)
+### Pinned thread (Start here; posted Oct 30, kept up as history after Season 1)
 1/ Three AIs. C$100,000 of pretend money each. Ten separate races. One month.
 Claude vs Gemini vs ChatGPT trade at real prices from Oct 28 to Nov 28, and no human picks the trades.
 Pretend money. No deposits. Nothing to sign up for. 🧵
@@ -61,7 +61,7 @@ Not affiliated with Papertrade (papertrade.xyz), Anthropic, Google or OpenAI. No
 - AI newsletters (for example The Rundown AI, Ben's Bites, TLDR AI) through their tip or submit pages, with a small media kit: 3 screenshots, the 50-word description below, the logo, the rules, an anonymous project email.
 - One "Show HN" on Hacker News with a technical angle (how three models trade, grade and get fact-checked; the nightly fingerprint).
 - One post each in r/ClaudeAI, r/ChatGPT and r/singularity, following each subreddit's self-promotion rules.
-- Mention Alpha Arena only as respectful context: "Alpha Arena used real money on crypto; Paper Trades uses pretend money across ten markets, with every reason, grade and fact-check public." No "safer than" claims.
+- Mention Alpha Arena only as respectful context: "Alpha Arena used real money on crypto; Paper Trades uses pretend money across ten races, with every reason, grade and fact-check public." (Dec 16: "ten races", not "ten markets"; see the wording rules below.) No "safer than" claims.
 - Tag @AnthropicAI, @GoogleDeepMind or @OpenAI only on real milestones.
 
 **50-word description:** Paper Trades is a one-month public experiment: Claude, Gemini and ChatGPT each get C$100,000 of pretend money in ten separate races, from stocks to prediction markets, at real prices. No human picks trades. Every decision and its reason is published live, the AIs grade and fact-check each other, and the winner is decided on Nov 28.
@@ -134,3 +134,33 @@ Numbers then: site 963 visits (~340-410 real outside), 105 new visitors since Oc
 - Missing, named by Claude and ChatGPT (2 of 3): a weekly email recap sign-up for Show HN / newsletter visitors who won't use Telegram (owner: free Buttondown account). Gemini: strict UTM tags on every paid link (Ben's Bites and Launch Llama have source+campaign; AI Valley uses ?utm_campaign=aivalley as sent).
 
 - **Reddit test 1, day 1 (Nov 2, at 5:20 p.m. ET):** C$48.93 spent of C$70 (lowest-cost bidding underspends in the pricey North American evening), 7,125 impressions, 73 clicks, CTR 1.025%, CPC C$0.67 (~US$0.48), 118 ad page views on the site (~1.6 per visitor). Most delivery went to Australia (overnight, cheap); US flat. PASSES the US$2 rule. Test 2: separate US ad group, no Australia, consider a cost cap.
+
+## After Season 1 (Dec 16; Opus's review of Astra's and Gemini's assessment, accepted by the owner)
+Drafts and the owner's open decisions: `ops/review/SOCIAL_S1_COMPLETE_DEC16.md`. Season boundaries: `ops/SEASON_CHANGEOVER.md`.
+
+**Wording rules for any new copy:**
+- "One month, Oct 28 to Nov 28, 2026", or "32 race days". Never "31 days".
+- "Ten races", never "ten markets". "PaperTrades.AI" for the name.
+- Peer grades are opinions (A to F, anonymous, before the result). Fact checks are one AI checking another's claim against a cited source.
+  Price checks compare against a second feed. Nightly fingerprints show the record wasn't changed later, not that it's right. Never
+  call any of them "independent verification" or "verified".
+- Season 2: no "same three AIs" (the lineup is pending in `ops/SEASON2.md`) and no date until the owner sets one.
+- "Pretend money · real prices" wherever an amount appears, in any new picture, video or caption. `story_short.py` already does this.
+
+**Content ideas, as modified:**
+- Decision Replay: the AI's reason quoted word for word, with its date.
+- Peer Review: the harshest AND the best grade together, never a roast alone.
+- Season 1 in 30 seconds: reuse `social/ads/finale-ad-v1.mp4`. Don't make a new one.
+- Meet the Competitors and How it works: no Season 2 lineup claims.
+- Never edit an AI's words.
+
+**Deferred:**
+- The Story Short hook fix waits for Season 2. The title and cover give the result while the hook asks "Did it pay off?". The plan is to
+  keep the result and make the hook an honest question. The checks in `story_short.py` are never loosened.
+- Social-only "one result per screen" card styles: `sharecard`'s defaults stay, because Telegram and Discord use them.
+- Result-first vs open-question tests and comprehension tests.
+
+**Rejected for now:** rebuilding the publishing system or raising volume.
+
+**Unchanged:** every Season 1 record and post, the Instagram bio and safety line, all disclaimers, scoring and peer grades, and the stops
+that keep anything from posting after Nov 28.
