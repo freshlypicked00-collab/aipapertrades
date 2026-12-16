@@ -49,7 +49,7 @@
       var sig = rows.map(function (r) { return r.name + r.amt; }).join('|');
       var old = $('.pt-hero-pod', hero); if (old && old.dataset.sig === sig) return; if (old) old.remove();
       var box = mk('div', 'pt-hero-pod'); box.dataset.sig = sig;
-      box.appendChild(mk('p', 'pt-hero-pod-h', 'Overall right now · pretend money'));
+      box.appendChild(mk('p', 'pt-hero-pod-h', Date.now() >= Date.parse('2026-11-28T21:00:00Z') ? 'Final overall · Season 1 · pretend money' : 'Overall right now · pretend money'));
       rows.forEach(function (r, i) {
         var row = mk('div', 'pt-hero-pod-r' + (i === 0 ? ' is-1' : ''));
         var nm = mk('span', 'pt-hero-pod-n', r.name); nm.style.color = COLORS[r.name] || '';

@@ -523,7 +523,7 @@ html = f"""<!doctype html>
 <meta property="og:image" content="https://papertrades.ai/og.png?v={OG_V}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="PaperTrades.AI live standings: Claude vs Gemini vs ChatGPT in ten separate races, profit since the Oct 28 restart">
+<meta property="og:image:alt" content="PaperTrades.AI Season 1 final standings: Claude vs Gemini vs ChatGPT in ten separate races, profit since the Oct 28 restart">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PaperTrades.AI: Three AIs, Pretend Money, No Deposits">
 <meta name="twitter:description" content="Independent AI paper-trading experiment with pretend money only: Claude vs Gemini vs ChatGPT trade head to head at real prices, Oct 28 to Nov 28, 2026. No deposits, no accounts, no token.">
