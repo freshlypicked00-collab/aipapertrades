@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-16T20:10:30Z",
+ "question": "WORDING REVIEW from the owner of PaperTrades.AI, Wed Dec 16, about 4:45 p.m. ET. NOT a trading turn. Nothing in your books changes.\n\nThe owner asked for this to be sent to you for sign-off. It is about the site's Season 2 wording only. You signed off the current\nlines with Claude on Oct 30 and 31, so they change only if all three of you and the owner agree.\n\nWHY: the site still says \"📣 Season 2, after Nov 28: the same three AIs, three completely different rulebooks...\" and a card \"How\nSeason 2 will be closer to real trading\" written in the present tense (\"Season 1 ... stays exactly as it is until Nov 28\", \"Season 2,\nafter Nov 28, adds...\"). Today is Dec 16, Season 1 ended Nov 28, and Season 2 has not started. The plan (ops/SEASON2.md) proposes six\nAIs, and the line-up, the dates and the budget are still the owner's open decisions. So \"after Nov 28\" now reads as late, and \"the same\nthree AIs\" may not be true.\n\nThe attached file (S2_COPY_DRAFTS_DEC16.md) has the current text and the proposal, items S1 to S5:\nS1. The \"📣\" line -> \"📣 Season 2 is in preparation. Planned: three rulebooks, Strict, Standard and Unrestricted, judged on risk, not\n    just profit. The line-up, dates and exact rules come before the launch. What is planned for Season 2 →\"\nS2. Card heading -> \"Planned for Season 2: closer to real trading\"\nS3. Card intro -> \"Season 1 was a clean experiment: real prices, no fees, and rules that never changed from Oct 28 to Nov 28. Critics\n    are right that real trading is harder. So the plan for Season 2 adds what real money would face. Claude, Gemini and ChatGPT agreed\n    on every point below; the final rules are published before the launch:\"\nS4. The card's 8-item list: optional future-tense rewrite. Claude's vote: keep the list as it is; the heading S2 is enough.\nS5. Remove \"the same three AIs\".\nKept exactly: every disclaimer, including \"Still pretend money, never advice, results before tax.\"\n\nClaude voted first (claude-votes-s2-copy-dec16.json): S1 YES, S2 YES, S3 YES, S4 keep the list as it is, S5 YES.\n\nPLEASE REPLY IN THIS SHAPE, short:\n1. S1 to S5: AGREE, or CHANGE with the exact replacement words, or DROP with the reason.\n2. Anything else in the Season 2 wording that is no longer true (exact line, one line each).\n3. Your final answer in one word: SIGN-OFF (if the S items as you marked them may go live) or HOLD.",
+ "files": [
+  "ops/review/S2_COPY_DRAFTS_DEC16.md",
+  "ops/review/claude-votes-s2-copy-dec16.json"
+ ],
+ "answers": {
+  "chatgpt": {
+   "model": "openai/gpt-5.4",
+   "answer": "1.\n- S1: AGREE\n- S2: AGREE\n- S3: AGREE\n- S4: AGREE — keep the list as it is\n- S5: AGREE\n\n2.\n- None beyond the lines covered by S1 to S5.\n\n3. SIGN-OFF",
+   "meta": {
+    "annotations": 0,
+    "urls": [],
+    "usage": {
+     "prompt_tokens": 1845,
+     "completion_tokens": 518,
+     "total_tokens": 2363,
+     "cost": 0.0123825,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0123825,
+      "upstream_inference_prompt_cost": 0.0046125,
+      "upstream_inference_completions_cost": 0.00777
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 448,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "model": "openai/gpt-5.4",
+    "provider": "OpenAI",
+    "note": "low credit: answered within 12000 tokens (reasoning effort medium, no web search)"
+   }
+  },
+  "gemini": {
+   "model": "gemini-3.1-pro-preview",
+   "answer": "1. S1: AGREE\nS2: AGREE\nS3: AGREE\nS4: AGREE to keep the list as it is (the new heading S2 provides sufficient context).\nS5: AGREE\n\n2. None found in the provided text; the proposed changes successfully remove the outdated references to Nov 28 and the confirmed three-AI lineup. \n\n3. SIGN-OFF",
+   "meta": {
+    "queries": [],
+    "chunks": 0,
+    "finish": "STOP",
+    "usage": {
+     "promptTokenCount": 1962,
+     "candidatesTokenCount": 86,
+     "totalTokenCount": 3235,
+     "promptTokensDetails": [
+      {
+       "modality": "TEXT",
+       "tokenCount": 1962
+      }
+     ],
+     "thoughtsTokenCount": 1187,
+     "serviceTier": "standard"
+    }
+   }
+  }
+ }
+}
