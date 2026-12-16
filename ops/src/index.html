@@ -4264,7 +4264,8 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
   dash.draw('day-pnl', (el) => {
     const p = stFmt.whereOf(el), r = rowFor('pnl24', p);
     const ok = r && r.day !== null;
-    if (Date.now() >= EXP_END) { const lab = el.previousElementSibling; if (lab && lab.classList.contains('st-label')) lab.textContent = 'Final day’s net profit'; }   // frozen at the Nov 28 finish (owner, Dec 16)
+    if (Date.now() >= EXP_END) { const lab = el.previousElementSibling; if (lab && lab.classList.contains('st-label')) lab.textContent = 'Final day’s net profit';   // frozen at the Nov 28 finish (owner, Dec 16)
+      const tn = el.previousSibling; if (tn && tn.nodeType === 3 && /Last 24 hours/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace('Last 24 hours', 'Final day'); }   // the Ledger's race cards (Dec 16)
     tone(el, ok ? r.day : 0);
     el.textContent = ok ? stFmt.signed(r.day, p) : '—';
   });
