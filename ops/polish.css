@@ -607,14 +607,15 @@ html.pt-final-on .gd-offer { visibility: hidden !important; }   /* Nov 24: the f
 :root[data-tone="light"] .st-s2 b { color: var(--color-warn); }
 :root[data-tone="light"] .pt-odds b { color: var(--color-ok); }
 
-/* ---- 44. Light themes: the logo on its own black plate, and AI names readable as text (owner, Dec 16: "do what u think").
-   The Dec 13 logo was chosen on pure black and has white lettering and a white robot, so on a light page it sits on a small black
-   plate, unchanged, instead of a recoloured version. AI names written as text use deeper shades of the same hues on light themes
-   (the way ChatGPT's white already turns near-black there), reaching 4.5:1; charts, bars and the logo keep the brand colours.
-   Remove this block to undo. ------------------------------------------------------------------------------------------------------- */
-:root[data-tone="light"] .st-lockup, :root[data-tone="light"] .st-tabs-tools .st-tt-brand .tt-lockup {
-  background: #000; box-sizing: border-box; padding: 4px 9px; border-radius: 6px; }
-:root[data-tone="light"] .st-tabs-tools.fit-brand-sm .st-tt-brand .tt-lockup { padding: 3px 7px; }
+/* ---- 44. Light themes: the light version of the logo, and AI names readable as text. The black plate of Dec 16 is gone (the owner
+   strongly disliked it, Dec 16): light themes show brand/logo-wide-light.svg, the same logo with the white lettering and antenna stems
+   in dark ink and a thin dark outline round the green arrow and ".AI"; same shapes, proportions and colours otherwise. Dark themes keep
+   brand/logo-wide.svg unchanged. Both images are in the header and the sticky bar; data-tone (set in <head> before the first paint)
+   picks one, so there is no flash. AI names written as text use deeper shades of the same hues on light themes (the way ChatGPT's
+   white already turns near-black there), reaching 4.5:1; charts and bars keep the brand colours. Remove this block to undo. ------ */
+.lockup-light { display: none !important; }
+:root[data-tone="light"] .lockup-dark { display: none !important; }
+:root[data-tone="light"] .lockup-light { display: block !important; }
 :root[data-tone="light"][data-model="gemini"]:not(#pt-a):not(#pt-b) { --model: #1d59b7 !important; }
 :root[data-tone="light"] [style^="color: rgb(79, 143, 247)"], :root[data-tone="light"] [style*="; color: rgb(79, 143, 247)"] { color: #1d59b7 !important; }
 :root[data-tone="light"] [style^="color: rgb(217, 119, 87)"], :root[data-tone="light"] [style*="; color: rgb(217, 119, 87)"] { color: #9c4123 !important; }
