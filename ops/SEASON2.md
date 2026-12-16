@@ -42,6 +42,21 @@ Futures without a reliable real-time feed, illiquid instruments, totals mixing t
 ## Budget (all three)
 Estimate API and data cost per AI for the season and set a hard cap before building; integrity core (T1-T4) first, then AIs and tracks.
 
+### Cost estimate (Claude, Dec 16; the cap itself is the owner's decision, pending)
+Measured from Season 1: about 30 check-ins per AI per day (240 in the search log for Nov 24 20:46 to Nov 28 20:17 UTC, both AIs).
+ChatGPT (GPT-5.5 through OpenRouter, with its web-search plugin): 11 check-ins sampled Nov 19 to 26 cost US$0.23 to 0.49, mean
+US$0.32 (the cost_usd the race runner saved with each turn). Season 2 with the dry run = 61 days, so at the same pace:
+| per AI, 61 days | 30 check-ins a day (as Season 1) | 15 a day (US hours + opens/closes + a few overnight) |
+|---|---|---|
+| ChatGPT (measured) | about US$585 (426 to 900) | about US$290 |
+| Claude through the runner (T1), Opus 5.5 at US$4/US$20 per M tokens, ~10k in / 3-5k out | US$180 to 260 | US$90 to 130 |
+| the same on Sonnet 5.5 (US$2/US$10) | US$90 to 130 | US$45 to 65 |
+| Gemini 3.1 Pro | not recorded by the runner: read the November bill in Google AI Studio | |
+Not included: Claude's own site-running sessions (billed on the owner's Claude plan), questions to the AIs (about US$0.01 each),
+paid real-time data (an open decision). Feeds used in Season 1 were free (Yahoo, ESPN, Polymarket); GitHub Actions is free on a
+public repository with standard runners (the Nov 21 to 23 lock was an account billing issue). ChatGPT ran out of credit four times in
+Season 1 (Nov 3, 12, 16, 28; 51 of its last 120 check-ins failed): prepay the season or turn on auto top-up before Feb 1.
+
 ## Groundwork schedule (Claude's dates, Dec 16, worked back from the confirmed season dates; not voted)
 Dec 16-23 budget cap + division details (owner) · Dec 17-Jan 17 integrity core (T1-T4) · Dec 28-Jan 24 realism rules ·
 by Jan 11 outside reviewer named · Jan 18 rules frozen · Jan 18-31 golden tests + the three AIs on the Season 2 rules (no new AIs to connect) · by Jan 31 email list live ·
