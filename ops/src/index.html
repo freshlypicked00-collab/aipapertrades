@@ -4408,7 +4408,10 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
       : dash.baseData('rivals_trades').filter((t) => t.model === id && t.pnl != null && PFS.includes(t.experiment) && ['Sell', 'Cover', 'Won', 'Lost', 'Settled', 'Expired'].includes(t.action)).map((t) => ({ e: t.experiment, t: Date.parse(t.at), pnl: +t.pnl, what: t.action + ' ' + String(t.name || t.symbol).replace(/^[A-Z]+: /, '').replace(/ \(.*\)$/, '') }))
     ).filter((x) => x.t >= RESTART && (!p || x.e === p));
     const uDay = (t) => new Date(t).toISOString().slice(0, 10), uStart = (d) => Date.parse(d + 'T00:00:00Z');   // race days close at 00:00 UTC (8 p.m. ET), like the Ledger
-    const days = []; for (let d = uDay(RESTART); ; ) { days.push(d); const nx = uDay(uStart(d) + 36 * 3600e3); if (nx > uDay(Date.now())) break; d = nx; }
+    // after the finish the list stops at the race's last UTC day (Nov 28, Day 32 of EXP_DAYS) instead of running on to today (Dec 16:
+    // it showed "Day 50 · (race day in progress)"); no record exists after the final scoring, so nothing is hidden
+    const over = Date.now() >= EXP_END, lastDay = uDay(over ? EXP_END : Date.now());
+    const days = []; for (let d = uDay(RESTART); ; ) { days.push(d); const nx = uDay(uStart(d) + 36 * 3600e3); if (nx > lastDay) break; d = nx; }
     if (el._day == null || el._day >= days.length) el._day = days.length - 1;
     const day = days[el._day], t0 = Math.max(uStart(day), RESTART), t1 = uStart(uDay(uStart(day) + 36 * 3600e3));
     const at = (e, t) => { let v = null; for (const h of H) { if (h.e !== e) continue; if (h.t <= t) v = h.v; else break; } return v; };
@@ -4417,7 +4420,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     const nav = mk('div', 'st-pager st-dayer');
     const prev = mk('button', 'st-pg-btn', '‹ Previous day'); prev.type = 'button'; prev.disabled = el._day === 0; prev.addEventListener('click', () => { el._day--; drawContrib(el); });
     const next = mk('button', 'st-pg-btn', 'Next day ›'); next.type = 'button'; next.disabled = el._day >= days.length - 1; next.addEventListener('click', () => { el._day++; drawContrib(el); });
-    const sel = mk('select'); days.forEach((d, k) => { const o = mk('option', '', 'Day ' + (k + 1) + ' · ' + new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + (k === days.length - 1 ? ' (race day in progress)' : '')); o.value = k; if (k === el._day) o.selected = true; sel.appendChild(o); });
+    const sel = mk('select'); days.forEach((d, k) => { const o = mk('option', '', 'Day ' + (k + 1) + ' · ' + new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) + (k === days.length - 1 ? (over ? ' (final day)' : ' (race day in progress)') : '')); o.value = k; if (k === el._day) o.selected = true; sel.appendChild(o); });
     sel.addEventListener('change', () => { el._day = Number(sel.value); drawContrib(el); });
     nav.append(prev, sel, next); el.appendChild(nav);
     const bars = (list, label, lab) => { if (!list.length) return; el.appendChild(mk('div', 'st-bsub', label)); const max = d3.max(list, (r) => Math.abs(r.pnl)) || 1;
