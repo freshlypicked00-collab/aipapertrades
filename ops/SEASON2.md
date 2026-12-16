@@ -54,7 +54,11 @@ US$0.32 (the cost_usd the race runner saved with each turn). Season 2 with the d
 | Gemini 3.1 Pro | not recorded by the runner: read the November bill in Google AI Studio | |
 DECIDED (owner, Dec 16: "Halve the check-ins"): Season 2 runs about 15 check-ins per AI per day instead of Season 1's ~30, so the
 estimate is the right-hand column (ChatGPT about US$290, Claude through the runner US$90 to 130 on Opus 5.5, Gemini to be read from
-its bill). The budget cap itself is still pending.
+its bill).
+BUDGET CAP DECIDED (owner, Dec 16: "Cap at 600 dollars"): US$600 in total for the three AIs' API costs over Season 2 (dry run
+included). Draft for the rules review: prepay or auto-top-up each provider before Feb 1 so no AI runs dry alone (ChatGPT ran out four
+times in Season 1); spending alerts at 80% (OpenRouter key limit, Google AI Studio budget, Claude Console spend limit); if the season
+would go over the cap, check-ins are cut for all three AIs equally, never for one AI only. Gemini's November bill confirms the split.
 Draft schedule (goes into the rules review before the Jan 18 freeze; all three AIs see it; times ET, the same moment for every AI):
 - Weekdays, 15: 8:00 a.m. pre-market · 9:35 US open · 10:30 · 11:30 · 12:30 · 1:30 · 2:30 · 3:30 · 4:05 p.m. US close ·
   7:00 p.m. (day close, evening games) · 8:35 p.m. Shanghai open · 11:00 p.m. · 2:05 a.m. Shanghai close · 5:00 a.m. · plus one
@@ -73,7 +77,7 @@ Feb 1-5 public dry run · Feb 6-7 Draft Day · Feb 8-Apr 2 Season 2 · ~Apr 16 r
 (Earlier schedule, replaced: Dec 1-20 integrity core, Dec 21 rules frozen, Jan 4-8 dry run, Jan 11-Mar 5 season, ~Mar 19 report.)
 
 ## Owner decisions pending
-(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) Operator separation (Claude stops writing race data) · budget cap · open-sourcing the runner and prompts ·
+(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) Operator separation (Claude stops writing race data) · (budget cap: DECIDED Dec 16, US$600) · open-sourcing the runner and prompts ·
 outside reviewer · Small account go or Season 2 · division markets and Unrestricted's position cap · paid real-time data (futures, depth).
 
 ## Added Nov 19 (improvement pass): what Season 1's last weeks taught, and open decisions
