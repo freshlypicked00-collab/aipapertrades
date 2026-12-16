@@ -18,6 +18,11 @@ Shared doc for the owner: https://claude.ai/artifact/7HNky4Y1K3w8rXsEUmiLqk. Ear
 - High risk (formerly All in) dropped. Small account (C$7,500) only if the Nov 13-28 trial has no audit issues. No totals mixing tracks.
 
 ## Trust (all three; build first)
+T1 DECIDED (owner, Dec 16: "Same runner for all"): in Season 2 Claude trades only through the race runner, called through the
+Anthropic API the same way as Gemini and ChatGPT (same prompt, same moment, same tools and budget); no Claude session writes race data.
+To build: the runner's Claude call (model claude-opus-5-5, the US$90-130 estimate above), and an Anthropic API key stored as a GitHub
+Actions secret, which the owner adds himself in the repository settings (no chat ever handles a key). The site-running Claude sessions
+keep publishing, reading only what the runner wrote.
 T1 operator is code (no AI session writes race data; Claude trades through the same runner) · T2 sealed orders (hash published before the fill)
 · T3 one shared timestamped data/news pack, same tools, search and token budget, prompts public · T4 open-source runner, daily replay file
 and public dataset/API, fingerprints anchored to an outside timestamp (OpenTimestamps) · T5 named outside reviewer before launch, adjudicates
@@ -77,7 +82,7 @@ Feb 1-5 public dry run · Feb 6-7 Draft Day · Feb 8-Apr 2 Season 2 · ~Apr 16 r
 (Earlier schedule, replaced: Dec 1-20 integrity core, Dec 21 rules frozen, Jan 4-8 dry run, Jan 11-Mar 5 season, ~Mar 19 report.)
 
 ## Owner decisions pending
-(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) Operator separation (Claude stops writing race data) · (budget cap: DECIDED Dec 16, US$600) · open-sourcing the runner and prompts ·
+(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) (Operator separation: DECIDED Dec 16, see T1.) (Budget cap: DECIDED Dec 16, US$600.) Open: open-sourcing the runner and prompts ·
 outside reviewer · Small account go or Season 2 · division markets and Unrestricted's position cap · paid real-time data (futures, depth).
 
 ## Added Nov 19 (improvement pass): what Season 1's last weeks taught, and open decisions
