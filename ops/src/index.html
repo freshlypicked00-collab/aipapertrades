@@ -5491,6 +5491,10 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     return stFmt.whenET(t) + ' ET (' + utcStr(t, !(q.month === p.month && q.day === p.day)) + ' · ' + hkStr(t, !(h.month === p.month && h.day === p.day)) + ')';
   };
   stFmt.when = (t) => stFmt.whenET(t) + ' ET';
+  // the exact window a chart range covers, from the data's own timestamps (Dec 16: after the finish "over the last 7 days" read as the week
+  // up to today, when it is the race's last 7 days, about Nov 21 to Nov 28). Short ranges give the times too.
+  stFmt.rangeET = (t0, t1) => { const a = etParts(t0), b = etParts(t1); const short = +new Date(t1) - +new Date(t0) <= 2 * 864e5;
+    return short ? stFmt.whenET(t0) + ' to ' + (a.month === b.month && a.day === b.day ? b.hour + ':' + b.minute + ' ' + ampm(b) : stFmt.whenET(t1)) + ' ET' : a.month + ' ' + a.day + ' to ' + b.month + ' ' + b.day; };
   const etHour = (t) => { const p = etParts(t); return p.hour + (p.minute === '00' ? '' : ':' + p.minute) + ' ' + ampm(p); };
   const etDay = (t) => { const p = etParts(t); return p.month + ' ' + p.day; };
   const etWeekday = (t) => { const p = etParts(t); return p.weekday + ', ' + p.month + ' ' + p.day; };
@@ -5535,7 +5539,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
       const ref = whole || pts.length < 2 ? cfg.base : pts[0].v;
       // when the history on hand starts well after the range's start, say so instead of claiming the full range
       const short = !whole && pts.length >= 2 && +all[0].t > from + 2 * 864e5;
-      const refName = whole || pts.length < 2 ? (cfg.sinceLabel || 'since start') : short ? 'since ' + d3.timeFormat('%b %-d')(all[0].t) + (cfg.shortNote || '') : 'over the last ' + (range === '1 year' ? 'year' : range.toLowerCase());
+      const refName = whole || pts.length < 2 ? (cfg.sinceLabel || 'since start') : short ? 'since ' + d3.timeFormat('%b %-d')(all[0].t) + (cfg.shortNote || '') : Date.now() >= EXP_END ? 'from ' + stFmt.rangeET(pts[0].t, last.t) : 'over the last ' + (range === '1 year' ? 'year' : range.toLowerCase());   // after the finish: the real window (Dec 16)
       val.textContent = cfg.fmt(last.v);
       const diff = ref === undefined || ref === null ? null : Math.abs(ref) >= 1000 ? Math.round(last.v) - Math.round(ref) : last.v - ref;   /* whole-dollar difference of the two rounded figures shown (number audit, Nov 1) */
       chg.className = 'gx-chg ' + (diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : '');
@@ -6698,7 +6702,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
       const pp = (x) => (Math.abs(x) >= 1000 ? d3.format(',.0f')(x) : Math.abs(x) >= 0.1 ? d3.format(',.2f')(x) : d3.format('.4~r')(x));
       const unitPx = r.portfolio === 'China' ? '¥' + pp(a.px) : r.portfolio === 'Predictions' ? d3.format('.1f')(a.px * 100) + '¢' : 'US$' + pp(a.px);
       body.appendChild(mk('p', '', (r.action === 'Cover' ? 'Bought back' : 'Sold') + ' ' + (r.pxTxt ? 'at ' + r.pxTxt.replace(/^at /, '') : '') + ' on ' + stFmt.whenET(r.at) + ' ET.'));
-      const p2 = mk('p'); p2.appendChild(document.createTextNode('Latest price ' + unitPx + ' (' + stFmt.whenET(a.at) + ' ET): '));
+      const p2 = mk('p'); p2.appendChild(document.createTextNode('Latest price ' + unitPx + ' (' + stFmt.whenET(a.at) + ' ET' + (Date.parse(a.at) >= EXP_END ? ', after the race ended on Nov 28' : '') + '): '));   // Dec 16: these keep updating after the finish, for information
       const m = mk('b', '', Math.abs(mv) < 0.0005 ? 'unchanged' : (mv >= 0 ? '▲ +' : '▼ −') + Math.abs(mv * 100).toFixed(1) + '% since'); p2.appendChild(m); body.appendChild(p2);
       const uw = r.portfolio === 'Crypto' ? 'coins' : r.portfolio === 'Currencies' ? 'units' : /^Crude Oil\b/.test(r.holding || '') ? 'barrels' : r.portfolio === 'Metals' && model === 'claude' ? 'ounces' : 'shares';
       if (units && Math.abs(diff) >= 1) {
@@ -8111,7 +8115,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
         const last = s.pts[s.pts.length - 1].v, ch = last - s.base;
         const it = mk('span', 'al-ch-k'); it.style.setProperty('--ai', AIS[s.id].color);
         it.append(mk('i'), mk('b', '', AIS[s.id].label), document.createTextNode(alMoney(last)));
-        const c = mk('span', 'al-ch-c', alSigned(ch) + (range === 'All' ? ' since the start' : ' in ' + range)); tone(c, ch); it.appendChild(c);
+        const c = mk('span', 'al-ch-c', alSigned(ch) + (range === 'All' ? ' since the start' : Date.now() >= EXP_END ? ' from ' + stFmt.rangeET(t0, tEnd) : ' in ' + range)); tone(c, ch); it.appendChild(c);   // after the finish: the real window (Dec 16)
         key.appendChild(it);
       });
       plot.replaceChildren();
@@ -9261,6 +9265,9 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     const T = dash.baseData('ticker');
     el.replaceChildren(); if (!Array.isArray(T) || !T.length) return;
     const over = Date.now() >= EXP_END;
+    // after the finish each change is labelled with the day its window ends: the price's own last timestamp, in ET (Dec 16; US indexes last
+    // traded Fri Nov 27, crypto on Sat Nov 28)
+    const endDay = (q) => { const t = Date.parse(q.last_at); return t ? new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' }) : 'Nov 28'; };
     const SY = { USD: 'US$', CAD: 'C$', CNY: '¥', HKD: 'HK$', JPY: '¥' };
     const fx = (q) => /=X$/.test(q.sym);
     const num = (q) => { const v = q.price, s = fx(q) ? '' : (SY[q.cur] || ''); const isIdx = /^\^|000300/.test(q.sym);
@@ -9270,7 +9277,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     // each price opens its live quote on Yahoo Finance (where the ticker's prices come from), in a new tab (owner, Oct 29)
     const item = (q) => { const it = mk('a', 'pt-tk-i'); it.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(q.sym) + '/'; it.target = '_blank'; it.rel = 'noopener';
       it.title = q.name + ': live price and chart on Yahoo Finance, the source of this price (opens in a new tab)';
-      it.append(mk('b', 'pt-tk-n', q.name), mk('span', 'pt-tk-p', num(q)), pct(q.chg_24h || 0, over ? 'final day' : '24h'), pct(q.chg_7d || 0, over ? 'final week' : '7d')); return it; };
+      it.append(mk('b', 'pt-tk-n', q.name), mk('span', 'pt-tk-p', num(q)), pct(q.chg_24h || 0, over ? '24h to ' + endDay(q) : '24h'), pct(q.chg_7d || 0, over ? '7d to ' + endDay(q) : '7d')); return it; };
     // after the finish the strip shows the prices at the Nov 28 close, and says so (owner, Dec 16): old prices with "24h" read as today's
     const tag = () => { const t = mk('span', 'pt-tk-i pt-tk-final'); t.append(mk('b', 'pt-tk-n', 'Prices at the Nov 28 finish')); return t; };
     if (over) row.appendChild(tag());
