@@ -579,3 +579,30 @@ html.pt-final-on .gd-offer { visibility: hidden !important; }   /* Nov 24: the f
    have been read. They are shown here; nothing else changes. Remove this block to undo. ------------------------------------- */
 [data-draw="drill"] details.st-riskdash { display: block; }
 [data-draw="drill"] details.st-riskdash + p.st-note { margin-top: 10px; }
+
+/* ---- 43. Contrast pass (owner, Dec 16; Opus review with Gemini and Astra). Every line of text at least 4.5:1 against what is behind it
+   (3:1 for large text), measured in all eight colour themes on eight pages. Colours and fading only: no size changes (the computer zoom
+   is the owner's call, Dec 14), and the AI name colours on light themes stay as they are until the light-theme logo is decided.
+   Remove this block to undo. ------------------------------------------------------------------------------------------------------- */
+/* a. secondary lines were faded with opacity on top of the muted colour, which took them under 4.5:1 in every theme, Terminal included */
+.st-score-amt, .lg-lb-h, .st-luck, .st-luck-t, .pd-amt-l, .tx-next, .lg-lb-miss, .al-jump-b, .st-fc-note { opacity: 1 !important; }
+/* b. light themes: gain, loss, muted and accent colours that fell just under 4.5:1 on the darker strips (price strip, cards) */
+:root[data-theme="light"] { --color-ok: #116b3d; --color-bad: #aa3128; --series-3: #116b3d; }
+:root[data-theme="reader"] { --color-fg-muted: #6d614e; --cds-text-secondary: #6d614e; --color-ok: #376e45; --series-3: #376e45; }
+:root[data-theme="cloud"] { --color-ok: #0e7544; --series-3: #0e7544; }
+:root[data-theme="sage"] { --color-ok: #1b723a; --series-3: #1b723a; }
+:root[data-tone="light"][data-model="gemini"]:not(#pt-a):not(#pt-b) { --accent: #1d59b7; --accent-bg: rgba(29,89,183,.07); }
+/* c. light themes: fixed colours that were made for a dark background (light blue, bright green, amber on a pale page) */
+:root[data-tone="light"] .tx-link .tx-go, :root[data-tone="light"] .pt-hold-tx .tx-go:not(.tx-story), :root[data-tone="light"] .lg-find,
+:root[data-tone="light"] .tx-go.tx-orig { color: #1d59b7; border-color: #1d59b7; background: rgba(29,89,183,.08); }
+:root[data-tone="light"] .st-auto-fp, :root[data-tone="light"] .lg-lb-good-call, :root[data-tone="light"] .lg-lb-lucky { color: var(--color-ok); }
+:root[data-tone="light"] .lg-lb-bad-call, :root[data-tone="light"] .lg-lb-unlucky { color: var(--color-bad); }
+:root[data-tone="light"] .lg-lb-too-early, :root[data-tone="light"] .lg-lb-too-late, :root[data-tone="light"] .px-old,
+:root[data-tone="light"] .pd-streak.is-hot, :root[data-tone="light"] td.st-warn, :root[data-tone="light"] .st-status-dot.st-warn,
+:root[data-tone="light"] .st-viewing .st-crown, :root[data-tone="light"] .st-s1-badge { color: var(--color-warn); border-color: var(--color-warn); }
+:root[data-tone="light"] .pd-streak.is-cold { color: var(--series-2); }
+/* d. the rest found on the second measurement: the light theme's amber (warnings, the 1st-place crown) and two fixed amber/green labels */
+:root[data-theme="light"] { --color-warn: #865000; }
+:root[data-tone="light"] .st-rank-1, :root[data-tone="light"] .st-podium li:first-child .pd-place, :root[data-tone="light"] .st-bot-t.is-lead,
+:root[data-tone="light"] .st-s2 b { color: var(--color-warn); }
+:root[data-tone="light"] .pt-odds b { color: var(--color-ok); }
