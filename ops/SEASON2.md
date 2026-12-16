@@ -9,7 +9,8 @@ Shared doc for the owner: https://claude.ai/artifact/7HNky4Y1K3w8rXsEUmiLqk. Ear
 - 8 weeks: Mon Feb 8 to Fri Apr 2, 2027 (DATES CONFIRMED by the owner, Dec 16); public dry run Mon Feb 1 to Fri Feb 5 under the final
   rules; Draft Day Sat Feb 6 to Sun Feb 7. Rules frozen before the dry run. US markets are closed Mon Feb 15 (Presidents' Day) and
   Fri Mar 26 (Good Friday): the rules must say how those days count. (Earlier proposal, replaced: Jan 4-8 dry run, Jan 11 to Mar 5.)
-- Lineup: Claude, ChatGPT, Gemini, Grok, DeepSeek, Qwen (all three); Llama 7th only if the budget allows (Gemini: outright). Mistral dropped.
+- Lineup: Claude, Gemini and ChatGPT, the same three as Season 1 (DECIDED by the owner, Dec 16: "Keep three AIs"). (Earlier proposal,
+  replaced: Claude, ChatGPT, Gemini, Grok, DeepSeek, Qwen, all three AIs agreed Nov 1; Llama 7th if the budget allowed.)
 - Frozen system prompts; exact API model version logged per call; a model changes only if retired, announced the same day.
 - Benchmarks under the same rules and costs: index fund, 60/40, random trader.
 - Championship: Strict / Standard / Unrestricted, scored Return / max(worst drop, 5% / 10% / 20%), equal rank points (agreed Oct 30).
@@ -42,13 +43,13 @@ Futures without a reliable real-time feed, illiquid instruments, totals mixing t
 Estimate API and data cost per AI for the season and set a hard cap before building; integrity core (T1-T4) first, then AIs and tracks.
 
 ## Groundwork schedule (Claude's dates, Dec 16, worked back from the confirmed season dates; not voted)
-Dec 16-23 budget cap + division details + the line-up (owner) · Dec 17-Jan 17 integrity core (T1-T4) · Dec 28-Jan 24 realism rules ·
-by Jan 11 outside reviewer named · Jan 18 rules frozen · Jan 18-31 new AIs connected + golden tests · by Jan 31 email list live ·
+Dec 16-23 budget cap + division details (owner) · Dec 17-Jan 17 integrity core (T1-T4) · Dec 28-Jan 24 realism rules ·
+by Jan 11 outside reviewer named · Jan 18 rules frozen · Jan 18-31 golden tests + the three AIs on the Season 2 rules (no new AIs to connect) · by Jan 31 email list live ·
 Feb 1-5 public dry run · Feb 6-7 Draft Day · Feb 8-Apr 2 Season 2 · ~Apr 16 research report.
 (Earlier schedule, replaced: Dec 1-20 integrity core, Dec 21 rules frozen, Jan 4-8 dry run, Jan 11-Mar 5 season, ~Mar 19 report.)
 
 ## Owner decisions pending
-(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027, see Format.) The line-up · operator separation (Claude stops writing race data) · budget cap (decides Llama) · open-sourcing the runner and prompts ·
+(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) Operator separation (Claude stops writing race data) · budget cap · open-sourcing the runner and prompts ·
 outside reviewer · Small account go or Season 2 · division markets and Unrestricted's position cap · paid real-time data (futures, depth).
 
 ## Added Nov 19 (improvement pass): what Season 1's last weeks taught, and open decisions
