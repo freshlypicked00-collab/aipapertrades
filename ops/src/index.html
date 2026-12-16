@@ -5411,7 +5411,7 @@ button.ai-rk{cursor:pointer}button.ai-rk:hover{border-color:var(--ai,#ffb000)}
     let keep = null;
     if (d.status === 'ok') {
       const MF = mfApply('log-' + (el.id || el.dataset.portfolio || 'all') + '-' + (dash.model || 'claude'), d.data.filter(flt0),
-        { at: (r) => r.at, kinds: (r) => mfKinds(r.action, { text: r.detail }), noun: ['entry', 'entries'] }, () => { el._pgKey = null; dash.redraw(); }, { allLabel: 'Every entry', page: 10 });
+        { at: (r) => r.at, kinds: (r) => mfKinds(r.action, { text: r.detail }), noun: ['entry', 'entries'] }, () => { el._pgKey = null; dash.redraw(); }, { allLabel: 'Every entry', page: Number(el.dataset.per) || 10 });   // the same number as the pager below (Dec 16: the Ledger said "10 a page" while showing 5)
       mfMount(el, MF); keep = new Set(MF.rows);
       d.data.sort((a, b) => (MF.newest ? new Date(b.at) - new Date(a.at) : new Date(a.at) - new Date(b.at)));
       el.dataset.pgNewest = MF.newest ? '1' : '0'; el.dataset.pick = MF.key;
