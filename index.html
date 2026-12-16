@@ -2198,14 +2198,15 @@ html.pt-final-on .gd-offer { visibility: hidden !important; }   /* Nov 24: the f
 :root[data-tone="light"] .st-s2 b { color: var(--color-warn); }
 :root[data-tone="light"] .pt-odds b { color: var(--color-ok); }
 
-/* ---- 44. Light themes: the logo on its own black plate, and AI names readable as text (owner, Dec 16: "do what u think").
-   The Dec 13 logo was chosen on pure black and has white lettering and a white robot, so on a light page it sits on a small black
-   plate, unchanged, instead of a recoloured version. AI names written as text use deeper shades of the same hues on light themes
-   (the way ChatGPT's white already turns near-black there), reaching 4.5:1; charts, bars and the logo keep the brand colours.
-   Remove this block to undo. ------------------------------------------------------------------------------------------------------- */
-:root[data-tone="light"] .st-lockup, :root[data-tone="light"] .st-tabs-tools .st-tt-brand .tt-lockup {
-  background: #000; box-sizing: border-box; padding: 4px 9px; border-radius: 6px; }
-:root[data-tone="light"] .st-tabs-tools.fit-brand-sm .st-tt-brand .tt-lockup { padding: 3px 7px; }
+/* ---- 44. Light themes: the light version of the logo, and AI names readable as text. The black plate of Dec 16 is gone (the owner
+   strongly disliked it, Dec 16): light themes show brand/logo-wide-light.svg, the same logo with the white lettering and antenna stems
+   in dark ink and a thin dark outline round the green arrow and ".AI"; same shapes, proportions and colours otherwise. Dark themes keep
+   brand/logo-wide.svg unchanged. Both images are in the header and the sticky bar; data-tone (set in <head> before the first paint)
+   picks one, so there is no flash. AI names written as text use deeper shades of the same hues on light themes (the way ChatGPT's
+   white already turns near-black there), reaching 4.5:1; charts and bars keep the brand colours. Remove this block to undo. ------ */
+.lockup-light { display: none !important; }
+:root[data-tone="light"] .lockup-dark { display: none !important; }
+:root[data-tone="light"] .lockup-light { display: block !important; }
 :root[data-tone="light"][data-model="gemini"]:not(#pt-a):not(#pt-b) { --model: #1d59b7 !important; }
 :root[data-tone="light"] [style^="color: rgb(79, 143, 247)"], :root[data-tone="light"] [style*="; color: rgb(79, 143, 247)"] { color: #1d59b7 !important; }
 :root[data-tone="light"] [style^="color: rgb(217, 119, 87)"], :root[data-tone="light"] [style*="; color: rgb(217, 119, 87)"] { color: #9c4123 !important; }
@@ -2826,7 +2827,7 @@ html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-b
 </script>
 </head>
 <body>
-<script>window.PT_PAGE_VER = '4bca1941b018';</script>
+<script>window.PT_PAGE_VER = '39e5813ee00e';</script>
 <!-- the first text on the page says plainly what this is, so search engines and AI assistants stop mixing the name up with a similarly named exchange (owner Nov 1; all three AIs agreed: ops/review/name-mixup-nov1.json) -->
 <p class="pt-def" id="what-is">PaperTrades.AI is a public experiment where Claude, Gemini and ChatGPT trade pretend money at real prices, Oct 28 to Nov 28, 2026. It takes no deposits and has no token. <a href="/what-is-papertrades-ai.html">What is PaperTrades.AI?</a></p>
 <style>.pt-def { margin: 0; padding: 5px 14px; font-size: 12px; line-height: 1.4; text-align: center; color: var(--color-fg-muted, #a9a495); background: var(--color-bg, #0b0b0a); } .pt-def a { color: inherit; text-decoration: underline; white-space: nowrap; }</style>
@@ -2893,7 +2894,7 @@ html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-b
   if (['h2h','news','data','rules','audit','guide','notify','allin','allinledger','about','ai-claude','ai-gemini','ai-chatgpt','overview','stocks','crypto','metals','sports','china','energy','options','predictions','safe','currencies','support','ledger'].indexOf(h) >= 0) document.documentElement.setAttribute('data-tab', h); })();</script>
 <div class="st">
   <header class="st-head">
-    <h1 class="st-title"><img class="st-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge></b></h1>
+    <h1 class="st-title"><img class="st-lockup lockup-dark" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><img class="st-lockup lockup-light" src="/brand/logo-wide-light.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475" loading="lazy"><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge></b></h1>
     <p class="st-progress" data-phase="live">
       <span><b class="st-season">Season 1</b> · Day <b data-draw="day-num">32</b> of <b data-draw="day-total">32</b></span>
       <span><span class="st-count" data-draw="countdown">—</span> left until final scoring on Nov 28</span>
@@ -5228,7 +5229,7 @@ html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-b
     const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
     const box = mk('div', 'st-tabs-tools');
     { const lg = mk('a', 'st-tt-brand'); lg.href = '#'; lg.setAttribute('aria-label', 'PaperTrades.AI: back to Home');
-      lg.innerHTML = '<img class="tt-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="pt-ai-badge" data-ai-badge></b>';   // the logo (v5) as one vector: emblem and name (owner, Dec 13)   // the new logo, wide: the mark and the words (owner, Nov 3) lg.title = 'PaperTrades.AI: independent AI paper-trading experiment. Pretend money only, no deposits, no token, not an exchange.';
+      lg.innerHTML = '<img class="tt-lockup lockup-dark" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><img class="tt-lockup lockup-light" src="/brand/logo-wide-light.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475" loading="lazy"><b class="pt-ai-badge" data-ai-badge></b>';   // the logo (v5) as one vector: emblem and name (owner, Dec 13)   // the new logo, wide: the mark and the words (owner, Nov 3) lg.title = 'PaperTrades.AI: independent AI paper-trading experiment. Pretend money only, no deposits, no token, not an exchange.';
       lg.addEventListener('click', (e) => { e.preventDefault(); if (window.ptHome) window.ptHome(); else window.scrollTo(0, 0); }); box.appendChild(lg); }
     box.appendChild(liveBox('st-tt-live'));
     const mirror = (src, label) => {
