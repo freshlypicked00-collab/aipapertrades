@@ -52,6 +52,15 @@ US$0.32 (the cost_usd the race runner saved with each turn). Season 2 with the d
 | Claude through the runner (T1), Opus 5.5 at US$4/US$20 per M tokens, ~10k in / 3-5k out | US$180 to 260 | US$90 to 130 |
 | the same on Sonnet 5.5 (US$2/US$10) | US$90 to 130 | US$45 to 65 |
 | Gemini 3.1 Pro | not recorded by the runner: read the November bill in Google AI Studio | |
+DECIDED (owner, Dec 16: "Halve the check-ins"): Season 2 runs about 15 check-ins per AI per day instead of Season 1's ~30, so the
+estimate is the right-hand column (ChatGPT about US$290, Claude through the runner US$90 to 130 on Opus 5.5, Gemini to be read from
+its bill). The budget cap itself is still pending.
+Draft schedule (goes into the rules review before the Jan 18 freeze; all three AIs see it; times ET, the same moment for every AI):
+- Weekdays, 15: 8:00 a.m. pre-market · 9:35 US open · 10:30 · 11:30 · 12:30 · 1:30 · 2:30 · 3:30 · 4:05 p.m. US close ·
+  7:00 p.m. (day close, evening games) · 8:35 p.m. Shanghai open · 11:00 p.m. · 2:05 a.m. Shanghai close · 5:00 a.m. · plus one
+  extra check-in on a sharp market move, at most 1 a day.
+- Weekends, 8: 9:00 a.m. · 12:00 · 3:00 · 6:00 · 8:00 p.m. · 10:00 p.m. · 12:00 a.m. · 4:00 a.m. (crypto, sports, prediction markets).
+  Averages about 13 a day over a week. Settling bets, stops and targets stay on their own runs with no AI call, as in Season 1.
 Not included: Claude's own site-running sessions (billed on the owner's Claude plan), questions to the AIs (about US$0.01 each),
 paid real-time data (an open decision). Feeds used in Season 1 were free (Yahoo, ESPN, Polymarket); GitHub Actions is free on a
 public repository with standard runners (the Nov 21 to 23 lock was an account billing issue). ChatGPT ran out of credit four times in
