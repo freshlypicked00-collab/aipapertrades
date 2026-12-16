@@ -35,7 +35,7 @@ for part in ('style', 'markup', 'script'):
 script = re.sub(r"\.attr\('(stroke|fill)', '(var\(--[a-z0-9-]+\))'\)", r".style('\1', '\2')", script)
 
 # site name and About wording
-markup = sub(markup, '<h1 class="st-title">Simulation Tracker</h1>', '<h1 class="st-title"><img class="st-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge>Claude</b></h1>', 1)
+markup = sub(markup, '<h1 class="st-title">Simulation Tracker</h1>', '<h1 class="st-title"><img class="st-lockup" src="/brand/logo-wide.svg?v=logo5" alt="PaperTrades.AI" width="3676" height="475"><b class="st-s1-badge" title="Season 1: Oct 28 to Nov 28, 2026">Season 1</b><b class="pt-ai-badge" data-ai-badge></b></h1>', 1)
 markup = sub(markup, '<p class="st-note">Each tab lists the sources used for it; the Ledger tab has the full list.</p>',
              '<p class="st-note">Data last refreshed <b data-draw="refreshed">—</b>. Each tab lists the sources used for it; the Ledger tab has the full list.</p>', 1)
 # sources list at the very end of the About card
@@ -2186,7 +2186,9 @@ try:
             _rows.append(f'<li><b>{_lab}</b>: all level so far</li>')
         else:
             _rows.append(f'<li><b>{_lab}</b>: ' + ', '.join(f"{i + 1}. {_AI.get(x['id'], x['id'])} {_f(x['profit'])}" for i, x in enumerate(_r[:3])) + '</li>')
-    _snap = (f'<h2>Race standings</h2><p>Season 1 · Day {_day} of 32' + (f'. {_lead} leads overall (ranked by total profit since the Oct 28 restart, ' + ', '.join(f"{i + 1}. {_AI.get(x['id'], x['id'])} " + ('+' if x['profit'] >= 0 else '−') + f"C${abs(x['profit']):,.0f}" for i, x in enumerate(data.get('standings') or [])) + ')' if _lead else '') +
+    _ended = (datetime.fromisoformat(os.environ['PT_NOW']) if os.environ.get('PT_NOW') else datetime.now(timezone.utc)) >= datetime(2026, 11, 28, 21, 0, tzinfo=timezone.utc)
+    _leads = 'finished first' if _ended else 'leads'   # Dec 16: "Gemini leads" read as a race still on
+    _snap = (f'<h2>Race standings</h2><p>Season 1 · Day {_day} of 32' + (f'. {_lead} {_leads} overall (ranked by total profit since the Oct 28 restart, ' + ', '.join(f"{i + 1}. {_AI.get(x['id'], x['id'])} " + ('+' if x['profit'] >= 0 else '−') + f"C${abs(x['profit']):,.0f}" for i, x in enumerate(data.get('standings') or [])) + ')' if _lead else '') +
              '. Profit in each race since the Oct 28 restart:</p><ol>' + ''.join(_rows) + '</ol>')
     _pg = _pg.replace('aria-label="Race standings"></aside>', 'aria-label="Race standings">' + _snap + '</aside>', 1)
     _pg = _pg.replace('Day <b data-draw="day-num">—</b> of <b data-draw="day-total">—</b>', f'Day <b data-draw="day-num">{_day}</b> of <b data-draw="day-total">32</b>', 1)
@@ -2199,13 +2201,21 @@ try:
         _pg = _pg.replace('<div class="st-callout gr" data-draw="callout" data-source="callout callout_by_race praise praise_by_race"></div>',
             '<div class="st-callout gr" data-draw="callout" data-source="callout callout_by_race praise praise_by_race"><p><b>Call-out of the day</b>: ' + _AI.get(_co['by'], _co['by']) + ' on ' + _AI.get(_co['about'], _co['about']) +
             ' (' + _lbl + '). ' + _hm.escape(_co['text']) + '</p></div>', 1)
+    # Dec 16 (owner; Claude, Gemini and Astra's review): after the finish the page is BUILT in its finished state, so the first paint is right
+    # before any data arrives. <html> gets pt-s1-over, and every element marked data-ended-text shows that text, with its live wording kept in
+    # data-live-text (the page's phase() puts it back for a running season). Words and looks only; no number. PT_NOW: tests only.
+    _bnow = datetime.fromisoformat(os.environ['PT_NOW']) if os.environ.get('PT_NOW') else datetime.now(timezone.utc)
+    if _bnow >= datetime(2026, 11, 28, 21, 0, tzinfo=timezone.utc):
+        import re as _re
+        _pg = _pg.replace('<html lang="en">', '<html lang="en" class="pt-s1-over">', 1)
+        _pg = _re.sub(r'data-ended-text="([^"]*)">([^<]*)<', lambda m: 'data-ended-text="' + m.group(1) + '" data-live-text="' + m.group(2).replace('"', '&quot;') + '">' + m.group(1) + '<', _pg)
     if datetime.now(timezone.utc) < datetime(2026, 11, 28, 21, 0, tzinfo=timezone.utc):   # the hidden "has ended" line only exists after the final scoring (readers without JavaScript saw it on day 3; audit, Oct 30)
         _pg = _pg.replace('<p class="st-progress" data-phase="ended" hidden><span>The experiment has ended. Final results are below.</span></p>', '<p class="st-progress" data-phase="ended" hidden></p>', 1)
     _fp = data.get('fingerprints') or []
     if _fp:
         _pg = _pg.replace('<span data-fp-chip>Every trade fingerprinted nightly</span>', '<span data-fp-chip>Ledger verified through ' + datetime.fromisoformat(_fp[-1]['day']).strftime('%b %-d') + '</span>', 1)
     if _lead:   # link previews and search results say who is winning today
-        _d1 = f'Season 1 · Day {_day} of 32: {_lead} leads. '
+        _d1 = f'Season 1 · Day {_day} of 32: {_lead} {_leads}. '
         _pg = _pg.replace('<meta name="description" content="', '<meta name="description" content="' + _d1, 1).replace('<meta property="og:description" content="', '<meta property="og:description" content="' + _d1, 1)
         _pg = _pg.replace('<meta name="twitter:description" content="', '<meta name="twitter:description" content="' + _d1, 1)   # the X card says the same (Nov 19)
     open(_ip, 'w').write(_pg)

@@ -310,6 +310,13 @@
       });
     };
     later(finale, 900); setInterval(function () { try { finale(); } catch (e) {} }, 4000);
+    // Dec 16: a redraw (a theme switch, a new AI picked, fresh data) could show "leads" for up to 4 seconds. A MutationObserver's callback
+    // runs before the browser paints, so the swap now happens before the present tense is ever seen. The 4-second pass stays as a backup.
+    if (over() && window.MutationObserver) {
+      var queued = false;
+      new MutationObserver(function () { if (queued) return; queued = true; Promise.resolve().then(function () { queued = false; try { finale(); } catch (e) {} }); })
+        .observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
   } catch (e) {}
   /* 9. Full pass (Nov 19 to 20), HELD for the owner's OK: the "Final result" card, the one place to cite and share when Season 1 ends
         (MISSION plan item 3). It is NOT shown to visitors yet: FINAL_LIVE is false, so it appears only when the address ends in ?finale
