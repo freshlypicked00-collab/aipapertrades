@@ -21,8 +21,9 @@ Shared doc for the owner: https://claude.ai/artifact/7HNky4Y1K3w8rXsEUmiLqk. Ear
 T4 DECIDED (owner, Dec 16: "Open source both"): the race runner and the AIs' prompts are published as open source for Season 2.
 Found Dec 16: the GitHub repository is already public, but LICENSE says "all rights reserved, published for transparency only", so
 nothing is open source yet; and ops/ (runner, runbook, reviews, task notes) is readable on GitHub although the site leaves it out.
-To do: the owner picks the licence (suggested: MIT or Apache-2.0 for the runner code and prompts only; the brand, site design, text
-and race data stay all rights reserved), then a LICENSE update naming exactly which files it covers.
+Done Dec 16 (owner: "MIT licence"): LICENSE part 1 puts ops/rivals.py, the 23 local modules it imports and
+.github/workflows/rivals.yml under MIT (checked first: no keys, tokens or personal details in them); part 2 keeps everything else all
+rights reserved. Add Season 2's runner files to the list in LICENSE when they are written.
 T1 DECIDED (owner, Dec 16: "Same runner for all"): in Season 2 Claude trades only through the race runner, called through the
 Anthropic API the same way as Gemini and ChatGPT (same prompt, same moment, same tools and budget); no Claude session writes race data.
 To build: the runner's Claude call (model claude-opus-5-5, the US$90-130 estimate above), and an Anthropic API key stored as a GitHub
@@ -87,7 +88,7 @@ Feb 1-5 public dry run · Feb 6-7 Draft Day · Feb 8-Apr 2 Season 2 · ~Apr 16 r
 (Earlier schedule, replaced: Dec 1-20 integrity core, Dec 21 rules frozen, Jan 4-8 dry run, Jan 11-Mar 5 season, ~Mar 19 report.)
 
 ## Owner decisions pending
-(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) (Operator separation: DECIDED Dec 16, see T1.) (Budget cap: DECIDED Dec 16, US$600.) (Open-sourcing: DECIDED Dec 16, see T4.) Open: the licence for T4 ·
+(Dates: DECIDED Dec 16, Feb 8 to Apr 2, 2027. Line-up: DECIDED Dec 16, the same three AIs. See Format.) (Operator separation: DECIDED Dec 16, see T1.) (Budget cap: DECIDED Dec 16, US$600.) (Open-sourcing: DECIDED Dec 16, MIT, applied in LICENSE; see T4.) Open:
 outside reviewer · Small account go or Season 2 · division markets and Unrestricted's position cap · paid real-time data (futures, depth).
 
 ## Added Nov 19 (improvement pass): what Season 1's last weeks taught, and open decisions
