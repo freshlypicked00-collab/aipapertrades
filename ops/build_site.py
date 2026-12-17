@@ -450,36 +450,50 @@ try:
 except Exception as _e:
     print('preview picture not updated:', _e)
 
-SPLASH = ('<div id="pt-splash" aria-hidden="true">\n  <style>\n'
-    '    #pt-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: #000; transition: opacity .45s ease; }\n'
-    '    #pt-splash.out { opacity: 0; pointer-events: none; }\n'
-    '    #pt-splash svg { width: min(72vw, 400px); height: auto; overflow: visible; }\n'
-    '    #pt-splash .sp-line { animation: sp-draw 1s cubic-bezier(.5,.05,.2,1) .15s forwards; }\n'
-    '    #pt-splash .sp-head { opacity: 0; transform-box: fill-box; transform-origin: 20% 70%; transform: scale(.2); animation: sp-pop .3s cubic-bezier(.2,.9,.3,1.35) 1.02s forwards; }\n'
-    '    #pt-splash .sp-r { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(60px) scale(.85); animation: sp-rise .55s cubic-bezier(.2,.9,.25,1.2) forwards; }\n'
-    '    #pt-splash .sp-r1 { animation-delay: .35s; } #pt-splash .sp-r2 { animation-delay: .5s; } #pt-splash .sp-r3 { animation-delay: .65s; }\n'
-    '    #pt-splash .sp-ch { opacity: 0; transform-box: fill-box; transform: translateY(18px); animation: sp-up .4s cubic-bezier(.2,.8,.3,1) forwards; }\n'
-    '    #pt-splash .sp-sub { opacity: 0; font: 500 clamp(13px, 3.4vw, 17px)/1.3 "IBM Plex Sans Condensed", system-ui, sans-serif; letter-spacing: .05em; color: #9b927f; animation: sp-fade .5s ease-out 1.6s forwards; }\n'
-    '    #pt-splash .sp-sub b { color: #32d04c; font-weight: 600; }\n'
-    '    @keyframes sp-draw { to { stroke-dashoffset: 0; } }\n'
-    '    @keyframes sp-pop { to { opacity: 1; transform: scale(1); } }\n'
-    '    @keyframes sp-rise { to { opacity: 1; transform: none; } }\n'
-    '    @keyframes sp-up { to { opacity: 1; transform: none; } }\n'
-    '    @keyframes sp-fade { to { opacity: 1; } }\n'
-    '    @media (prefers-reduced-motion: reduce) { #pt-splash { display: none; } }\n'
-    '  </style>\n  ' + open(os.path.join(SRC, 'splash-logo.svg'), encoding='utf-8').read() + '\n'
-    '  <div class="sp-sub">Three <b>AIs</b>. One race. Pretend money only.</div>\n'
-    '  <script>\n'
-    '    (function () {\n'
-    '      var el = document.getElementById(\'pt-splash\'); if (!el) return;\n'
-    '      try { if (sessionStorage.getItem(\'pt-nosplash\') || sessionStorage.getItem(\'pt-splash-seen\')) { sessionStorage.removeItem(\'pt-nosplash\'); el.remove(); return; } sessionStorage.setItem(\'pt-splash-seen\', \'1\'); } catch (e) {}\n'
-    '      if (window.matchMedia && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches) { el.remove(); return; }\n'
-    '      var done = false;\n'
-    '      function finish() { if (done) return; done = true; el.classList.add(\'out\'); setTimeout(function () { el.remove(); }, 480); if (!location.hash || location.hash === \'#overview\') window.scrollTo(0, 0); }\n'
-    '      setTimeout(finish, 2600);\n'
-    '      [\'click\', \'keydown\', \'touchstart\'].forEach(function (e) { window.addEventListener(e, finish, { once: true, passive: true }); });\n'
-    '    })();\n'
-    '  </script>\n</div>\n')   # opening animation (plain string: its CSS braces must not be read as placeholders)
+# The opening, "Starting Line" (Dec 16; replaces the black full-screen splash). Nothing covers the page: the header, the
+# pretend-money lines and every link are there and usable from the first paint. Under the name in the big logo sit three thin
+# lines of equal length, one per AI in its colour (Claude, Gemini, ChatGPT), at low opacity: that underline is the page's normal
+# look, with or without JavaScript. They are painted as the logo picture's own background, in its empty strip under the
+# lettering (the name only, not the emblem: 17.8% to 99.2% across, the text ends 77.4% down; measured from brand/logo-wide.svg),
+# so they add no element, take no room and move nothing, at every width; the small logo in the sticky bar is left as it was.
+# On a browser's first visit only, the three lines draw out together and settle, about 1.1 s in all, with no sound; the logo,
+# badges and words do not move. Reduced motion, a browser that blocks storage, a reload the page asked for itself (pt-nosplash:
+# a new page version or a language switch) and a link to a named place (#ledger, ...) all get the finished picture at once.
+# So do browsers without color-mix() (no lines at all) or without @property (static lines: the script tests for both before it
+# allows any motion, since an unregistered property would jump instead of glide). Anything that fails here only means no motion.
+# To watch it again: open papertrades.ai/?intro=1 (plays every time, still none under reduced motion), or remove the browser's
+# localStorage key pt-intro-seen and reload.
+INTRO = ('<style>\n'
+    '  @property --pt-lane { syntax: \'<percentage>\'; inherits: false; initial-value: 99.2%; }\n'
+    '  @property --pt-lane-a { syntax: \'<percentage>\'; inherits: false; initial-value: 45%; }\n'
+    '  .st-title .st-lockup { --pt-lane: 99.2%; --pt-lane-a: 45%; background: linear-gradient(90deg, transparent 17.8%, color-mix(in srgb, #d97757 var(--pt-lane-a), transparent) 17.8%, color-mix(in srgb, #d97757 var(--pt-lane-a), transparent) var(--pt-lane), transparent var(--pt-lane)) 0 calc(83.4% - .115em) / 100% 1px no-repeat, linear-gradient(90deg, transparent 17.8%, color-mix(in srgb, #4f8ff7 var(--pt-lane-a), transparent) 17.8%, color-mix(in srgb, #4f8ff7 var(--pt-lane-a), transparent) var(--pt-lane), transparent var(--pt-lane)) 0 83.4% / 100% 1px no-repeat, linear-gradient(90deg, transparent 17.8%, color-mix(in srgb, var(--ai-chatgpt, #f2f2f2) var(--pt-lane-a), transparent) 17.8%, color-mix(in srgb, var(--ai-chatgpt, #f2f2f2) var(--pt-lane-a), transparent) var(--pt-lane), transparent var(--pt-lane)) 0 calc(83.4% + .115em) / 100% 1px no-repeat; }\n'
+    '  @media (prefers-reduced-motion: no-preference) {\n'
+    '    html.pt-intro .st-title .st-lockup { animation: pt-in-lane .7s cubic-bezier(.3,.7,.2,1) .15s backwards, pt-in-settle 1.1s linear backwards; }\n'
+    '  }\n'
+    '  @keyframes pt-in-lane { from { --pt-lane: 17.8%; } }\n'
+    '  @keyframes pt-in-settle { 0%, 78% { --pt-lane-a: 85%; } }\n'
+    '</style>\n'
+    '<script>\n'
+    '  (function () {   /* the Starting Line: motion on a first visit only; any failure leaves the finished picture */\n'
+    '    var d = document.documentElement;\n'
+    '    try {\n'
+    '      if (window.matchMedia && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches) return;\n'
+    '      if (!(window.CSS && CSS.supports && CSS.supports(\'color\', \'color-mix(in srgb, red 50%, transparent)\'))) return;   /* no color-mix: no lines are drawn at all */\n'
+    '      d.style.setProperty(\'--pt-lane\', \'calc(10% + 10%)\');   /* is @property --pt-lane registered? Only then does it animate smoothly; otherwise it would jump */\n'
+    '      var reg = getComputedStyle(d).getPropertyValue(\'--pt-lane\').trim() === \'20%\'; d.style.removeProperty(\'--pt-lane\'); if (!reg) return;\n'
+    '      if (!/[?&]intro=1(&|$)/.test(location.search)) {\n'
+    '        try { if (sessionStorage.getItem(\'pt-nosplash\')) { sessionStorage.removeItem(\'pt-nosplash\'); return; } } catch (e) {}\n'
+    '        if (location.hash && location.hash !== \'#overview\') return;\n'
+    '        if (localStorage.getItem(\'pt-intro-seen\')) return;\n'
+    '        localStorage.setItem(\'pt-intro-seen\', \'1\');   /* throws where storage is blocked: no motion */\n'
+    '      }\n'
+    '      var off = function () { d.classList.remove(\'pt-intro\'); };   /* so a later theme switch cannot play it again */\n'
+    '      d.classList.add(\'pt-intro\');\n'
+    '      document.addEventListener(\'animationend\', function (e) { if (e.animationName === \'pt-in-settle\') off(); });\n'
+    '      setTimeout(off, 4000);\n'
+    '    } catch (e) { d.classList.remove(\'pt-intro\'); }\n'
+    '  })();\n'
+    '</script>\n')   # plain string: its CSS braces must not be read as placeholders
 # The polish pass (owner, Nov 18: "polish papertrades.ai, make it as human friendly as possible ... work with Gemini"; Claude and Gemini:
 # ops/review/polish-nov18.json, ops/review/POLISH_DECISIONS_NOV18.md). It lives in two files of its own, added LAST, so the whole pass
 # can be read in one place and reversed by emptying them: ops/polish.css (looks) and ops/polish.js (small behaviours).
@@ -564,7 +578,7 @@ html = f"""<!doctype html>
 <!-- the first text on the page says plainly what this is, so search engines and AI assistants stop mixing the name up with a similarly named exchange (owner Nov 1; all three AIs agreed: ops/review/name-mixup-nov1.json) -->
 <p class="pt-def" id="what-is">PaperTrades.AI is a public experiment where Claude, Gemini and ChatGPT trade pretend money at real prices, Oct 28 to Nov 28, 2026. It takes no deposits and has no token. <a href="/what-is-papertrades-ai.html">What is PaperTrades.AI?</a></p>
 <style>.pt-def {{ margin: 0; padding: 5px 14px; font-size: 12px; line-height: 1.4; text-align: center; color: var(--color-fg-muted, #a9a495); background: var(--color-bg, #0b0b0a); }} .pt-def a {{ color: inherit; text-decoration: underline; white-space: nowrap; }}</style>
-{SPLASH}
+{INTRO}
 <!-- Safety banner for new visitors (owner, Nov 1, 2026; text and behaviour agreed by Claude, Gemini and ChatGPT: ops/review/safety-banner-nov1.json).
      Shown until the visitor closes it (remembered only in that browser), until Dec 1, 2026. -->
 <div id="pt-safety" class="pt-safety" role="note" hidden><span class="pt-safety-t">🔒 PaperTrades.AI never takes deposits and will never message you asking for money, your password or personal information (optional tips are only on our Support page). We are not associated with any similarly named site or app. <a href="#official" data-goto="about">Official accounts →</a></span><button type="button" class="pt-safety-x" aria-label="Close this notice">✕</button></div>

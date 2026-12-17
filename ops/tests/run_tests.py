@@ -1045,5 +1045,29 @@ def test_the_settle_watcher_completes_the_final_record_after_the_finish():
         R.NOW, CF.claude_books, CF.MAIN, R.settle_bets, R.claude_allin, R.shared_steps, R.save_state, R.tg_trade, R.get_fx = saved
         shutil.rmtree(tmpd, ignore_errors=True)
 
+
+def test_the_opening_never_covers_the_page():
+    """The first-visit opening (Dec 16, "Starting Line"): no full-screen splash, motion only under prefers-reduced-motion:
+    no-preference and only once the script has seen @property and color-mix work, and the page carries exactly the block the
+    build writes. The geometry and behaviour are checked in a browser by hand (see the comment above INTRO in build_site.py)."""
+    src = open(os.path.join(ROOT, 'ops', 'build_site.py'), encoding='utf-8').read()
+    a = src.index("INTRO = ('<style>"); b = src.index('# plain string: its CSS braces', a)
+    ns = {}; exec(src[a:b], ns); intro = ns['INTRO']
+    page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    assert 'pt-splash' not in page and 'pt-splash' not in intro, 'the old full-screen splash is back'
+    assert page.count(intro) == 1, 'index.html must carry the opening exactly as build_site.py writes it'
+    assert 'position: fixed' not in intro and 'z-index' not in intro, 'the opening must not overlay the page'
+    css = intro.split('</style>')[0]
+    motion = css.split('@media (prefers-reduced-motion: no-preference) {')[1].split('\n  }\n')[0]
+    assert 'animation:' in motion and css.count('animation:') == 1, 'every animation sits inside the no-preference block'
+    assert "html.pt-intro" in motion, 'motion only while the first-visit class is on'
+    js = intro.split('<script>')[1]
+    for need in ("prefers-reduced-motion: reduce", "color-mix(in srgb, red 50%, transparent)", "calc(10% + 10%)", "pt-intro-seen", "pt-nosplash", "intro=1"):
+        assert need in js, need
+    assert js.index("color-mix(in srgb, red") < js.index("classList.add('pt-intro')") and js.index("calc(10% + 10%)") < js.index("classList.add('pt-intro')"), \
+        'feature checks come before any motion is allowed'
+    h1 = re.search(r'<h1 class="st-title">(.*?)</h1>', page).group(1)
+    assert h1.startswith('<img class="st-lockup lockup-dark"') and 'pt-lanes' not in h1, 'the header markup is unchanged: the lines are the logo\'s own background'
+
 if __name__ == '__main__':
     main()
