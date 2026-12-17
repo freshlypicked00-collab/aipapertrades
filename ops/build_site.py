@@ -459,6 +459,7 @@ except Exception as _e:
 # On a browser's first visit only, the three lines draw out together and settle, about 1.1 s in all, with no sound; the logo,
 # badges and words do not move. Reduced motion, a browser that blocks storage, a reload the page asked for itself (pt-nosplash:
 # a new page version or a language switch) and a link to a named place (#ledger, ...) all get the finished picture at once.
+# Leaving the Overview while the lines draw ends the motion for good: coming back shows the finished picture.
 # So do browsers without color-mix() (no lines at all) or without @property (static lines: the script tests for both before it
 # allows any motion, since an unregistered property would jump instead of glide). Anything that fails here only means no motion.
 # To watch it again: open papertrades.ai/?intro=1 (plays every time, still none under reduced motion), or remove the browser's
@@ -475,22 +476,26 @@ INTRO = ('<style>\n'
     '</style>\n'
     '<script>\n'
     '  (function () {   /* the Starting Line: motion on a first visit only; any failure leaves the finished picture */\n'
-    '    var d = document.documentElement;\n'
+    '    var d = document.documentElement, quiet = false;\n'
+    '    try { if (sessionStorage.getItem(\'pt-nosplash\')) { sessionStorage.removeItem(\'pt-nosplash\'); quiet = true; } } catch (e) {}   /* always used up, as the old splash did */\n'
     '    try {\n'
+    '      var force = /[?&]intro=1(&|$)/.test(location.search);\n'
+    '      if (quiet && !force) return;\n'
     '      if (window.matchMedia && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches) return;\n'
     '      if (!(window.CSS && CSS.supports && CSS.supports(\'color\', \'color-mix(in srgb, red 50%, transparent)\'))) return;   /* no color-mix: no lines are drawn at all */\n'
     '      d.style.setProperty(\'--pt-lane\', \'calc(10% + 10%)\');   /* is @property --pt-lane registered? Only then does it animate smoothly; otherwise it would jump */\n'
     '      var reg = getComputedStyle(d).getPropertyValue(\'--pt-lane\').trim() === \'20%\'; d.style.removeProperty(\'--pt-lane\'); if (!reg) return;\n'
-    '      if (!/[?&]intro=1(&|$)/.test(location.search)) {\n'
-    '        try { if (sessionStorage.getItem(\'pt-nosplash\')) { sessionStorage.removeItem(\'pt-nosplash\'); return; } } catch (e) {}\n'
+    '      if (!force) {\n'
     '        if (location.hash && location.hash !== \'#overview\') return;\n'
     '        if (localStorage.getItem(\'pt-intro-seen\')) return;\n'
     '        localStorage.setItem(\'pt-intro-seen\', \'1\');   /* throws where storage is blocked: no motion */\n'
     '      }\n'
-    '      var off = function () { d.classList.remove(\'pt-intro\'); };   /* so a later theme switch cannot play it again */\n'
+    '      var t, off = function () { clearTimeout(t); d.classList.remove(\'pt-intro\'); };   /* played once: a theme switch or a return to Overview never plays it again */\n'
     '      d.classList.add(\'pt-intro\');\n'
     '      document.addEventListener(\'animationend\', function (e) { if (e.animationName === \'pt-in-settle\') off(); });\n'
-    '      setTimeout(off, 4000);\n'
+    '      document.addEventListener(\'animationcancel\', function (e) { if (/^pt-in-/.test(e.animationName)) off(); });   /* the logo was hidden mid-way (another tab) */\n'
+    '      document.addEventListener(\'animationstart\', function (e) { if (e.animationName === \'pt-in-settle\') { clearTimeout(t); t = setTimeout(off, 2500); } });\n'
+    '      t = setTimeout(off, 4000);\n'
     '    } catch (e) { d.classList.remove(\'pt-intro\'); }\n'
     '  })();\n'
     '</script>\n')   # plain string: its CSS braces must not be read as placeholders

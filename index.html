@@ -2843,22 +2843,26 @@ html:not([data-tab="overview"]) #pt-party, html:not([data-tab="overview"]) #pt-b
 </style>
 <script>
   (function () {   /* the Starting Line: motion on a first visit only; any failure leaves the finished picture */
-    var d = document.documentElement;
+    var d = document.documentElement, quiet = false;
+    try { if (sessionStorage.getItem('pt-nosplash')) { sessionStorage.removeItem('pt-nosplash'); quiet = true; } } catch (e) {}   /* always used up, as the old splash did */
     try {
+      var force = /[?&]intro=1(&|$)/.test(location.search);
+      if (quiet && !force) return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!(window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, transparent)'))) return;   /* no color-mix: no lines are drawn at all */
       d.style.setProperty('--pt-lane', 'calc(10% + 10%)');   /* is @property --pt-lane registered? Only then does it animate smoothly; otherwise it would jump */
       var reg = getComputedStyle(d).getPropertyValue('--pt-lane').trim() === '20%'; d.style.removeProperty('--pt-lane'); if (!reg) return;
-      if (!/[?&]intro=1(&|$)/.test(location.search)) {
-        try { if (sessionStorage.getItem('pt-nosplash')) { sessionStorage.removeItem('pt-nosplash'); return; } } catch (e) {}
+      if (!force) {
         if (location.hash && location.hash !== '#overview') return;
         if (localStorage.getItem('pt-intro-seen')) return;
         localStorage.setItem('pt-intro-seen', '1');   /* throws where storage is blocked: no motion */
       }
-      var off = function () { d.classList.remove('pt-intro'); };   /* so a later theme switch cannot play it again */
+      var t, off = function () { clearTimeout(t); d.classList.remove('pt-intro'); };   /* played once: a theme switch or a return to Overview never plays it again */
       d.classList.add('pt-intro');
       document.addEventListener('animationend', function (e) { if (e.animationName === 'pt-in-settle') off(); });
-      setTimeout(off, 4000);
+      document.addEventListener('animationcancel', function (e) { if (/^pt-in-/.test(e.animationName)) off(); });   /* the logo was hidden mid-way (another tab) */
+      document.addEventListener('animationstart', function (e) { if (e.animationName === 'pt-in-settle') { clearTimeout(t); t = setTimeout(off, 2500); } });
+      t = setTimeout(off, 4000);
     } catch (e) { d.classList.remove('pt-intro'); }
   })();
 </script>

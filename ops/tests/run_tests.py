@@ -1066,6 +1066,8 @@ def test_the_opening_never_covers_the_page():
         assert need in js, need
     assert js.index("color-mix(in srgb, red") < js.index("classList.add('pt-intro')") and js.index("calc(10% + 10%)") < js.index("classList.add('pt-intro')"), \
         'feature checks come before any motion is allowed'
+    assert "addEventListener('animationcancel'" in js, 'leaving the Overview mid-way must end the motion, not replay it on return'
+    assert js.index("removeItem('pt-nosplash')") < js.index('prefers-reduced-motion: reduce'), 'pt-nosplash is used up before any early return'
     h1 = re.search(r'<h1 class="st-title">(.*?)</h1>', page).group(1)
     assert h1.startswith('<img class="st-lockup lockup-dark"') and 'pt-lanes' not in h1, 'the header markup is unchanged: the lines are the logo\'s own background'
 
