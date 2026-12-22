@@ -1,6 +1,10 @@
-/* Computers: the whole page 12.5 % larger by default, like the browser's 112.5 % zoom (owner, Dec 13: "when i have papertrades on
-   125% zoom it looks alot better"; owner, Dec 14: 12.5 % smaller, so 125 % became 112.5 %). Phones and small tablets keep their own layout. */
-@media (min-width: 1000px) { html { zoom: 1.125; } }
+/* Computers: the whole page drawn at 90 %, like the browser's 90 % zoom (owner, Dec 13: "when i have papertrades on 125% zoom it looks
+   alot better"; owner, Dec 14: 12.5 % smaller, so 125 % became 112.5 %; owner, Dec 22: "looks too zoomed in on desktop ... make the text
+   about 20% smaller", so 112.5 % became 90 %, 0.8 x 1.125). Phones and small tablets keep their own layout. The other pages (about, guide,
+   join, discord-help, what-is-papertrades-ai) had no zoom, so they went from 100 % to 80 % with a line of their own. The owner compared
+   it with Chrome at 80 % and chose that look, accepting that much of the computer text is drawn under 12 px (most of it 10.8 to 12 px);
+   the 12 px minimum still holds on phones and tablets, which this rule does not reach. */
+@media (min-width: 1000px) { html { zoom: .9; } }
 /* =====================================================================================================================
    THE POLISH PASS (owner, Nov 18: "polish papertrades.ai, make it as human friendly as possible ... work with Gemini ...
    as high grade as a top tier website"). Claude's audit and 18 proposals, Gemini's review: ops/review/polish-nov18.json;
