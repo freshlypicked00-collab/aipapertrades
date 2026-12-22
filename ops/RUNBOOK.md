@@ -40,7 +40,7 @@ then publishes everything. It runs every hour.
 
 ## Steps
 
-1. **Get the repo.** Attach `freshlypicked00-collab/aipapertrades` with push access, clone it,
+1. **Get the repo.** Attach `madebysm/aipapertrades` with push access, clone it,
    and `git pull` so you start from the latest data. Read `ops/src/holdings.json`,
    `rules.json`, `bets.json`, `events.json` and the last ~20 entries of `log.json`.
 2. **Check the time** (Eastern). Note whether US markets are open (9:30 a.m. to 4:00 p.m. ET,
@@ -75,7 +75,7 @@ then publishes everything. It runs every hour.
    `python3 ops/update.py ops/src <input.json>`. Read the warnings. Fix and re-run from a
    fresh `git checkout ops/src` if something is wrong.
 6a. **Price hold (from Oct 30).** Before step 1 of every check-in, look for an open issue labelled `price-hold`
-   (`gh api 'repos/freshlypicked00-collab/aipapertrades/issues?labels=price-hold&state=open'`). If there is one, the publish
+   (`gh api 'repos/madebysm/aipapertrades/issues?labels=price-hold&state=open'`). If there is one, the publish
    workflow's price guard (ops/price_guard.py) found a price you wrote outside the feed's range: look each one up again from
    a primary source and include the correct price (with source and time) in this update. The guard lifts the hold as soon
    as your newest price for that asset checks out. Never copy the feed's number without checking it yourself.
@@ -88,7 +88,7 @@ then publishes everything. It runs every hour.
    searchlog/*.json file, take origin's version and rebuild (like data.json).
 7. **Build and publish the site:** `python3 ops/build_site.py ops/src .`, then commit
    (`UPDATE ALL <Mon D, h:mm a.m./p.m. ET>`), `git pull --rebase`, and push to `main`. Then dispatch the ONE fill run
-   for the orders you queued (Option B): `gh api -X POST repos/freshlypicked00-collab/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=fill'`.
+   for the orders you queued (Option B): `gh api -X POST repos/madebysm/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=fill'`.
 7b. **Daily ledger.** If `update.py` printed `LEDGER DAY CLOSED <day>` (the first run after
    00:00 UTC, i.e. 8 p.m. ET until Nov 1, 7 p.m. ET after), write the day's notes and run
    `python3 ops/ledger_note.py ops/src notes.json`, then rebuild the site before committing. Notes:
@@ -164,7 +164,7 @@ watches USD/CAD). Do not execute price rules yourself any more, and do not pass 
 
 ## Extra runs around big events
 
-Events in `events.json` with `"extra_run": true` get a one-time extra run 5 minutes after them. Always mark such events `"extra_run": true` with the exact `at` time. **At the start of every extra run (events and breaking news), dispatch the rivals workflow so Gemini and ChatGPT check in at the same moment:** `gh api -X POST repos/freshlypicked00-collab/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=run'` (it skips itself if they checked in within the last 10 minutes). There is no 15-minute watcher any more (removed to save Actions minutes once the repo is private); if your extra run fails, their hourly :13 run is the fallback.
+Events in `events.json` with `"extra_run": true` get a one-time extra run 5 minutes after them. Always mark such events `"extra_run": true` with the exact `at` time. **At the start of every extra run (events and breaking news), dispatch the rivals workflow so Gemini and ChatGPT check in at the same moment:** `gh api -X POST repos/madebysm/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=run'` (it skips itself if they checked in within the last 10 minutes). There is no 15-minute watcher any more (removed to save Actions minutes once the repo is private); if your extra run fails, their hourly :13 run is the fallback.
 At the end of every run, list the scheduled tasks (`list_triggers`), and for each such event in
 the next 3 hours without one, create a one-time scheduled task (`create_trigger` with
 `run_once_at` = event time + 5 minutes, `initiation` = `human_schedule`, name
@@ -395,7 +395,7 @@ If an AI's TOTAL profit across all its experiments (C$, China converted from US$
 - Gemini and ChatGPT each play all ten experiments (Options via Cboe quotes and OCC symbols, Currencies with up to 4x leverage, Play it safe limited to a list of low-risk funds, Sports moneylines from ESPN odds, Predictions on Polymarket). Each also writes its own watchlist for the Coming up table. They are run by `.github/workflows/rivals.yml` and `ops/rivals.py` at the same times as Claude's scheduled runs (hourly at :13, :43 during US hours, the US and Shanghai opens and closes). Gemini uses the Gemini API (paid tier, newest Pro model first, falls back to Flash); ChatGPT uses OpenAI's newest GPT model through OpenRouter (`OPENROUTER_API_KEY`) or the OpenAI API (`OPENAI_API_KEY`). US-listed orders fill only in US market hours, China only in Shanghai hours, nothing before the 1:45 p.m. ET Oct 28 restart. Fills are at live Yahoo Finance / Polymarket prices.
 - Each rival writes its own words: trade reasons, a take, plans, a profile, one note per experiment per run, and a daily report card with grades (asked at the first run after 00:00 UTC). On Telegram only its trades, sells, bets and results are posted; everything else is on the site.
 - SAME MOMENT: at the START of every run (scheduled or extra, before you look anything up), start a rival check-in so Gemini and ChatGPT check in at the same moment as you:
-  `gh api -X POST repos/freshlypicked00-collab/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=run'`
+  `gh api -X POST repos/madebysm/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=run'`
   (if it fails, note it in your report and carry on; GitHub's own schedule is a backup that only runs when no check-in happened in the last 20 minutes, and any check-in is skipped if another ran in the last 10 minutes, so two never run back to back; use `-f 'inputs[mode]=force'` only when a check-in must run anyway). Don't start one in the daily accuracy check.
 - FILL RUNS (`inputs[mode]=fill`, option B): fill Claude's queued orders (main races and All in) and check every AI's stops and the closing odds; no rival check-in. Every other run does the same first, including a run skipped as a double check-in, so a queued order never waits more than one run.
 - Scheduled runs must NOT edit `ops/src/rivals.json` or trade for the rivals. Just keep it when rebuilding (build_site.py reads it). If `git pull --rebase` conflicts on index.html or data.json, take the latest origin version and rebuild.
@@ -482,7 +482,7 @@ Instagram standard (owner's rule, Oct 28): every post opens with a bold cover bu
 Stories: one each day with the daily results (after the daily post), and one for each lead change the site shows (C$250+, at most one per race per 12 hours). Highlights cannot be made through Meta's API; the owner adds stories to highlights in the app.
 
 ## Corrections on Telegram
-Every trade and bet is announced on Telegram as it happens, so a cancellation or correction must be announced there too. Write the notice to ops/notices/<date>-<what>.txt (Telegram HTML; plain and factual: what was posted, what changed, why, that it never counted) and dispatch it: `gh api -X POST repos/freshlypicked00-collab/aipapertrades/actions/workflows/notice.yml/dispatches -f ref=main -f 'inputs[file]=<file>'`. It posts once, with a push notification. Also add the entry to ops/src/corrections.json. ops/void_bets.py voids bets but does not post: always follow it with a notice.
+Every trade and bet is announced on Telegram as it happens, so a cancellation or correction must be announced there too. Write the notice to ops/notices/<date>-<what>.txt (Telegram HTML; plain and factual: what was posted, what changed, why, that it never counted) and dispatch it: `gh api -X POST repos/madebysm/aipapertrades/actions/workflows/notice.yml/dispatches -f ref=main -f 'inputs[file]=<file>'`. It posts once, with a push notification. Also add the entry to ops/src/corrections.json. ops/void_bets.py voids bets but does not post: always follow it with a notice.
 
 ## Full audit decisions (owner's request, Oct 31; all three AIs agreed: ops/review/AUDIT_DECISIONS.md)
 - **Fresh quotes only (V1, live):** `yahoo()` in `ops/rivals.py` uses the newest bar when Yahoo's quote lags it, and marks a symbol stale when its

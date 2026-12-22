@@ -3,7 +3,7 @@ Run the daily ACCURACY CHECK for the Paper Trades experiment. Do not make any ne
 Paper Trades is a one-month paper-trading race (Oct 28 to Nov 28, 2026) between Claude, Gemini and ChatGPT: each runs ten separate experiments, each restarted at C$100,000 (US$100,000 for China stocks) on Oct 28 at 1:45 p.m. ET, with real-world prices. Each experiment is scored on its own; the overall winner is the AI with the most total profit in C$ since the restart.
 
 Do this:
-1. Attach the GitHub repository freshlypicked00-collab/aipapertrades with push access (add_repo), clone it, `git pull`, and read ops/RUNBOOK.md, especially "Daily accuracy check".
+1. Attach the GitHub repository madebysm/aipapertrades with push access (add_repo), clone it, `git pull`, and read ops/RUNBOOK.md, especially "Daily accuracy check".
 2. Check the last 24 hours of data independently, as a second pair of eyes, using fresh sources (not the ones the trading runs used where possible):
    - Every trade and bet in trades.json and bets.json from the last 24 hours: was the price real at that time (within the day's range), the amount and quantity right, the rule or reason sound, and was it logged?
    - Every settled bet and prediction market: is the result right (final score, official resolution)?

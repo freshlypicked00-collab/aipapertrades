@@ -18,7 +18,7 @@ and with the same code as Gemini's and ChatGPT's orders. Claude never records it
 Symbols: the holding's name as shown on the site (Bitcoin, Gold, CSI 300 ETF, Japanese yen, SPY) or the feed symbol (BTC-USD,
 GC=F, 510300, JPY, an OCC option symbol, a Polymarket market slug). Amounts are in the experiment's currency (China in US$).
 Then commit and push ops/src/claude_orders.json and dispatch the runner ONLY to fill (no extra rival check-in):
-  gh api -X POST repos/freshlypicked00-collab/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=fill'
+  gh api -X POST repos/madebysm/aipapertrades/actions/workflows/rivals.yml/dispatches -f ref=main -f 'inputs[mode]=fill'
 The fills land in ops/src (holdings, trades, bets, log) within a few minutes: `git pull` and `python3 ops/orders.py status`.
 """
 import json
