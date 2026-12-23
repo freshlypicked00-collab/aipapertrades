@@ -92,8 +92,8 @@ def tell(text):
         return
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import nicole_bot
-        nicole_bot.tell_owner(text)
+        import helper_bot
+        helper_bot.tell_owner(text)
     except Exception as e:
         print('Telegram note failed:', str(e)[:200])
 

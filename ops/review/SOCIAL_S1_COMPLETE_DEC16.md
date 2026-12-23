@@ -1,7 +1,7 @@
 # Social accounts after Season 1: drafts and owner decisions (Dec 16, 2026)
 
 Source: Opus's review of Astra's and Gemini's social assessment (owner, Dec 16). The owner asked Claude to carry out the accepted items.
-**Nothing here is posted or changed on a live account.** Every account change below is done by hand by the owner (or Nicole) after he
+**Nothing here is posted or changed on a live account.** Every account change below is done by hand by the owner (or the helper) after he
 approves the wording. A repo file can't show what an account shows today, so each item starts with a check of the live account.
 
 Re-checked against the repo on Dec 16 (main `25ab4c7c`):

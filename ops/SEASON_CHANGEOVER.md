@@ -1,7 +1,7 @@
 # Season change-over checklist (accepted Dec 16, 2026; see ops/review/SOCIAL_S1_COMPLETE_DEC16.md)
 
 Use this at every season boundary: when a season ends, and before the next one starts. Nothing on this list is done by a bot. The account
-items are done by hand by the owner (or Nicole). The code items are changed only after the owner sets the next season's dates.
+items are done by hand by the owner (or the helper). The code items are changed only after the owner sets the next season's dates.
 Season 1 records, timestamps, quotes, launch posts and disclaimers are never edited. A change-over adds new things. It doesn't rewrite the old ones.
 
 ## 1. Accounts (by hand; screenshot before, check logged out after, on a phone and a computer)
