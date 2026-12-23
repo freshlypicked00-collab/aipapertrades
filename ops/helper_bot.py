@@ -1,25 +1,25 @@
-"""Nicole's task bot on Telegram (owner, Nov 2): a private bot, separate from the channel bot, that sends Nicole each
+"""The helper's task bot on Telegram (owner, Nov 2): a private bot, separate from the channel bot, that sends the helper each
 manual-post job with a ✅ Done button, tells the owner when she finishes, and reminds her once if a job waits too long.
 
-Secrets: NICOLE_BOT_TOKEN (from @BotFather). Nobody else can use the bot: it only answers the two chats linked with the
-one-time /start codes whose SHA-256 is in ops/nicole/bot.json ("nicole" and "owner"). Everyone else is ignored.
+Secrets: HELPER_BOT_TOKEN (from @BotFather). Nobody else can use the bot: it only answers the two chats linked with the
+one-time /start codes whose SHA-256 is in ops/helper/bot.json ("helper" and "owner"). Everyone else is ignored.
 
 There is no server, so the bot reads Telegram's queue when a GitHub run happens (each send, and the hourly check).
 Telegram keeps unread updates for 24 hours, so nothing is lost; a Done tap shows its ✅ within the hour.
 
 Usage:
-  python3 ops/nicole_bot.py send ops/nicole/<task>.md   one message per "### " job (or one message), each with ✅ Done
-  python3 ops/nicole_bot.py poll                        read taps and messages, link chats, remind, tell the owner
-  python3 ops/nicole_bot.py codes                       print two fresh link codes (and save their hashes)
-  python3 ops/nicole_bot.py credit                      check ChatGPT's OpenRouter credit, tell the owner once at US$5
-  python3 ops/nicole_bot.py save "message"              commit the state files, merging with any run that saved meanwhile
-State: ops/nicole/bot.json (linked chat ids, code hashes, update offset), ops/nicole/tasks.json (every job and when done).
+  python3 ops/helper_bot.py send ops/helper/<task>.md   one message per "### " job (or one message), each with ✅ Done
+  python3 ops/helper_bot.py poll                        read taps and messages, link chats, remind, tell the owner
+  python3 ops/helper_bot.py codes                       print two fresh link codes (and save their hashes)
+  python3 ops/helper_bot.py credit                      check ChatGPT's OpenRouter credit, tell the owner once at US$5
+  python3 ops/helper_bot.py save "message"              commit the state files, merging with any run that saved meanwhile
+State: ops/helper/bot.json (linked chat ids, code hashes, update offset), ops/helper/tasks.json (every job and when done).
 """
 import hashlib, html, json, os, re, secrets, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
-TOKEN = os.environ.get('NICOLE_BOT_TOKEN', '').strip()
-BOT, TASKS = 'ops/nicole/bot.json', 'ops/nicole/tasks.json'
+TOKEN = os.environ.get('HELPER_BOT_TOKEN', '').strip()
+BOT, TASKS = 'ops/helper/bot.json', 'ops/helper/tasks.json'
 REMIND_AFTER_H = 4
 COPY_LABELS = ('title', 'text', 'caption', 'post', 'comment', 'first comment', 'reply', 'bio', 'description', 'link')
 MEDIA = re.compile(r'https://[^\s)<>"]+\.(?:jpg|jpeg|png|gif|mp4)\b', re.I)
@@ -50,9 +50,9 @@ def api(method, **params):
             body = e.read().decode(errors='replace')
             if e.code == 429:
                 time.sleep(min(30, int((json.loads(body).get('parameters') or {}).get('retry_after', 3)) + 1)); continue
-            print(f'::warning title=Nicole bot::{method} failed: {e.code} {body[:200]}'); return None
+            print(f'::warning title=Helper bot::{method} failed: {e.code} {body[:200]}'); return None
         except Exception as e:
-            print(f'::warning title=Nicole bot::{method} failed: {e}'); time.sleep(2)
+            print(f'::warning title=Helper bot::{method} failed: {e}'); time.sleep(2)
     return None
 
 
@@ -127,9 +127,9 @@ DONE_KB = lambda tid: {'inline_keyboard': [[{'text': '✅ Done', 'callback_data'
 
 def send_file(path):
     B, T = load(BOT, {}), load(TASKS, [])
-    chat = (B.get('chats') or {}).get('nicole')
+    chat = (B.get('chats') or {}).get('helper')
     if not TOKEN or not chat:
-        print('::notice title=Nicole bot::not set up yet (no token or Nicole has not linked); the email copy still goes out'); return 0
+        print('::notice title=Helper bot::not set up yet (no token or the helper has not linked); the email copy still goes out'); return 0
     md = open(path).read()
     title, intro, jobs, outro = split_jobs(md)
     if title or intro:
@@ -163,10 +163,10 @@ def mark_done(T, tid, B):
     if not t or t.get('done_at'): return t
     t['done_at'] = now()
     if t.get('msg'):
-        api('editMessageReplyMarkup', chat_id=B['chats']['nicole'], message_id=t['msg'],
+        api('editMessageReplyMarkup', chat_id=B['chats']['helper'], message_id=t['msg'],
             reply_markup={'inline_keyboard': [[{'text': '✅ Done, thanks!', 'callback_data': 'noop'}]]})
     left = sum(1 for x in T if not x.get('done_at'))
-    tell_owner(f'✅ Nicole finished: <b>{html.escape(t["title"])}</b>' + (f'\n{left} job{"s" if left != 1 else ""} still open.' if left else '\nAll jobs done.'))
+    tell_owner(f'✅ The helper finished: <b>{html.escape(t["title"])}</b>' + (f'\n{left} job{"s" if left != 1 else ""} still open.' if left else '\nAll jobs done.'))
     return t
 
 
@@ -176,15 +176,15 @@ def open_list(T):
 
 
 def poll():
-    if not TOKEN: print('::notice title=Nicole bot::no NICOLE_BOT_TOKEN yet'); return
+    if not TOKEN: print('::notice title=Helper bot::no HELPER_BOT_TOKEN yet'); return
     B, T = load(BOT, {}), load(TASKS, [])
     B.setdefault('chats', {}); B.setdefault('codes', {})
     if not B.get('username'):   # the bot's public @name, for the link-up links (also proves the token works)
         me = api('getMe') or {}
-        if me.get('username'): B['username'] = me['username']; print(f'::notice title=Nicole bot::token works: @{me["username"]}')
-    # real time (Nov 2): with the Cloudflare webhook on, each update arrives in NICOLE_UPDATE from the Worker; getUpdates is then
+        if me.get('username'): B['username'] = me['username']; print(f'::notice title=Helper bot::token works: @{me["username"]}')
+    # real time (Nov 2): with the Cloudflare webhook on, each update arrives in HELPER_UPDATE from the Worker; getUpdates is then
     # refused by Telegram (a bot has either a webhook or a queue), so the hourly run only sends reminders
-    one = os.environ.get('NICOLE_UPDATE', '').strip()
+    one = os.environ.get('HELPER_UPDATE', '').strip()
     if one and one != 'null':
         ups = [json.loads(one)]
     elif B.get('webhook'):
@@ -196,7 +196,7 @@ def poll():
         if 'callback_query' in u:
             q = u['callback_query']; cid = str(q['message']['chat']['id'])
             if cid not in B['chats'].values(): continue
-            if q.get('data', '').startswith('done:') and cid == B['chats'].get('nicole'): mark_done(T, q['data'][5:], B)
+            if q.get('data', '').startswith('done:') and cid == B['chats'].get('helper'): mark_done(T, q['data'][5:], B)
             api('answerCallbackQuery', callback_query_id=q['id'])   # fails quietly if the tap is old
             continue
         m = u.get('message') or {}; cid = str((m.get('chat') or {}).get('id', '')); txt = (m.get('text') or '').strip()
@@ -206,24 +206,24 @@ def poll():
             who = next((k for k, v in B['codes'].items() if code and h(code) == v), None)
             if who:
                 B['chats'][who] = cid; B['codes'].pop(who, None)
-                api('sendMessage', chat_id=cid, text=('Hi Nicole! 👋 You’re linked. New PaperTrades.AI posting jobs will arrive here. '
+                api('sendMessage', chat_id=cid, text=('Hi! 👋 You’re linked. New PaperTrades.AI posting jobs will arrive here. '
                     'Do each one, then tap ✅ Done under it (the tick shows within the hour). Send /tasks any time to see what’s still open. '
-                    'Anything you type here goes to the owner.') if who == 'nicole' else 'Linked ✅ You’ll get a message here whenever Nicole finishes a job, and anything she writes to the bot.')
-                if who == 'nicole': tell_owner('🔗 Nicole linked the task bot.')
+                    'Anything you type here goes to the owner.') if who == 'helper' else 'Linked ✅ You’ll get a message here whenever the helper finishes a job, and anything she writes to the bot.')
+                if who == 'helper': tell_owner('🔗 The helper linked the task bot.')
             continue
         if cid not in B['chats'].values(): continue   # strangers are ignored
         if txt.lower() in ('/tasks', 'tasks'):
             api('sendMessage', chat_id=cid, parse_mode='HTML', text='<b>Still open:</b>\n' + open_list(T)); continue
-        if cid == B['chats'].get('nicole'):
+        if cid == B['chats'].get('helper'):
             rep = (m.get('reply_to_message') or {}).get('message_id')
             t = next((x for x in T if rep and x.get('msg') == rep), None)
             if t and re.fullmatch(r'(?i)\W*(done|finished|posted|ok|✅)\W*', txt or ''): mark_done(T, t['id'], B); continue
-            if txt: tell_owner('💬 <b>Nicole:</b> ' + html.escape(txt))
+            if txt: tell_owner('💬 <b>Helper:</b> ' + html.escape(txt))
             elif m.get('photo') or m.get('document'):
                 o = B['chats'].get('owner')
                 if o: api('forwardMessage', chat_id=o, from_chat_id=cid, message_id=m['message_id'])
     # one reminder for a job left open too long
-    nic = B['chats'].get('nicole')
+    nic = B['chats'].get('helper')
     for t in T:
         if nic and not t.get('done_at') and not t.get('reminded'):
             age = (datetime.now(timezone.utc) - datetime.strptime(t['sent_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)).total_seconds() / 3600
@@ -235,7 +235,7 @@ def poll():
 
 def webhook(url):
     """Turn real-time on (url = the Cloudflare Worker's address) or off (url = 'off'). The secret header is derived from the
-    token the same way as in ops/nicole/worker.js, so no extra password is needed."""
+    token the same way as in ops/helper/worker.js, so no extra password is needed."""
     B = load(BOT, {})
     if url == 'off':
         api('deleteWebhook'); B.pop('webhook', None); save(BOT, B); print('webhook off: back to the hourly queue'); return
@@ -252,7 +252,7 @@ def merge_save(msg):
     reset to the newest main, merge the two versions field by field, commit, push; retry on a race."""
     import subprocess
     run = lambda *a: subprocess.run(list(a), capture_output=True, text=True)
-    SENT = 'ops/nicole/sent.json'
+    SENT = 'ops/helper/sent.json'
     mine = {p: load(p, None) for p in (BOT, TASKS, SENT)}
     for attempt in range(6):
         run('git', 'fetch', '-q', 'origin', 'main'); run('git', 'reset', '-q', '--hard', 'origin/main')
@@ -291,12 +291,12 @@ def merge_save(msg):
         run('git', 'commit', '-qm', msg)
         if run('git', 'push', '-q', 'origin', 'HEAD:main').returncode == 0: print('saved'); return
         time.sleep(4 + 4 * attempt)
-    print('::warning title=Nicole bot::could not save the bot state after 6 tries')
+    print('::warning title=Helper bot::could not save the bot state after 6 tries')
 
 
 def codes():
     B = load(BOT, {}); B.setdefault('codes', {}); out = {}
-    roles = [x for x in sys.argv[2:] if x in ('nicole', 'owner')] or ['nicole', 'owner']   # codes nicole: relink only her
+    roles = [x for x in sys.argv[2:] if x in ('helper', 'owner')] or ['helper', 'owner']   # codes helper: relink only the helper
     for who in roles:
         c = secrets.token_urlsafe(9).replace('-', 'x').replace('_', 'y'); B['codes'][who] = h(c); out[who] = c; B.setdefault('codes_at', {})[who] = now()
         (B.get('chats') or {}).pop(who, None)   # a new code unlinks the old chat at once; it links again when the code is used
@@ -354,5 +354,5 @@ if __name__ == '__main__':
     elif cmd == 'owner':   # Nov 19: a private note to the owner only, from a text file in the repo (.github/workflows/owner-note.yml)
         txt = open(sys.argv[2]).read().strip()[:3900]
         tell_owner(txt); print('sent to the owner' if (load(BOT, {}).get('chats') or {}).get('owner') else 'no owner chat is linked: nothing sent')
-    elif cmd == 'save': merge_save(sys.argv[2] if len(sys.argv) > 2 else 'Nicole bot: state')
+    elif cmd == 'save': merge_save(sys.argv[2] if len(sys.argv) > 2 else 'Helper bot: state')
     else: poll()

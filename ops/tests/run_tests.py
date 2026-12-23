@@ -219,7 +219,7 @@ def test_credit_alert_new_openrouter_account():
     already warned, so it would have stayed silent. A fall in total usage now means a new account: the alert re-arms."""
     import contextlib
     import io
-    import nicole_bot as N
+    import helper_bot as N
     saved = N.load, N.save, N.tell_owner, N.urllib.request.urlopen, os.environ.get('OPENROUTER_API_KEY')
     box, sent, acct = {}, [], {}
     N.load = lambda p, d: copy.deepcopy(box.get('bot', d))

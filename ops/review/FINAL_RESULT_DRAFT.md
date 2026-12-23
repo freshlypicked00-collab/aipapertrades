@@ -75,5 +75,5 @@ Not investment or betting advice.
 
 - `final card yes`: set `FINAL_LIVE = true` in `ops/polish.js` block 9, rebuild, publish, one Site updates line. Nothing shows
   before Sat 4:00 p.m. ET.
-- `final post yes`: on Saturday, when the card says Final, fill in the post and send it on Telegram and Discord; give Nicole the
+- `final post yes`: on Saturday, when the card says Final, fill in the post and send it on Telegram and Discord; give the helper the
   same text for X, Instagram and YouTube (Telegram only). With the same yes, reword step 7 of the "FINAL scoring" task as above.

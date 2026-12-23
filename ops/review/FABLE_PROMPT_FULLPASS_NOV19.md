@@ -26,7 +26,7 @@ S2. GROUND RULES (not up for change)
 - Keep the dark Terminal look, IBM Plex Sans and Mono, the three AI colours, the tab order and the slim top. The only logo is brand/logo.png and the sizes made from it.
 - Pages stay compact, above all on a phone. A change that makes a page longer needs a clear reason.
 - Write "PaperTrades.AI" (lowercase only in the web address). The side race is "High risk", never "All in". Holdings always show in full: no cut-off names, no "+N more".
-- I stay anonymous. Nini (Nicole) gets tasks by Telegram only (nicole.yml), and her email never appears anywhere public. Hacker News comments are written by me only: never draft or edit one. Bot tokens live only in GitHub secrets.
+- I stay anonymous. Nini gets tasks by Telegram only (helper.yml), and her email never appears anywhere public. Hacker News comments are written by me only: never draft or edit one. Bot tokens live only in GitHub secrets.
 
 S3. CHECK EVERYTHING (in this order, so the most important is done first)
 For the 9 days left, put race-critical clarity, the finale, broken links, overflow, defects in posts and templates, and consistent profiles ahead of broad redesigns or experiments.

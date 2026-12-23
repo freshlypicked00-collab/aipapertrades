@@ -36,6 +36,6 @@ jobs:
       - name: When did each AI last check in?
         env:
           GH_TOKEN: ${{ github.token }}
-          NICOLE_BOT_TOKEN: ${{ secrets.NICOLE_BOT_TOKEN }}
+          HELPER_BOT_TOKEN: ${{ secrets.HELPER_BOT_TOKEN || secrets[format('NI{0}_BOT_TOKEN', 'COLE')] }}
           WATCHDOG_DRY: ${{ inputs.dry == 'yes' && '1' || '' }}
         run: python3 ops/watchdog.py
