@@ -321,7 +321,13 @@ def credit():
     bal = round(bought - used, 2)
     B = load(BOT, {}); C = B.get('credit') or {}
     first = not C
-    if bought > float(C.get('bought') or 0) + 0.009 and C:   # a top-up: re-arm the warning and restart the pace samples
+    # A new OpenRouter account (owner, Dec 22): total usage only ever grows within one account, so a fall means the key now belongs to
+    # another one. Without this the old account's US$258 total and its "already warned" mark kept the alert silent on the new account.
+    was_used = float(C['used']) if C.get('used') is not None else float(C.get('bought') or 0) - float(C.get('balance') or 0)
+    if C and used < was_used - 0.02:
+        C['alerted'] = False; C['samples'] = []
+        tell_owner(f'💳 New OpenRouter account found (ChatGPT): <b>US${bal:,.2f}</b> left. I\'ll message you when it reaches US${LOW_USD:.0f}.')
+    elif bought > float(C.get('bought') or 0) + 0.009 and C:   # a top-up: re-arm the warning and restart the pace samples
         C['alerted'] = False; C['samples'] = []
         tell_owner(f'💳 OpenRouter (ChatGPT) topped up: <b>US${bal:,.2f}</b> left. I\'ll message you when it reaches US${LOW_USD:.0f}.')
     S = [x for x in (C.get('samples') or []) if x[0] > time.time() - 48 * 3600] + [[int(time.time()), bal]]
@@ -334,7 +340,7 @@ def credit():
     if bal <= LOW_USD and not C.get('alerted'):
         tell_owner(f'⚠️ <b>ChatGPT\'s OpenRouter credit is down to US${bal:,.2f}.</b>{left}\nAt US$0 ChatGPT stops trading. Top up: openrouter.ai/settings/credits')
         C['alerted'] = True
-    C.update({'bought': bought, 'balance': bal, 'checked_at': now(), 'pace_per_day': round(pace, 2) if pace else None, 'samples': S[-60:]})
+    C.update({'bought': bought, 'used': round(used, 4), 'balance': bal, 'checked_at': now(), 'pace_per_day': round(pace, 2) if pace else None, 'samples': S[-60:]})
     B['credit'] = C; save(BOT, B)
     print(f'OpenRouter credit: US${bal:.2f} left (bought {bought:.2f}, used {used:.2f})' + (f', ~{pace:.2f}/day' if pace else ''))
 

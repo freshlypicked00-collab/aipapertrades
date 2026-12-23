@@ -214,6 +214,50 @@ def test_official_values_come_from_the_runner_after_the_switch():
     assert rows[1]['at'] == '2026-10-31T03:15:06-04:00', rows[1]      # the same time format as Claude's own rows
 
 
+def test_credit_alert_new_openrouter_account():
+    """Dec 22: the owner moved to a new OpenRouter account. The low-credit alert compared with the old account's US$258 total and had
+    already warned, so it would have stayed silent. A fall in total usage now means a new account: the alert re-arms."""
+    import contextlib
+    import io
+    import nicole_bot as N
+    saved = N.load, N.save, N.tell_owner, N.urllib.request.urlopen, os.environ.get('OPENROUTER_API_KEY')
+    box, sent, acct = {}, [], {}
+    N.load = lambda p, d: copy.deepcopy(box.get('bot', d))
+    N.save = lambda p, x: box.update(bot=copy.deepcopy(x))
+    N.tell_owner = sent.append
+    N.urllib.request.urlopen = lambda *a, **k: contextlib.closing(io.BytesIO(json.dumps({'data': acct}).encode()))
+    os.environ['OPENROUTER_API_KEY'] = 'test'
+
+    def check(bought, used):
+        sent.clear(); acct.update(total_credits=bought, total_usage=used)
+        N.credit()
+        return list(sent)
+    try:
+        for dep in (10, 150, 300):   # smaller or larger than the old total
+            # the record as the old code left it on Dec 22 (no 'used')
+            box['bot'] = {'credit': {'bought': 258.0, 'balance': 0.28, 'alerted': True, 'samples': []}}
+            assert check(258, 257.72) == [], 'same account, already warned: silent'
+            m = check(dep, 0)
+            assert len(m) == 1 and 'New OpenRouter account' in m[0], m
+            assert check(dep, 1) == [], 'normal use: silent'
+            m = check(dep, dep - 4)
+            assert len(m) == 1 and 'down to US$4.00' in m[0], m
+            assert check(dep, dep - 3) == [], 'warned once only'
+            m = check(dep + 20, dep - 3)
+            assert len(m) == 1 and 'topped up' in m[0], m
+            assert len(check(dep + 20, dep + 16)) == 1, 'a top-up re-arms the warning'
+        # the new key goes in before the deposit: warned at once, then the deposit re-arms
+        box['bot'] = {'credit': {'bought': 258.0, 'balance': 0.28, 'alerted': True, 'samples': []}}
+        assert len(check(0, 0)) == 2
+        assert 'topped up' in check(150, 0)[0]
+        assert len(check(150, 146)) == 1
+    finally:
+        N.load, N.save, N.tell_owner, N.urllib.request.urlopen = saved[:4]
+        os.environ.pop('OPENROUTER_API_KEY', None)
+        if saved[4] is not None:
+            os.environ['OPENROUTER_API_KEY'] = saved[4]
+
+
 def main():
     tests = [(n, f) for n, f in globals().items() if n.startswith('test_') and callable(f)]
     failed = 0
