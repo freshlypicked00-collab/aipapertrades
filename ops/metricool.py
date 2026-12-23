@@ -369,7 +369,7 @@ def story():
 def nini_thumbnail(rel, title, url):
     """Owner, Nov 3: "make sure u add the right thumbnail EVERYTIME". YouTube takes the thumbnail sent with the upload for links and
     search, but the Shorts grid on the channel only shows one uploaded in YouTube Studio, so after every Short NINI gets a Telegram
-    task with the picture and three steps (ops/nicole_bot.py sends the picture under the job)."""
+    task with the picture and three steps (ops/helper_bot.py sends the picture under the job)."""
     try:
         import subprocess
         from datetime import datetime
@@ -383,9 +383,9 @@ def nini_thumbnail(rel, title, url):
               f"3. **Thumbnail** → **Upload file** (or ⋮ → **Change**) → pick the picture → **Save**.\n"
               f"Short: {url or 'the newest Short'}\n"
               f"Picture: {pic}\n")
-        open(os.path.join(HERE, 'nicole', name), 'w').write(md)
-        if _push('NINI task: thumbnail for ' + os.path.basename(stem), [os.path.join('ops', 'nicole', name)]):
-            subprocess.run(['gh', 'workflow', 'run', 'nicole.yml', '--ref', 'main', '-f', 'file=' + name], capture_output=True)
+        open(os.path.join(HERE, 'helper', name), 'w').write(md)
+        if _push('NINI task: thumbnail for ' + os.path.basename(stem), [os.path.join('ops', 'helper', name)]):
+            subprocess.run(['gh', 'workflow', 'run', 'helper.yml', '--ref', 'main', '-f', 'file=' + name], capture_output=True)
             print('NINI thumbnail task sent:', name)
     except Exception as e:
         print('::warning::NINI thumbnail task not sent:', e)

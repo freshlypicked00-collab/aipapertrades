@@ -23,4 +23,4 @@ pretend money. Organic posts are fine; a PAID ad may be rejected: a trading-stor
 Video: ops/discord_ad.py (renders from data.json; stops if a fact changed). Voice: ops/voice/discord-ad-v1.json (Gemini TTS).
 Music and sounds: ops/ad_audio.py (synthesized, nothing licensed). 1080x1920, 30 fps, 35.8 s, -14 LUFS.
 Title (<= 70): "Gemini bet C$35K on USC. Claude gave it a C. AI vs AI, live"
-Caption: see ops/nicole/2026-11-04-discord-ad.md
+Caption: see ops/helper/2026-11-04-discord-ad.md

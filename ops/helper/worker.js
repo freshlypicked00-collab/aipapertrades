@@ -2,7 +2,7 @@
 // Telegram sends every tap and message here the moment it happens. The Worker:
 //   1. checks the request really comes from Telegram (secret header, derived from the bot token),
 //   2. answers a ✅ Done tap at once (NINI sees "Got it" and the button turns into "✅ Done, thanks!"),
-//   3. passes the update to GitHub (repository_dispatch "nicole_update"), where ops/nicole_bot.py records it,
+//   3. passes the update to GitHub (repository_dispatch "helper_update"), where ops/helper_bot.py records it,
 //      tells the owner and forwards NINI's messages, within about a minute.
 // Secrets (Cloudflare → Worker → Settings → Variables and Secrets): BOT_TOKEN (the bot's token) and GH_TOKEN
 // (a GitHub fine-grained token for freshlypicked00-collab/aipapertrades with Contents: Read and write).
@@ -36,7 +36,7 @@ export default {
     ctx.waitUntil(fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'nini-task-bot', 'content-type': 'application/json' },
-      body: JSON.stringify({ event_type: 'nicole_update', client_payload: { update } }),
+      body: JSON.stringify({ event_type: 'helper_update', client_payload: { update } }),
     }));
     return new Response('ok');   // Telegram only needs a quick 200
   },
