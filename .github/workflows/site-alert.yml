@@ -88,7 +88,7 @@ jobs:
         if: ${{ always() }}
         continue-on-error: true
         env:
-          NICOLE_BOT_TOKEN: ${{ secrets.NICOLE_BOT_TOKEN }}
+          HELPER_BOT_TOKEN: ${{ secrets.HELPER_BOT_TOKEN }}
           SWITCHED: ${{ steps.sw.outcome }}
           SEEN: ${{ steps.live.outputs.seen }}
           JOB: ${{ job.status }}
@@ -130,4 +130,4 @@ jobs:
               msg = f'⚠️ <b>The site alert could NOT be switched {html.escape(st)}.</b> The job failed: <a href="{e["RUN_URL"]}">see the run</a>.' + why_line
           open('/tmp/site_alert_note.txt', 'w').write(msg)
           PY
-          if [ -s /tmp/site_alert_note.txt ]; then python3 ops/nicole_bot.py owner /tmp/site_alert_note.txt; else echo "all is well: nothing to send"; fi
+          if [ -s /tmp/site_alert_note.txt ]; then python3 ops/helper_bot.py owner /tmp/site_alert_note.txt; else echo "all is well: nothing to send"; fi

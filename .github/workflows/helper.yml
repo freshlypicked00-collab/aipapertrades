@@ -1,12 +1,12 @@
-name: Send Nicole a manual-post task (Telegram)
+name: Send the helper a manual-post task (Telegram)
 on:
   workflow_dispatch:
     inputs:
       file:
-        description: 'task file in ops/nicole, e.g. 2026-11-01-allin-story.md'
+        description: 'task file in ops/helper, e.g. 2026-11-01-allin-story.md'
         required: true
       email:
-        description: 'also post it on the GitHub issue (emails Nicole). Off: owner, Nov 2: Telegram only'
+        description: 'also post it on the GitHub issue (emails the helper). Off: owner, Nov 2: Telegram only'
         type: boolean
         default: false
 permissions:
@@ -20,23 +20,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Comment on the Tasks for Nicole issue (emails her; only if asked)
+      - name: Comment on the Tasks for the helper issue (emails her; only if asked)
         if: ${{ inputs.email }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FILE: ${{ inputs.file }}
         run: |
-          python3 ops/nicole.py "ops/nicole/$FILE"
-      - name: Send it to Nicole's Telegram task bot (one message per job, each with a Done button)
+          python3 ops/helper.py "ops/helper/$FILE"
+      - name: Send it to the helper's Telegram task bot (one message per job, each with a Done button)
         env:
-          NICOLE_BOT_TOKEN: ${{ secrets.NICOLE_BOT_TOKEN }}
+          HELPER_BOT_TOKEN: ${{ secrets.HELPER_BOT_TOKEN }}
           FILE: ${{ inputs.file }}
         run: |
-          python3 ops/nicole_bot.py poll || true
-          python3 ops/nicole_bot.py send "ops/nicole/$FILE" || true
+          python3 ops/helper_bot.py poll || true
+          python3 ops/helper_bot.py send "ops/helper/$FILE" || true
       - name: Save what was sent
         env:
           FILE: ${{ inputs.file }}
         run: |
           git config user.name "paper-trades-bot"; git config user.email "paper-trades-bot@users.noreply.github.com"
-          python3 ops/nicole_bot.py save "Nicole: task sent ($FILE)"
+          python3 ops/helper_bot.py save "Helper: task sent ($FILE)"
